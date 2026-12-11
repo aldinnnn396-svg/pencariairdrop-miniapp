@@ -64,6 +64,40 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 .nav button{background:none;border:0;color:#cbd5e1;font:700 10px Inter;cursor:pointer;padding:6px 0;border-radius:14px}
 .nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 .nav button.aktif{color:#171006;background:linear-gradient(90deg,#f5c451,#ffe29a)}
+
+/* Market exchange */
+.ex{border-radius:20px;overflow:hidden;background:rgba(11,15,24,.94);backdrop-filter:blur(12px);border:1px solid rgba(180,195,220,.18);box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.ex-top{padding:13px 13px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.cari{width:100%;border:1px solid rgba(255,255,255,.1);background:#1a2233;color:#fff;border-radius:12px;padding:11px 13px;font:600 13px Inter;outline:none}
+.cari::placeholder{color:#718096}
+.ex-tabs{display:flex;gap:6px;margin-top:11px}
+.ex-tabs button{flex:1;border:0;cursor:pointer;padding:9px 2px;border-radius:10px;background:transparent;color:#8e9bb0;font:800 12px Inter}
+.ex-tabs button.aktif{background:linear-gradient(90deg,#f5c451,#ffe29a);color:#171006}
+.ex-head,.ex-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto 70px;gap:8px;align-items:center;padding:9px 13px}
+.ex-head{color:#718096;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.07)}
+.ex-head span:nth-child(3),.ex-head span:nth-child(4){text-align:right}
+.ex-row{padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.055)}
+.ex-row:last-child{border-bottom:0}
+.ex-no{color:#718096;font-size:12px;font-weight:700;text-align:center}
+.ex-koin{display:flex;align-items:center;gap:10px;min-width:0}
+.ex-koin img{width:34px;height:34px;border-radius:50%;background:#fff;padding:1px;flex:none}
+.ex-koin b{display:block;font-size:14px;line-height:1.15}
+.ex-koin small{display:block;color:#718096;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.ex-harga{text-align:right;font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ex-harga .spark{display:block;margin:2px 0 0 auto}
+.pill{justify-self:end;min-width:66px;text-align:center;padding:6px 4px;border-radius:8px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pill.naik{background:rgba(14,203,129,.16);color:#0ecb81}
+.pill.turun{background:rgba(246,70,93,.16);color:#f6465d}
+.ex-kosong{padding:26px 16px;text-align:center;color:#8e9bb0;font-size:13px}
+/* Panduan */
+details summary{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"›";color:var(--gold);font-size:20px;line-height:1;transition:.2s}
+details[open] summary:after{transform:rotate(90deg)}
+details p,details li{color:#aeb9ca;font-size:13px;line-height:1.65}
+details ul,details ol{margin:8px 0;padding-left:19px}
+details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
+.istilah b{color:var(--gold)}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -89,23 +123,71 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 </div>
 <div class="halaman" id="hal-market"><h2>🌍 MARKET TERKINI <small id="waktu" style="color:#72849c;font-family:Inter;letter-spacing:0"></small></h2>
 <div class="mkt" id="global"><div class="box">Mengambil data market…</div></div>
-<h2>🏆 TOP 10 KOIN</h2>
-<div id="harga"><div class="box">Mengambil harga…</div></div>
+<h2>📊 MARKET</h2>
+<section class="ex">
+<div class="ex-top">
+<input class="cari" id="cari-koin" type="search" placeholder="🔎  Cari koin…  contoh: BTC" autocomplete="off">
+<div class="ex-tabs">
+<button class="aktif" data-mode="top">🏆 Top 20</button>
+<button data-mode="gainers">📈 Gainers</button>
+<button data-mode="losers">📉 Losers</button>
+</div></div>
+<div class="ex-head"><span>#</span><span>Koin</span><span>Harga</span><span>24j</span></div>
+<div id="harga"><div class="ex-kosong">Mengambil harga…</div></div>
+</section>
 
 </div>
-<div class="halaman" id="hal-panduan"><h2>🪂 CARA MAINNYA</h2>
-<div class="box"><b>1. Pantau channel</b><br>Garapan gratis &amp; testnet diposting lengkap dengan syaratnya.</div>
-<div class="box"><b>2. Kerjakan yang gratis</b><br>Pakai wallet khusus airdrop. Kalau ada biaya, ditulis jelas di postingan.</div>
-<div class="box"><b>3. Sabar, jangan FOMO</b><br>Airdrop tidak ada yang pasti cair. Jangan deposit cuma karena dijanjikan hasil besar.</div>
+<div class="halaman" id="hal-panduan">
+<h2>🪂 PANDUAN AIRDROP</h2>
+<details open><summary>🪂 Airdrop itu apa?</summary><p>Hadiah token gratis dari proyek crypto buat user awal. Biasanya kamu kerjakan tugas dulu, tokennya dibagikan belakangan.</p><p><b>Tidak ada yang pasti cair.</b> Ada yang cair besar, kecil, lama, atau tidak cair sama sekali. Jangan keluar modal karena janji manis.</p></details>
+<details><summary>✅ Cara garap, step by step</summary><ol><li>Buat <b>wallet khusus airdrop</b>, pisah dari wallet utama.</li><li>Simpan seed phrase di kertas, jangan di-screenshot.</li><li>Baca syarat di channel: gratis atau berbayar, deadline, jaringan, tugasnya.</li><li>Buka link resmi saja. Connect wallet.</li><li>Kerjakan tugasnya sampai centang / sukses.</li><li>Catat nama proyek + wallet yang dipakai.</li><li>Tunggu pengumuman claim. Cek lagi link resminya sebelum claim.</li></ol></details>
+<details><summary>🎯 Jenis-jenis garapan</summary><ul><li><b>Testnet</b> — coba jaringan percobaan, koinnya gratis dari faucet.</li><li><b>Quest / Galxe</b> — follow, like, repost, join Discord, jawab kuis.</li><li><b>FCFS</b> — siapa cepat dia dapat, kuota terbatas.</li><li><b>Mint NFT</b> — cetak NFT, kadang gratis, kadang bayar gas.</li><li><b>Retroactive</b> — hadiah buat yang sudah pakai produknya duluan, syaratnya baru diumumkan belakangan.</li><li><b>Node</b> — jalanin program di HP/PC/server buat bantu jaringan.</li><li><b>Game / mini app</b> — main dan kumpulkan poin.</li></ul></details>
+
+<h2>👛 WALLET</h2>
+<details><summary>🔷 EVM itu apa? Walletnya apa?</summary><p>EVM itu keluarga jaringan yang cara kerjanya sama kayak Ethereum. Alamatnya selalu mulai <b>0x…</b></p><p><b>Alamat 0x kamu SAMA</b> di Ethereum, BSC (BNB Chain), Base, Arbitrum, Polygon, Optimism, Avalanche, dan EVM lain. Yang beda cuma jaringannya — saldo tiap jaringan pisah.</p><p>Wallet EVM: <b>MetaMask, Bitget Wallet, OKX Wallet, Rabby, Trust Wallet</b>.</p><p>⚠️ Kirim koin harus ke jaringan yang benar. Alamat sama, tapi salah jaringan = koin bisa nyangkut.</p></details>
+<details><summary>🟣 Solana wallet</summary><p>Solana bukan EVM. Alamatnya <b>bukan 0x</b>, huruf-angka panjang, contohnya mulai huruf besar/kecil campur.</p><p>Wallet: <b>Phantom, Solflare, Backpack</b>. Koin gasnya <b>SOL</b>.</p><p>Alamat Solana tidak bisa dipakai di EVM, begitu juga sebaliknya.</p></details>
+<details><summary>✈️ TON wallet</summary><p>TON itu jaringan Telegram. Banyak game dan mini app Telegram pakai ini.</p><p>Wallet: <b>Tonkeeper, MyTonWallet</b>, atau Wallet bawaan Telegram. Koin gasnya <b>TON</b>. Alamatnya biasanya mulai <b>UQ… / EQ…</b></p></details>
+<details><summary>🏦 Wallet vs exchange</summary><p><b>Wallet</b> (MetaMask, Phantom) = kunci di tangan kamu. Ini yang dipakai garap airdrop.</p><p><b>Exchange / CEX</b> (Bitget, Binance) = titip di perusahaan. Enak buat jual-beli, tapi alamat deposit exchange <b>jangan</b> dipakai connect / garap airdrop.</p></details>
+<details class="details-awas"><summary>🔐 Seed phrase &amp; private key</summary><p>Seed phrase itu 12/24 kata kunci wallet kamu. Private key sama bahayanya.</p><p><b>Siapa pun yang punya itu, punya semua isi wallet kamu.</b></p><ul><li>Jangan pernah dikasih ke admin, CS, situs, bot, atau teman.</li><li>Admin asli tidak akan pernah minta.</li><li>Jangan screenshot, jangan simpan di chat/notes/cloud.</li><li>Tulis di kertas, simpan aman.</li><li>Situs yang minta seed phrase = <b>scam, tutup</b>.</li></ul></details>
+
+<h2>⛽ JARINGAN &amp; BIAYA</h2>
+<details><summary>⛽ Gas fee itu apa?</summary><p>Biaya kecil buat jalanin transaksi di blockchain. Mint, swap, claim, kirim — semua butuh gas.</p><ul><li>Ethereum, Base, Arbitrum, Optimism → <b>ETH</b></li><li>BSC / BNB Chain → <b>BNB</b></li><li>Polygon → <b>POL</b></li><li>Avalanche → <b>AVAX</b></li><li>Solana → <b>SOL</b> • TON → <b>TON</b></li></ul><p>Gas dibayar di jaringan tempat transaksi jalan. Punya ETH di Ethereum tidak bisa buat gas di Base.</p></details>
+<details><summary>🧪 Testnet vs mainnet + faucet</summary><p><b>Mainnet</b> = jaringan asli, koinnya uang beneran.</p><p><b>Testnet</b> = jaringan latihan. Koinnya tidak ada harganya, jadi aman buat belajar dan sering gratis.</p><p><b>Faucet</b> = situs yang bagi koin testnet gratis. Tempel alamat wallet, tunggu koin masuk, baru kerjakan tugasnya.</p></details>
+<details><summary>🔌 Connect, sign, approve — bedanya?</summary><ul><li><b>Connect</b> — situs cuma lihat alamat kamu. Relatif aman.</li><li><b>Sign / tanda tangan</b> — bukti wallet itu punya kamu. Baca dulu isinya, jangan asal OK.</li><li><b>Approve</b> — kasih izin kontrak mengambil token kamu. <b>Ini yang bahaya.</b></li></ul><p>⚠️ <b>Approve unlimited</b> = izin ambil token itu tanpa batas, kapan pun. Kalau kontraknya scam, token bisa dikuras belakangan. Pilih jumlah pas kalau bisa, dan revoke izin yang sudah tidak dipakai (revoke.cash).</p><p>Transaksi yang tidak kamu paham = tolak.</p></details>
+
+<h2>💸 CAIR &amp; JUAL</h2>
+<details><summary>🎁 Claim dan jual hasil airdrop</summary><ol><li>Tunggu pengumuman resmi, cek link dari akun resmi proyek.</li><li>Connect wallet yang dulu dipakai garap.</li><li>Claim. Biasanya bayar gas kecil.</li><li>Jual di <b>DEX</b> (swap langsung dari wallet) atau kirim ke <b>CEX</b> kalau tokennya sudah listing.</li></ol><p><b>DEX</b> = Uniswap, PancakeSwap, Jupiter. Cepat, tapi cek alamat kontrak tokennya, banyak token palsu.</p><p><b>CEX</b> = Bitget, Binance. Harga biasanya lebih rapi, tapi harus deposit dulu dan jaringan harus benar.</p><p>Harga bisa turun cepat pas semua orang claim. Keputusan jual/tahan di kamu, bukan janji cuan.</p></details>
+<details><summary>🪪 KYC itu apa?</summary><p>Verifikasi identitas pakai KTP + selfie. Biasanya di exchange, kadang di airdrop.</p><p>KYC cuma di aplikasi/situs resmi yang jelas perusahaannya. Proyek tidak jelas minta KTP = skip. Data KTP bisa disalahgunakan.</p></details>
+<details><summary>👥 Multi akun &amp; sybil</summary><p><b>Sybil</b> = satu orang pakai banyak wallet/akun buat ambil jatah lebih.</p><p>Banyak proyek melarang dan mengeceknya. Ketahuan = <b>semua akun didiskualifikasi</b>, termasuk yang utama. Ikuti aturan tiap proyek; satu orang satu akun itu paling aman.</p></details>
 
 <h2>🛡️ ANTI SCAM</h2>
-<div class="box">🔐 Admin tidak pernah minta seed phrase, private key, password, atau OTP.<br><br>👛 Pisahkan wallet airdrop dari wallet utama.<br><br>🔎 Cek link sebelum connect, banyak situs palsu.<br><br>⚠️ DYOR — bukan saran finansial.</div>
+<details class="details-awas"><summary>🚨 Tanda-tanda scam</summary><ul><li>Minta seed phrase, private key, password, OTP.</li><li>“Claim sekarang, sisa 5 menit!” — diburu-buru biar tidak mikir.</li><li>Disuruh deposit / kirim koin dulu biar hadiah cair.</li><li>Admin/CS chat duluan, username mirip tapi beda huruf.</li><li>Link mirip situs resmi, beda satu huruf.</li><li>Token/NFT tiba-tiba masuk wallet, disuruh buka situsnya.</li><li>Janji hasil pasti, modal balik berkali lipat.</li><li>Aplikasi APK dari luar Play Store.</li></ul></details>
+<details><summary>✅ Biar aman</summary><ul><li>Wallet airdrop pisah, isinya seminimal mungkin.</li><li>Cek link dari channel/akun resmi, bukan dari DM.</li><li>Baca popup wallet sebelum OK: jaringan, jumlah, izin apa.</li><li>Revoke approve yang tidak dipakai.</li><li>Jangan klik link dari token/NFT misterius.</li><li>Ragu = tanya di EARN OBROLAN dulu, jangan connect dulu.</li></ul><p>Admin Pencari Airdrop cuma <b>@Ohsit1</b>, tidak pernah minta seed phrase, OTP, atau deposit.</p></details>
 
-<h2 id="faq">❓ FAQ</h2>
-<details><summary>Airdrop itu apa?</summary><p>Reward gratis dari proyek crypto buat user awal, biasanya tugas simpel atau testnet.</p></details>
-<details><summary>Modalnya berapa?</summary><p>Fokus kami gratis / tanpa deposit. Biaya apa pun ditulis jelas.</p></details>
-<details><summary>Kapan cair?</summary><p>Tergantung proyeknya, bisa minggu sampai bulan, dan tidak semua cair.</p></details>
-<details><summary>Mau tanya-tanya?</summary><p>Masuk EARN OBROLAN, atau hubungi admin @Ohsit1.</p></details>
+<h2>📖 ISTILAH</h2>
+<details class="istilah"><summary>📖 Kamus singkat</summary><ul>
+<li><b>DYOR</b> — riset sendiri, jangan telan mentah-mentah.</li>
+<li><b>FCFS</b> — siapa cepat dia dapat.</li>
+<li><b>Snapshot</b> — foto data wallet di waktu tertentu buat tentukan yang berhak.</li>
+<li><b>TGE</b> — hari token resmi diluncurkan.</li>
+<li><b>Vesting</b> — token cair bertahap, tidak sekaligus.</li>
+<li><b>Whitelist / WL</b> — daftar yang boleh ikut duluan.</li>
+<li><b>Mint</b> — cetak NFT/token dari kontrak.</li>
+<li><b>Bridge</b> — pindahkan koin antar jaringan.</li>
+<li><b>Swap</b> — tukar koin di DEX.</li>
+<li><b>Staking</b> — kunci koin buat dapat reward.</li>
+<li><b>LP</b> — kasih likuiditas sepasang koin ke DEX.</li>
+<li><b>Faucet</b> — pembagi koin testnet gratis.</li>
+<li><b>RPC</b> — alamat server jaringan yang diisi di wallet.</li>
+<li><b>Gas</b> — biaya transaksi.</li>
+<li><b>Claim</b> — ambil hadiah yang sudah jadi hak kamu.</li>
+<li><b>Eligible</b> — berhak dapat. <b>Not eligible</b> — tidak berhak.</li>
+<li><b>FOMO</b> — takut ketinggalan, lalu asal ikut.</li>
+<li><b>Mainnet / testnet</b> — jaringan asli / latihan.</li>
+<li><b>DEX / CEX</b> — exchange di blockchain / perusahaan.</li>
+<li><b>Revoke</b> — cabut izin approve.</li>
+</ul></details>
+<details><summary>❓ Masih bingung?</summary><p>Tanya di grup EARN OBROLAN atau hubungi admin @Ohsit1. Info di sini edukasi, bukan saran finansial, dan tidak ada janji hasil.</p></details>
 </div>
 <div class="halaman" id="hal-admin">
 <section class="hero"><div class="ring"><img src="logo.jpg" alt="Pencari Airdrop"></div>
@@ -134,23 +216,41 @@ const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
 document.getElementById("salin").onclick=async e=>{try{await navigator.clipboard.writeText("VNKRTH");e.target.textContent="✓ Disalin"}catch(_){e.target.textContent="VNKRTH"}};
 const uang=v=>v>=1e12?"$"+(v/1e12).toFixed(2)+" T":v>=1e9?"$"+(v/1e9).toFixed(1)+" M":"$"+(v/1e6).toFixed(0)+" jt";
 const hargaFmt=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:v<1?4:2,maximumFractionDigits:v<1?4:2});
-function spark(a,naik){if(!a||a.length<2)return "";const w=76,h=26,mn=Math.min(...a),mx=Math.max(...a),d=a.filter((_,i)=>i%6==0).map((v,i,arr)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/((mx-mn)||1)*h).toFixed(1)}`).join(" ");
+function spark(a,naik){if(!a||a.length<2)return "";const w=56,h=15,mn=Math.min(...a),mx=Math.max(...a),d=a.filter((_,i)=>i%6==0).map((v,i,arr)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/((mx-mn)||1)*h).toFixed(1)}`).join(" ");
  return `<svg class="spark" width="${w}" height="${h}"><polyline points="${d}" fill="none" stroke="${naik?"#34d399":"#fb7185"}" stroke-width="2"/></svg>`}
+
+let koinData=[],modeMarket="top";
+function tampilMarket(){
+ const q=document.getElementById("cari-koin").value.trim().toLowerCase();
+ let a=[...koinData];
+ if(q) a=a.filter(x=>x.symbol.toLowerCase().includes(q)||x.name.toLowerCase().includes(q));
+ else if(modeMarket==="gainers") a.sort((x,y)=>(y.price_change_percentage_24h||0)-(x.price_change_percentage_24h||0));
+ else if(modeMarket==="losers") a.sort((x,y)=>(x.price_change_percentage_24h||0)-(y.price_change_percentage_24h||0));
+ a=a.slice(0,20);
+ document.getElementById("harga").innerHTML=a.length?a.map((x,i)=>{const p=x.price_change_percentage_24h||0;
+  return `<div class="ex-row"><span class="ex-no">${q||modeMarket==="top"?x.market_cap_rank:i+1}</span>
+  <div class="ex-koin"><img src="${x.image}" alt="" loading="lazy"><div><b>${x.symbol.toUpperCase()}</b><small>${x.name} • ${uang(x.market_cap)}</small></div></div>
+  <div class="ex-harga">${hargaFmt(x.current_price)}${spark(x.sparkline_in_7d?.price,p>=0)}</div>
+  <span class="pill ${p>=0?"naik":"turun"}">${p>=0?"+":""}${p.toFixed(2)}%</span></div>`}).join("")
+  :'<div class="ex-kosong">Koin nggak ketemu.</div>';
+}
+document.querySelectorAll(".ex-tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".ex-tabs button").forEach(x=>x.classList.remove("aktif"));
+ b.classList.add("aktif");modeMarket=b.dataset.mode;tampilMarket();});
+document.getElementById("cari-koin").oninput=tampilMarket;
 async function muat(){
  try{
   const [g,f,c]=await Promise.all([
    fetch("https://api.coingecko.com/api/v3/global").then(r=>r.json()),
    fetch("https://api.alternative.me/fng/?limit=1").then(r=>r.json()).catch(()=>null),
-   fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=true&price_change_percentage=24h").then(r=>r.json())]);
+   fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=24h").then(r=>r.json())]);
   const d=g.data,p=d.market_cap_change_percentage_24h_usd,fg=f?.data?.[0];
   document.getElementById("global").innerHTML=`
    <div class="mcard"><small>💰 TOTAL MARKET CAP</small><b>${uang(d.total_market_cap.usd)}</b><small class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}% 24 jam</small></div>
    <div class="mcard"><small>🔄 VOLUME 24 JAM</small><b>${uang(d.total_volume.usd)}</b><small>${d.markets.toLocaleString()} market</small></div>
    <div class="mcard"><small>₿ DOMINASI BTC</small><b>${d.market_cap_percentage.btc.toFixed(1)}%</b><small>ETH ${d.market_cap_percentage.eth.toFixed(1)}%</small></div>
    <div class="mcard"><small>😱 FEAR & GREED</small><b>${fg?fg.value+" / 100":"-"}</b><small>${fg?fg.value_classification:""}</small><div class="gauge"><i style="left:${fg?fg.value:50}%"></i></div></div>`;
-  document.getElementById("harga").innerHTML=c.map(x=>{const p=x.price_change_percentage_24h||0;
-   return `<div class="coin"><div style="min-width:0"><img src="${x.image}" alt="${x.symbol}"><span class="rank">#${x.market_cap_rank}</span> <b>${x.symbol.toUpperCase()}</b><br><small>${x.name} • ${uang(x.market_cap)}</small></div>
-   <div style="text-align:right"><div class="price">${hargaFmt(x.current_price)}</div><small class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}%</small><br>${spark(x.sparkline_in_7d?.price,p>=0)}</div></div>`}).join("");
+  if(Array.isArray(c)&&c.length){koinData=c;tampilMarket();}
   document.getElementById("waktu").textContent=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
  }catch(e){document.getElementById("harga").innerHTML='<div class="box">Data market lagi nggak bisa diambil, coba lagi sebentar.</div>'}
 }
@@ -159,6 +259,6 @@ document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("aktif"));
  document.getElementById("hal-"+b.dataset.hal).classList.add("aktif"); b.classList.add("aktif");
- window.scrollTo({top:0}); if(b.dataset.hal==="market") muat();});
+ window.scrollTo({top:0}); if(b.dataset.hal==="market"&&!koinData.length) muat();});
 muat(); setInterval(muat,120000);
 </script></body></html>
