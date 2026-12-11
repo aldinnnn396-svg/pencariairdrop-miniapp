@@ -3,68 +3,119 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pencari Airdrop</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f17;color:#eef2f8}
-.wrap{max-width:520px;margin:auto;padding:20px 16px 36px}
-.hero{background:linear-gradient(145deg,#17263f,#0f766e 130%);border:1px solid #263650;border-radius:24px;padding:26px 20px;text-align:center}
-.logo{width:76px;height:76px;margin:auto;border-radius:22px;background:#f59e0b;display:grid;place-items:center;font-size:38px}
-h1{margin:14px 0 4px;font-size:27px} .sub{color:#b9c6d8;font-size:14px;line-height:1.5}
-.btn{display:block;text-decoration:none;text-align:center;font-weight:700;border-radius:14px;padding:14px;margin-top:18px;background:#f59e0b;color:#161006}
-h2{font-size:16px;margin:24px 2px 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card,.coin,.box{background:#131b28;border:1px solid #223047;border-radius:18px;padding:16px}
-a.card{color:#eef2f8;text-decoration:none} .card:active{transform:scale(.98)}
-.ico{font-size:26px}.card b{display:block;margin:9px 0 3px}.card span,.box,.coin small{color:#9fb0c5;font-size:13px;line-height:1.55}
-.coin{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.price{font-weight:800}.up{color:#34d399}.down{color:#fb7185}
-.box{margin-bottom:10px}.box b{color:#fff}
-details{background:#131b28;border:1px solid #223047;border-radius:16px;padding:14px 16px;margin-bottom:8px}
-summary{font-weight:700;cursor:pointer}details p{color:#9fb0c5;font-size:13px;line-height:1.6}
-.foot{text-align:center;color:#72849c;font-size:12px;margin-top:24px;line-height:1.6}
+:root{--gold:#f5c451;--teal:#17d6c2;--silver:#d7dde8;--mut:#8e9bb0}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#f2f5fa;background:#05070b;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:
+ radial-gradient(560px 380px at 85% -5%,rgba(23,214,194,.28),transparent 65%),
+ radial-gradient(520px 360px at -10% 22%,rgba(245,196,81,.20),transparent 65%),
+ radial-gradient(500px 500px at 110% 78%,rgba(59,130,246,.18),transparent 65%),
+ linear-gradient(180deg,#070a11,#05070b 55%,#080b12);z-index:-2}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1px),radial-gradient(rgba(245,196,81,.6) 1px,transparent 1px);background-size:90px 90px,150px 150px;background-position:0 0,40px 60px}
+.wrap{max-width:520px;margin:auto;padding:16px 15px 100px}
+.ticker{overflow:hidden;border:1px solid rgba(245,196,81,.35);background:rgba(10,14,22,.82);border-radius:999px;padding:8px 0;font-size:12px;font-weight:700;white-space:nowrap}
+.ticker div{display:inline-block;animation:jalan 22s linear infinite}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.hero{position:relative;margin-top:14px;padding:30px 20px 22px;text-align:center;border-radius:28px;overflow:hidden;
+ background:linear-gradient(160deg,rgba(38,48,68,.92),rgba(9,13,21,.96) 48%,rgba(4,43,42,.92));
+ border:1px solid rgba(215,221,232,.35);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;left:50%;top:-190px;transform:translateX(-50%);background:radial-gradient(circle,rgba(245,196,81,.5),transparent 68%);filter:blur(8px)}
+.ring{position:relative;width:154px;height:154px;margin:auto;border-radius:50%;padding:4px;background:conic-gradient(from 20deg,#6b7280,#f8fafc,#f5c451,#17d6c2,#f8fafc,#6b7280);box-shadow:0 0 45px rgba(23,214,194,.35),0 18px 35px rgba(0,0,0,.6);animation:naik 3.5s ease-in-out infinite}
+@keyframes naik{50%{transform:translateY(-7px)}}
+.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.badge{display:inline-block;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#07110f;background:linear-gradient(90deg,var(--teal),#8ff5e8)}
+h1{font-family:Orbitron,sans-serif;font-size:29px;line-height:1.12;margin:12px 0 6px;background:linear-gradient(180deg,#fff,#aeb9ca 55%,#f5c451);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b7c2d4;font-size:14px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 4px}
+.stat b{display:block;font-size:16px;color:var(--gold)}.stat span{font-size:10px;color:var(--mut);letter-spacing:.5px}
+.btn{display:block;text-decoration:none;text-align:center;font-weight:800;border-radius:16px;padding:16px;color:#171006;background:linear-gradient(90deg,#b9821e,#f5c451 45%,#ffe29a);box-shadow:0 12px 30px rgba(245,196,81,.28)}
+.btn2{margin-top:9px;color:#eafffb;background:rgba(23,214,194,.12);border:1px solid rgba(23,214,194,.55);box-shadow:none}
+h2{font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:1px;margin:28px 2px 12px;display:flex;align-items:center;gap:10px}
+h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(245,196,81,.7),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card,.coin,.box,details{background:linear-gradient(150deg,rgba(31,41,59,.92),rgba(10,15,24,.96));border:1px solid rgba(180,195,220,.18);border-radius:20px;box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}
+a.card{color:#fff;text-decoration:none;padding:17px;position:relative;overflow:hidden}
+a.card:before{content:"";position:absolute;width:90px;height:90px;right:-45px;top:-45px;border-radius:50%;background:var(--c);opacity:.28;filter:blur(4px)}
+a.card:active{transform:scale(.97)}
+.ico{width:48px;height:48px;display:grid;place-items:center;font-size:24px;border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16)}
+.card b{display:block;margin:12px 0 4px}.card span,.box,.coin small{color:var(--mut);font-size:13px;line-height:1.55}
+.coin{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:9px}
+.sym{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#111;background:var(--c);float:left;margin-right:11px}
+.price{font-weight:800;font-size:16px}.up{color:#34d399!important}.down{color:#fb7185!important}
+.promo{padding:20px;border-radius:22px;background:linear-gradient(130deg,#3a2a05,#151006 55%,#063b36);border:1px solid rgba(245,196,81,.55)}
+.promo b{font-size:18px}.promo p{color:#cbd5e1;font-size:13px;line-height:1.6}
+.code{display:flex;gap:8px}.code span{flex:1;text-align:center;letter-spacing:3px;font-weight:900;padding:12px;border:1px dashed var(--gold);border-radius:12px;color:var(--gold)}
+.code button{border:0;border-radius:12px;padding:0 16px;font-weight:800;background:var(--gold)}
+.box{padding:17px;margin-bottom:10px}.box b{color:#fff}
+details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:pointer}details p{color:var(--mut);font-size:13px;line-height:1.65}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(480px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);padding:9px;border-radius:22px;background:rgba(8,12,20,.9);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 45px rgba(0,0,0,.6)}
+.nav a{color:#cbd5e1;text-decoration:none;text-align:center;font-size:10px;font-weight:700}.nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.foot{text-align:center;color:#66758c;font-size:12px;margin-top:26px;line-height:1.7}
 </style></head><body><div class="wrap">
-<section class="hero"><div class="logo">🪂</div><h1>Pencari Airdrop</h1>
-<div class="sub">Info airdrop, garapan gratis &amp; testnet, update crypto.<br>Gratis dulu, jelas syaratnya, anti scam.</div>
-<a class="btn" href="https://t.me/Pencariairdrop6">📢 Masuk Channel Airdrop</a></section>
+<div class="ticker"><div>🪂 AIRDROP GRATIS &nbsp;•&nbsp; 🧪 TESTNET &nbsp;•&nbsp; ⚡ GARAPAN INSTAN &nbsp;•&nbsp; 🛡️ ANTI SCAM &nbsp;•&nbsp; 🚫 TANPA DEPOSIT &nbsp;•&nbsp; 🪂 AIRDROP GRATIS &nbsp;•&nbsp; 🧪 TESTNET &nbsp;•&nbsp; ⚡ GARAPAN INSTAN &nbsp;•&nbsp; 🛡️ ANTI SCAM &nbsp;•&nbsp; 🚫 TANPA DEPOSIT &nbsp;•&nbsp; </div></div>
 
-<h2>📊 Harga Crypto <small id="waktu" style="color:#72849c;font-weight:400"></small></h2>
+<section class="hero">
+<div class="ring"><img src="logo.jpg" alt="Pencari Airdrop"></div>
+<div class="badge">● CHANNEL RESMI</div>
+<h1>PENCARI<br>AIRDROP</h1>
+<div class="sub">Berburu airdrop gratis, testnet, dan garapan instan.<br>Jelas syaratnya. Tanpa janji manis.</div>
+<div class="stats"><div class="stat"><b>GRATIS</b><span>FOKUS UTAMA</span></div><div class="stat"><b>24/7</b><span>UPDATE INFO</span></div><div class="stat"><b>DYOR</b><span>ANTI SCAM</span></div></div>
+<a class="btn" href="https://t.me/Pencariairdrop6">🚀 MASUK CHANNEL AIRDROP</a>
+<a class="btn btn2" href="https://t.me/EARNOBROLAN">💬 Grup EARN OBROLAN</a>
+</section>
+
+<h2>📊 HARGA LIVE <small id="waktu" style="color:#72849c;font-family:Inter;letter-spacing:0"></small></h2>
 <div id="harga"><div class="box">Mengambil harga…</div></div>
 
-<h2>Menu</h2><div class="grid">
-<a class="card" href="https://t.me/Pencariairdrop6"><div class="ico">📢</div><b>Channel</b><span>Garapan terbaru</span></a>
-<a class="card" href="https://t.me/EARNOBROLAN"><div class="ico">💬</div><b>EARN OBROLAN</b><span>Grup diskusi</span></a>
-<a class="card" href="https://aldinnnn396-svg.github.io/pencariairdrop/"><div class="ico">🌐</div><b>Website</b><span>Pencari Airdrop</span></a>
-<a class="card" href="https://partner.bitgetapps.com/bg/VNKRTH"><div class="ico">🎁</div><b>Bitget</b><span>Link partner resmi</span></a>
-<a class="card" href="https://t.me/Ohsit1"><div class="ico">👤</div><b>Admin</b><span>@Ohsit1</span></a>
-<a class="card" href="#faq"><div class="ico">❓</div><b>FAQ</b><span>Tanya jawab</span></a>
+<h2>⚡ MENU UTAMA</h2><div class="grid">
+<a class="card" style="--c:#229ed9" href="https://t.me/Pencariairdrop6"><div class="ico">📢</div><b>Channel</b><span>Garapan terbaru tiap hari</span></a>
+<a class="card" style="--c:#17d6c2" href="https://t.me/EARNOBROLAN"><div class="ico">💬</div><b>EARN OBROLAN</b><span>Diskusi &amp; tanya jawab</span></a>
+<a class="card" style="--c:#f5c451" href="https://aldinnnn396-svg.github.io/pencariairdrop/"><div class="ico">🌐</div><b>Website</b><span>Profil Pencari Airdrop</span></a>
+<a class="card" style="--c:#a78bfa" href="https://t.me/Ohsit1"><div class="ico">👑</div><b>Admin</b><span>@Ohsit1</span></a>
 </div>
 
-<h2>🪂 Tentang Airdrop</h2>
-<div class="box"><b>Fokus gratis &amp; testnet.</b><br>Semua garapan terbaru diposting di channel. Kalau ada biaya, akan ditulis jelas. Airdrop tidak ada yang pasti cair, jadi jangan deposit cuma karena dijanjikan hasil besar.</div>
+<h2>🎁 PARTNER</h2>
+<section class="promo"><b>Bitget Partner</b><p>Daftar lewat link partner Pencari Airdrop. Kode referral:</p>
+<div class="code"><span>VNKRTH</span><button id="salin">Salin</button></div>
+<a class="btn" style="margin-top:14px" href="https://partner.bitgetapps.com/bg/VNKRTH">Buka Bitget →</a></section>
 
-<h2>🛡️ Anti Scam</h2>
-<div class="box">1. Admin tidak pernah minta seed phrase, private key, password, atau OTP.<br>2. Pakai wallet khusus airdrop, pisahkan dari wallet utama.<br>3. Cek link sebelum connect, banyak situs palsu.<br>4. DYOR — bukan saran finansial.</div>
+<h2>🪂 CARA MAINNYA</h2>
+<div class="box"><b>1. Pantau channel</b><br>Garapan gratis &amp; testnet diposting lengkap dengan syaratnya.</div>
+<div class="box"><b>2. Kerjakan yang gratis</b><br>Pakai wallet khusus airdrop. Kalau ada biaya, ditulis jelas di postingan.</div>
+<div class="box"><b>3. Sabar, jangan FOMO</b><br>Airdrop tidak ada yang pasti cair. Jangan deposit cuma karena dijanjikan hasil besar.</div>
+
+<h2>🛡️ ANTI SCAM</h2>
+<div class="box">🔐 Admin tidak pernah minta seed phrase, private key, password, atau OTP.<br><br>👛 Pisahkan wallet airdrop dari wallet utama.<br><br>🔎 Cek link sebelum connect, banyak situs palsu.<br><br>⚠️ DYOR — bukan saran finansial.</div>
 
 <h2 id="faq">❓ FAQ</h2>
 <details><summary>Airdrop itu apa?</summary><p>Reward gratis dari proyek crypto buat user awal, biasanya tugas simpel atau testnet.</p></details>
-<details><summary>Modalnya berapa?</summary><p>Fokus kami gratis / tanpa deposit. Biaya apa pun ditulis jelas di postingan.</p></details>
+<details><summary>Modalnya berapa?</summary><p>Fokus kami gratis / tanpa deposit. Biaya apa pun ditulis jelas.</p></details>
 <details><summary>Kapan cair?</summary><p>Tergantung proyeknya, bisa minggu sampai bulan, dan tidak semua cair.</p></details>
-<details><summary>Mau tanya-tanya?</summary><p>Masuk grup EARN OBROLAN, atau hubungi admin @Ohsit1.</p></details>
-
-<div class="foot">Pencari Airdrop • Admin @Ohsit1<br>DYOR — info ini bukan saran finansial.</div>
-</div><script>
+<details><summary>Mau tanya-tanya?</summary><p>Masuk EARN OBROLAN, atau hubungi admin @Ohsit1.</p></details>
+<div class="foot">PENCARI AIRDROP • Admin @Ohsit1<br>DYOR — info ini bukan saran finansial.</div>
+</div>
+<nav class="nav">
+<a href="https://t.me/Pencariairdrop6"><i>📢</i>Channel</a>
+<a href="https://t.me/EARNOBROLAN"><i>💬</i>Grup</a>
+<a href="#harga"><i>📊</i>Harga</a>
+<a href="#faq"><i>❓</i>FAQ</a></nav>
+<script>
 const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
-const coins=[["BTCUSDT","BTC","₿"],["ETHUSDT","ETH","Ξ"],["BNBUSDT","BNB","◆"],["SOLUSDT","SOL","◎"]];
+document.getElementById("salin").onclick=async e=>{try{await navigator.clipboard.writeText("VNKRTH");e.target.textContent="✓ Disalin"}catch(_){e.target.textContent="VNKRTH"}};
+const coins=[["BTCUSDT","BTC","Bitcoin","₿","#f7931a"],["ETHUSDT","ETH","Ethereum","Ξ","#a5b4fc"],["BNBUSDT","BNB","BNB Chain","◆","#f5c451"],["SOLUSDT","SOL","Solana","◎","#17d6c2"]];
 async function harga(){
  try{
   const s=encodeURIComponent(JSON.stringify(coins.map(c=>c[0])));
   const r=await fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+s);
   const d=Object.fromEntries((await r.json()).map(x=>[x.symbol,x]));
-  document.getElementById("harga").innerHTML=coins.map(([s,n,i])=>{
+  document.getElementById("harga").innerHTML=coins.map(([s,n,full,i,c])=>{
     const x=d[s],p=+x.priceChangePercent,v=+x.lastPrice;
-    return `<div class="coin"><div><b>${i} ${n}</b><br><small>24 jam</small></div><div style="text-align:right"><div class="price">$${v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</div><small class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}%</small></div></div>`}).join("");
-  document.getElementById("waktu").textContent="• "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
- }catch(e){document.getElementById("harga").innerHTML='<div class="box">Harga lagi nggak bisa diambil. Coba buka lagi sebentar.</div>'}
+    return `<div class="coin"><div><span class="sym" style="--c:${c}">${i}</span><b>${n}</b><br><small>${full}</small></div><div style="text-align:right"><div class="price">$${v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</div><small class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}% 24j</small></div></div>`}).join("");
+  document.getElementById("waktu").textContent=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
+ }catch(e){document.getElementById("harga").innerHTML='<div class="box">Harga lagi nggak bisa diambil.</div>'}
 }
 harga(); setInterval(harga,60000);
 </script></body></html>
