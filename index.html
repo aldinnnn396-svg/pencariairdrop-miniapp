@@ -319,7 +319,7 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <input class="fee-input" id="fee-wallet" placeholder="Alamat wallet BSC kamu (0x…)" autocomplete="off" autocapitalize="none" spellcheck="false">
 <button class="home-cta" id="fee-klaim" disabled>Belum dibuka</button>
 <div class="fee-pesan" id="fee-pesan"></div>
-<div class="fee-catatan">BSC • 1 akun • 1 wallet • FCFS</div>
+<div class="fee-catatan">BSC • 1 akun • 1 wallet • FCFS<br><button id="fee-cek-lagi" type="button" style="margin-top:8px;border:1px solid rgba(180,195,220,.2);background:transparent;color:#17d6c2;border-radius:99px;padding:7px 16px;font:800 12px Inter;cursor:pointer">↻ Cek tugas lagi</button></div>
 </div>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
@@ -430,6 +430,7 @@ muat(); setInterval(muat,120000);
 /* Fee Gratis: status live dari Worker; klaim hanya jalan kalau server membuka. */
 const FEE_API="https://pencari-fee-gratis.aldinnnn396.workers.dev";
 const feeEl=id=>document.getElementById(id);
+let feeTugasBeres=false,feeKirim=false,feeMuatJalan=false;
 const feeHeaders=()=>({"content-type":"application/json","x-telegram-init-data":window.Telegram?.WebApp?.initData||""});
 function feeTampilKlaim(c){
  const btn=feeEl("fee-klaim"),pesan=feeEl("fee-pesan");
@@ -439,29 +440,36 @@ function feeTampilKlaim(c){
  if(c.txUrl){const a=document.createElement("a");a.href=c.txUrl;a.textContent="Lihat bukti di BscScan ›";pesan.append(document.createElement("br"),a);}
 }
 async function feeMuat(){
+ if(feeMuatJalan||feeKirim)return; feeMuatJalan=true;
  let s;
  try{const r=await fetch(FEE_API+"/status",{headers:feeHeaders()}); if(!r.ok) throw 0; s=await r.json();}
- catch(_){feeEl("fee-pesan").textContent="Server lagi tidak bisa dihubungi.";return;}
+ catch(_){feeEl("fee-pesan").textContent="Server lagi tidak bisa dihubungi.";feeMuatJalan=false;return;}
  feeEl("fee-sisa").textContent=`${s.remaining}/${s.slots}`;
  feeEl("fee-jumlah").textContent=s.amountBnb+" BNB";
  feeEl("fee-bar").style.width=(s.slots?s.remaining/s.slots*100:0)+"%";
  feeEl("fee-sub").textContent=s.enabled&&(!s.testMode||s.claimAllowed===true)?"FCFS, kuota terbatas":"Belum dibuka";
  [["channel","1"],["group","2"]].forEach(([k,n])=>{const el=feeEl("fee-cek-"+k),done=!!s.tasks?.[k];el.classList.toggle("ok",done);el.textContent=done?"✓":n;});
- if(s.myClaim){feeEl("fee-wallet").value=s.myClaim.wallet;feeTampilKlaim(s.myClaim);return;}
+ feeTugasBeres=!!(s.tasks?.channel&&s.tasks?.group)||!!s.myClaim;
+ if(s.myClaim){feeEl("fee-wallet").value=s.myClaim.wallet;feeTampilKlaim(s.myClaim);feeMuatJalan=false;return;}
  const btn=feeEl("fee-klaim"),tugas=!!(s.tasks?.channel&&s.tasks?.group);
  btn.disabled=!(s.enabled&&(!s.testMode||s.claimAllowed===true)&&s.remaining>0&&tugas);
  btn.textContent=!s.enabled||(s.testMode&&s.claimAllowed!==true)?"Belum dibuka":s.remaining<1?"Kuota habis":!s.tasks?"Buka dari bot Telegram":!tugas?"Selesaikan tugas dulu":"Klaim Fee Gratis";
+ feeMuatJalan=false;
 }
 feeEl("fee-klaim").onclick=async()=>{
  const btn=feeEl("fee-klaim"),wallet=feeEl("fee-wallet").value.trim(),pesan=feeEl("fee-pesan");
  if(!/^0x[0-9a-fA-F]{40}$/.test(wallet)){pesan.className="fee-pesan gagal";pesan.textContent="Alamat wallet BSC tidak valid.";return;}
- btn.disabled=true;btn.textContent="Mengirim…";
+ btn.disabled=true;btn.textContent="Mengirim…";feeKirim=true;
  try{
   const r=await fetch(FEE_API+"/claim",{method:"POST",headers:feeHeaders(),body:JSON.stringify({wallet})});
   const d=await r.json().catch(()=>({}));
   if(d.myClaim) feeTampilKlaim(d.myClaim);
   if(d.error){pesan.className="fee-pesan gagal";pesan.textContent=d.error;}
  }catch(_){pesan.className="fee-pesan gagal";pesan.textContent="Gagal terhubung. Coba lagi, tidak akan terkirim dua kali.";}
- feeMuat();
+ feeKirim=false;feeMuat();
 };
+feeEl("fee-cek-lagi").onclick=()=>feeMuat();
+setInterval(()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();},4000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&feeEl("hal-fee").classList.contains("aktif"))feeMuat();});
+window.addEventListener("focus",()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();});
 </script></body></html>
