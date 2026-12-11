@@ -165,6 +165,14 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 .p-isi ul,.p-isi ol{margin:0 0 9px}
 .p-isi li{margin:4px 0}
 .p-kosong{display:none;padding:28px 16px;text-align:center;color:var(--mut);font-size:13px}
+/* Admin */
+#hal-admin{padding-top:6px}
+#hal-admin .home-head img{width:64px;height:64px}
+#hal-admin .home-head h1{font-size:18px}
+#hal-admin .home-cta{margin-top:18px}
+.aman .baris{padding:12px 15px}
+.aman .kotak{width:34px;height:34px;border-radius:10px}
+.aman b{font-size:13.5px;font-weight:700}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -276,18 +284,27 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <div class="p-kosong" id="panduan-kosong">Nggak ketemu. Coba kata lain.</div>
 </div>
 <div class="halaman" id="hal-admin">
-<section class="hero"><div class="ring"><img src="logo.jpg" alt="Pencari Airdrop"></div>
-<div class="sub">👑 ADMIN PENCARI AIRDROP</div>
-<a class="cta" href="https://t.me/Ohsit1">✈️ Chat @Ohsit1</a>
-<a class="cta2" href="https://t.me/Pencariairdrop6">🪂 Channel</a></section>
-<h2>⚡ KONTAK</h2>
-<div class="grid">
-<a class="card c1" href="https://t.me/Ohsit1"><div class="ico">✈️</div><b>Telegram</b><span>@Ohsit1</span></a>
-<a class="card c2" href="https://t.me/EARNOBROLAN"><div class="ico">💬</div><b>Grup</b><span>EARN OBROLAN</span></a>
-<a class="card c4" style="grid-column:1/-1" href="https://partner.bitgetapps.com/bg/VNKRTH"><div class="ico"><img src="bitget.png" alt="Bitget" style="width:34px;height:34px;border-radius:9px"></div><b>Bitget</b><span>VNKRTH</span></a>
-</div>
-<h2>🛡️ ADMIN ASLI</h2>
-<div class="box"><p>✅ Cuma <b>@Ohsit1</b></p><p>🚫 Nggak pernah minta seed phrase / OTP</p><p>🚫 Nggak pernah minta deposit</p></div>
+<header class="home-head">
+<img src="logo.jpg" alt="Pencari Airdrop">
+<div><h1>Admin Pencari Airdrop <svg class="centang" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#17d6c2"/><path d="m8 12.5 2.5 2.5L16 9.5" fill="none" stroke="#04201c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><p>@Ohsit1</p></div>
+</header>
+
+<a class="home-cta" href="https://t.me/Ohsit1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Chat Admin</a>
+
+<div class="label">Kontak</div>
+<section class="panel daftar">
+<a class="baris" href="https://t.me/Ohsit1"><span class="kotak w-biru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><div><b>Telegram</b><small>@Ohsit1</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://t.me/Pencariairdrop6"><span class="kotak w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><div><b>Channel</b><small>@Pencariairdrop6</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://t.me/EARNOBROLAN"><span class="kotak w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Grup</b><small>EARN OBROLAN</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://partner.bitgetapps.com/bg/VNKRTH"><img class="bitget-logo" src="bitget.png" alt="Bitget"><div><b>Daftar Bitget Affiliate</b><small>Kode VNKRTH</small></div><span class="panah">›</span></a>
+</section>
+
+<div class="label">Admin asli</div>
+<section class="panel daftar aman">
+<div class="baris"><span class="kotak w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Cuma @Ohsit1</b></div></div>
+<div class="baris"><span class="kotak w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg></span><div><b>Nggak pernah minta seed phrase / OTP</b></div></div>
+<div class="baris"><span class="kotak w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13"/></svg></span><div><b>Nggak pernah minta deposit</b></div></div>
+</section>
 </div>
 <div class="foot">PENCARI AIRDROP • Admin @Ohsit1<br>DYOR — info ini bukan saran finansial.</div>
 </div>
