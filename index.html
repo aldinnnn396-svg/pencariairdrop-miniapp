@@ -8,8 +8,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#f5c451;--teal:#17d6c2;--silver:#d7dde8;--mut:#8e9bb0}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#f2f5fa;background:#05070b;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:url(bg.webp) center top/cover no-repeat;z-index:-2}
-body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,5,9,.18),rgba(3,5,9,.55) 45%,rgba(3,5,9,.78))}
+body:before{content:"";position:fixed;inset:0;background:url(bg2.webp) center top/cover no-repeat;z-index:-2}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,5,9,.05),rgba(3,5,9,.28) 45%,rgba(3,5,9,.45))}
 .wrap{max-width:520px;margin:auto;padding:16px 15px 100px}
 .ticker{overflow:hidden;border:1px solid rgba(245,196,81,.35);background:rgba(10,14,22,.82);border-radius:999px;padding:8px 0;font-size:12px;font-weight:700;white-space:nowrap}
 .ticker div{display:inline-block;animation:jalan 22s linear infinite}
@@ -107,13 +107,28 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 <details><summary>Kapan cair?</summary><p>Tergantung proyeknya, bisa minggu sampai bulan, dan tidak semua cair.</p></details>
 <details><summary>Mau tanya-tanya?</summary><p>Masuk EARN OBROLAN, atau hubungi admin @Ohsit1.</p></details>
 </div>
+<div class="halaman" id="hal-admin">
+<section class="hero"><div class="ring"><img src="logo.jpg" alt="Pencari Airdrop"></div>
+<div class="sub">👑 ADMIN PENCARI AIRDROP</div>
+<a class="cta" href="https://t.me/Ohsit1">✈️ Chat @Ohsit1</a>
+<a class="cta2" href="https://t.me/Pencariairdrop6">🪂 Channel</a></section>
+<h2>⚡ KONTAK</h2>
+<div class="grid">
+<a class="card c1" href="https://t.me/Ohsit1"><div class="ico">✈️</div><b>Telegram</b><span>@Ohsit1</span></a>
+<a class="card c2" href="https://t.me/EARNOBROLAN"><div class="ico">💬</div><b>Grup</b><span>EARN OBROLAN</span></a>
+<a class="card c3" href="https://aldinnnn396-svg.github.io/pencariairdrop/"><div class="ico">🌐</div><b>Website</b><span></span></a>
+<a class="card c4" href="https://partner.bitgetapps.com/bg/VNKRTH"><div class="ico">🟦</div><b>Bitget</b><span>VNKRTH</span></a>
+</div>
+<h2>🛡️ ADMIN ASLI</h2>
+<div class="box"><p>✅ Cuma <b>@Ohsit1</b></p><p>🚫 Nggak pernah minta seed phrase / OTP</p><p>🚫 Nggak pernah minta deposit</p></div>
+</div>
 <div class="foot">PENCARI AIRDROP • Admin @Ohsit1<br>DYOR — info ini bukan saran finansial.</div>
 </div>
 <nav class="nav">
 <button class="aktif" data-hal="channel"><i>🪂</i>Channel</button>
 <button data-hal="market"><i>📊</i>Market</button>
 <button data-hal="panduan"><i>🛡️</i>Panduan</button>
-<a href="https://t.me/Ohsit1"><i>👑</i>Admin</a></nav>
+<button data-hal="admin"><i>👑</i>Admin</button></nav>
 <script>
 const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
 document.getElementById("salin").onclick=async e=>{try{await navigator.clipboard.writeText("VNKRTH");e.target.textContent="✓ Disalin"}catch(_){e.target.textContent="VNKRTH"}};
