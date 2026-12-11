@@ -58,9 +58,16 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 .gauge i{position:absolute;top:-4px;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid #111827;transform:translateX(-50%)}
 .coin img{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;float:left;margin-right:11px}
 .rank{color:var(--gold);font-size:11px;font-weight:800}.spark{margin-top:4px}
+
+.halaman{display:none}.halaman.aktif{display:block;animation:muncul .25s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(8px)}}
+.nav button{background:none;border:0;color:#cbd5e1;font:700 10px Inter;cursor:pointer;padding:6px 0;border-radius:14px}
+.nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.nav button.aktif{color:#171006;background:linear-gradient(90deg,#f5c451,#ffe29a)}
 </style></head><body><div class="wrap">
 <div class="ticker"><div>🪂 AIRDROP GRATIS &nbsp;•&nbsp; 🧪 TESTNET &nbsp;•&nbsp; ⚡ GARAPAN INSTAN &nbsp;•&nbsp; 🛡️ ANTI SCAM &nbsp;•&nbsp; 🚫 TANPA DEPOSIT &nbsp;•&nbsp; 🪂 AIRDROP GRATIS &nbsp;•&nbsp; 🧪 TESTNET &nbsp;•&nbsp; ⚡ GARAPAN INSTAN &nbsp;•&nbsp; 🛡️ ANTI SCAM &nbsp;•&nbsp; 🚫 TANPA DEPOSIT &nbsp;•&nbsp; </div></div>
 
+<div class="halaman aktif" id="hal-channel">
 <section class="hero">
 <div class="ring"><img src="logo.jpg" alt="Pencari Airdrop"></div>
 <div class="badge">● CHANNEL RESMI</div>
@@ -70,11 +77,6 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 <a class="btn" href="https://t.me/Pencariairdrop6">🚀 MASUK CHANNEL AIRDROP</a>
 <a class="btn btn2" href="https://t.me/EARNOBROLAN">💬 Grup EARN OBROLAN</a>
 </section>
-
-<h2>🌍 MARKET TERKINI <small id="waktu" style="color:#72849c;font-family:Inter;letter-spacing:0"></small></h2>
-<div class="mkt" id="global"><div class="box">Mengambil data market…</div></div>
-<h2>🏆 TOP 10 KOIN</h2>
-<div id="harga"><div class="box">Mengambil harga…</div></div>
 
 <h2>⚡ MENU UTAMA</h2><div class="grid">
 <a class="card" style="--c:#229ed9" href="https://t.me/Pencariairdrop6"><div class="ico">📢</div><b>Channel</b><span>Garapan terbaru tiap hari</span></a>
@@ -88,7 +90,14 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 <div class="code"><span>VNKRTH</span><button id="salin">Salin</button></div>
 <a class="btn" style="margin-top:14px" href="https://partner.bitgetapps.com/bg/VNKRTH">Buka Bitget →</a></section>
 
-<h2>🪂 CARA MAINNYA</h2>
+</div>
+<div class="halaman" id="hal-market"><h2>🌍 MARKET TERKINI <small id="waktu" style="color:#72849c;font-family:Inter;letter-spacing:0"></small></h2>
+<div class="mkt" id="global"><div class="box">Mengambil data market…</div></div>
+<h2>🏆 TOP 10 KOIN</h2>
+<div id="harga"><div class="box">Mengambil harga…</div></div>
+
+</div>
+<div class="halaman" id="hal-panduan"><h2>🪂 CARA MAINNYA</h2>
 <div class="box"><b>1. Pantau channel</b><br>Garapan gratis &amp; testnet diposting lengkap dengan syaratnya.</div>
 <div class="box"><b>2. Kerjakan yang gratis</b><br>Pakai wallet khusus airdrop. Kalau ada biaya, ditulis jelas di postingan.</div>
 <div class="box"><b>3. Sabar, jangan FOMO</b><br>Airdrop tidak ada yang pasti cair. Jangan deposit cuma karena dijanjikan hasil besar.</div>
@@ -101,13 +110,14 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 <details><summary>Modalnya berapa?</summary><p>Fokus kami gratis / tanpa deposit. Biaya apa pun ditulis jelas.</p></details>
 <details><summary>Kapan cair?</summary><p>Tergantung proyeknya, bisa minggu sampai bulan, dan tidak semua cair.</p></details>
 <details><summary>Mau tanya-tanya?</summary><p>Masuk EARN OBROLAN, atau hubungi admin @Ohsit1.</p></details>
+</div>
 <div class="foot">PENCARI AIRDROP • Admin @Ohsit1<br>DYOR — info ini bukan saran finansial.</div>
 </div>
 <nav class="nav">
-<a href="https://t.me/Pencariairdrop6"><i>📢</i>Channel</a>
-<a href="https://t.me/EARNOBROLAN"><i>💬</i>Grup</a>
-<a href="#harga"><i>📊</i>Harga</a>
-<a href="#faq"><i>❓</i>FAQ</a></nav>
+<button class="aktif" data-hal="channel"><i>🪂</i>Channel</button>
+<button data-hal="market"><i>📊</i>Market</button>
+<button data-hal="panduan"><i>🛡️</i>Panduan</button>
+<a href="https://t.me/Ohsit1"><i>👑</i>Admin</a></nav>
 <script>
 const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
 document.getElementById("salin").onclick=async e=>{try{await navigator.clipboard.writeText("VNKRTH");e.target.textContent="✓ Disalin"}catch(_){e.target.textContent="VNKRTH"}};
@@ -133,5 +143,11 @@ async function muat(){
   document.getElementById("waktu").textContent=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
  }catch(e){document.getElementById("harga").innerHTML='<div class="box">Data market lagi nggak bisa diambil, coba lagi sebentar.</div>'}
 }
+
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("aktif"));
+ document.getElementById("hal-"+b.dataset.hal).classList.add("aktif"); b.classList.add("aktif");
+ window.scrollTo({top:0}); if(b.dataset.hal==="market") muat();});
 muat(); setInterval(muat,120000);
 </script></body></html>
