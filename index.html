@@ -359,7 +359,28 @@ const hargaFmt=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:v<1?4:2,ma
 function spark(a,naik){if(!a||a.length<2)return "";const w=56,h=15,mn=Math.min(...a),mx=Math.max(...a),d=a.filter((_,i)=>i%6==0).map((v,i,arr)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/((mx-mn)||1)*h).toFixed(1)}`).join(" ");
  return `<svg class="spark" width="${w}" height="${h}"><polyline points="${d}" fill="none" stroke="${naik?"#34d399":"#fb7185"}" stroke-width="2"/></svg>`}
 
-let koinData=[],modeMarket="top";
+let koinData=[],modeMarket="top",liveHarga={},fgData=null,liveJalan=false;
+/* Harga live Binance (detik ini); CoinGecko cuma market cap/logo/sparkline/global. */
+const PAIR_LIVE=new Set("BTC ETH USDC BNB XRP SOL TRX HYPE ZEC DOGE USDS LINK ADA USDE XLM BCH NEAR LTC XAUT RLUSD AVAX SUI UNI GRAM USD1 HBAR SHIB TAO U QNT PAXG PEPE DOT POL ICP FIL APT ARB OP INJ ATOM ETC VET STX IMX RENDER FET WLD BONK FLOKI SEI JUP PYTH ENA ONDO TRUMP ASTER WLFI MON".split(" "));
+const jamWIB=()=>new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+function terapkanLive(){koinData.forEach(x=>{const l=liveHarga[x.symbol.toUpperCase()];
+ /* Beda >25% dari CoinGecko = kemungkinan simbol beda koin, jangan dipakai. */
+ if(l&&(!x.cg_harga||Math.abs(l.current_price-x.cg_harga)/x.cg_harga<.25)){x.current_price=l.current_price;x.price_change_percentage_24h=l.price_change_percentage_24h;}});}
+async function muatLive(){
+ if(liveJalan||document.hidden)return; liveJalan=true;
+ try{
+  const pairs=[...new Set(["BTC","ETH","BNB",...koinData.map(x=>x.symbol.toUpperCase())])].filter(x=>PAIR_LIVE.has(x)).map(x=>x+"USDT");
+  const r=await fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(pairs)));
+  if(!r.ok)throw 0; const d=await r.json(); if(!Array.isArray(d)||!d.length)throw 0;
+  d.forEach(t=>{const harga=+t.lastPrice;
+   if(harga>0&&Date.now()-t.closeTime<900000)liveHarga[t.symbol.slice(0,-4)]={current_price:harga,price_change_percentage_24h:+t.priceChangePercent};});
+  terapkanLive();
+  if(document.getElementById("hal-market").classList.contains("aktif")&&koinData.length)tampilMarket();
+  tampilHome(fgData);
+  document.getElementById("waktu").textContent="● LIVE "+jamWIB()+" WIB";
+ }catch(e){ if(koinData.length)document.getElementById("waktu").textContent="CoinGecko "+jamWIB().slice(0,5)+" WIB"; }
+ liveJalan=false;
+}
 function tampilMarket(){
  const q=document.getElementById("cari-koin").value.trim().toLowerCase();
  let a=[...koinData];
@@ -390,15 +411,16 @@ async function muat(){
    <div class="mcard"><small>🔄 VOLUME 24 JAM</small><b>${uang(d.total_volume.usd)}</b><small>${d.markets.toLocaleString()} market</small></div>
    <div class="mcard"><small>₿ DOMINASI BTC</small><b>${d.market_cap_percentage.btc.toFixed(1)}%</b><small>ETH ${d.market_cap_percentage.eth.toFixed(1)}%</small></div>
    <div class="mcard"><small>😱 FEAR & GREED</small><b>${fg?fg.value+" / 100":"-"}</b><small>${fg?fg.value_classification:""}</small><div class="gauge"><i style="left:${fg?fg.value:50}%"></i></div></div>`;
-  if(Array.isArray(c)&&c.length){koinData=c;tampilMarket();tampilHome(fg);}
-  document.getElementById("waktu").textContent=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
+  fgData=fg||fgData;
+  if(Array.isArray(c)&&c.length){c.forEach(x=>x.cg_harga=x.current_price);koinData=c;terapkanLive();tampilMarket();tampilHome(fgData);}
+  muatLive();
  }catch(e){document.getElementById("harga").innerHTML='<div class="box">Data market lagi nggak bisa diambil, coba lagi sebentar.</div>'}
 }
 
 function tampilHome(fg){
  const singkat=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:v>=1000?0:2,maximumFractionDigits:v>=1000?0:2});
  document.getElementById("home-ticker").innerHTML=["btc","eth","bnb"].map(sym=>{
-  const x=koinData.find(k=>k.symbol===sym); if(!x) return "";
+  const x=koinData.find(k=>k.symbol===sym)||liveHarga[sym.toUpperCase()]; if(!x) return "";
   const p=x.price_change_percentage_24h||0;
   return `<button data-go="market"><small>${sym.toUpperCase()}</small><b>${singkat(x.current_price)}</b><span class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}%</span></button>`}).join("");
  if(fg) document.getElementById("home-fg").innerHTML=
@@ -420,12 +442,13 @@ function bukaTab(nama){
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal===nama));
  document.getElementById("hal-"+nama).classList.add("aktif");
- window.scrollTo({top:0}); if(nama==="market"&&!koinData.length) muat(); if(nama==="fee") feeMuat();
+ window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat();
 }
 function pasangGo(){document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>bukaTab(b.dataset.go));}
 pasangGo();
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>bukaTab(b.dataset.hal));
-muat(); setInterval(muat,120000);
+muat(); muatLive(); setInterval(muat,120000); setInterval(muatLive,8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)muatLive();});
 
 /* Fee Gratis: status live dari Worker; klaim hanya jalan kalau server membuka. */
 const FEE_API="https://pencari-fee-gratis.aldinnnn396.workers.dev";
