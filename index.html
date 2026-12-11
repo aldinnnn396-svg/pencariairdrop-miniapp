@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pencari Airdrop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f17;color:#eef2f8}
+.wrap{max-width:520px;margin:auto;padding:20px 16px 36px}
+.hero{background:linear-gradient(145deg,#17263f,#0f766e 130%);border:1px solid #263650;border-radius:24px;padding:26px 20px;text-align:center}
+.logo{width:76px;height:76px;margin:auto;border-radius:22px;background:#f59e0b;display:grid;place-items:center;font-size:38px}
+h1{margin:14px 0 4px;font-size:27px} .sub{color:#b9c6d8;font-size:14px;line-height:1.5}
+.btn{display:block;text-decoration:none;text-align:center;font-weight:700;border-radius:14px;padding:14px;margin-top:18px;background:#f59e0b;color:#161006}
+h2{font-size:16px;margin:24px 2px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card,.coin,.box{background:#131b28;border:1px solid #223047;border-radius:18px;padding:16px}
+a.card{color:#eef2f8;text-decoration:none} .card:active{transform:scale(.98)}
+.ico{font-size:26px}.card b{display:block;margin:9px 0 3px}.card span,.box,.coin small{color:#9fb0c5;font-size:13px;line-height:1.55}
+.coin{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.price{font-weight:800}.up{color:#34d399}.down{color:#fb7185}
+.box{margin-bottom:10px}.box b{color:#fff}
+details{background:#131b28;border:1px solid #223047;border-radius:16px;padding:14px 16px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}details p{color:#9fb0c5;font-size:13px;line-height:1.6}
+.foot{text-align:center;color:#72849c;font-size:12px;margin-top:24px;line-height:1.6}
+</style></head><body><div class="wrap">
+<section class="hero"><div class="logo">🪂</div><h1>Pencari Airdrop</h1>
+<div class="sub">Info airdrop, garapan gratis &amp; testnet, update crypto.<br>Gratis dulu, jelas syaratnya, anti scam.</div>
+<a class="btn" href="https://t.me/Pencariairdrop6">📢 Masuk Channel Airdrop</a></section>
+
+<h2>📊 Harga Crypto <small id="waktu" style="color:#72849c;font-weight:400"></small></h2>
+<div id="harga"><div class="box">Mengambil harga…</div></div>
+
+<h2>Menu</h2><div class="grid">
+<a class="card" href="https://t.me/Pencariairdrop6"><div class="ico">📢</div><b>Channel</b><span>Garapan terbaru</span></a>
+<a class="card" href="https://t.me/EARNOBROLAN"><div class="ico">💬</div><b>EARN OBROLAN</b><span>Grup diskusi</span></a>
+<a class="card" href="https://aldinnnn396-svg.github.io/pencariairdrop/"><div class="ico">🌐</div><b>Website</b><span>Pencari Airdrop</span></a>
+<a class="card" href="https://partner.bitgetapps.com/bg/VNKRTH"><div class="ico">🎁</div><b>Bitget</b><span>Link partner resmi</span></a>
+<a class="card" href="https://t.me/Ohsit1"><div class="ico">👤</div><b>Admin</b><span>@Ohsit1</span></a>
+<a class="card" href="#faq"><div class="ico">❓</div><b>FAQ</b><span>Tanya jawab</span></a>
+</div>
+
+<h2>🪂 Tentang Airdrop</h2>
+<div class="box"><b>Fokus gratis &amp; testnet.</b><br>Semua garapan terbaru diposting di channel. Kalau ada biaya, akan ditulis jelas. Airdrop tidak ada yang pasti cair, jadi jangan deposit cuma karena dijanjikan hasil besar.</div>
+
+<h2>🛡️ Anti Scam</h2>
+<div class="box">1. Admin tidak pernah minta seed phrase, private key, password, atau OTP.<br>2. Pakai wallet khusus airdrop, pisahkan dari wallet utama.<br>3. Cek link sebelum connect, banyak situs palsu.<br>4. DYOR — bukan saran finansial.</div>
+
+<h2 id="faq">❓ FAQ</h2>
+<details><summary>Airdrop itu apa?</summary><p>Reward gratis dari proyek crypto buat user awal, biasanya tugas simpel atau testnet.</p></details>
+<details><summary>Modalnya berapa?</summary><p>Fokus kami gratis / tanpa deposit. Biaya apa pun ditulis jelas di postingan.</p></details>
+<details><summary>Kapan cair?</summary><p>Tergantung proyeknya, bisa minggu sampai bulan, dan tidak semua cair.</p></details>
+<details><summary>Mau tanya-tanya?</summary><p>Masuk grup EARN OBROLAN, atau hubungi admin @Ohsit1.</p></details>
+
+<div class="foot">Pencari Airdrop • Admin @Ohsit1<br>DYOR — info ini bukan saran finansial.</div>
+</div><script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
+const coins=[["BTCUSDT","BTC","₿"],["ETHUSDT","ETH","Ξ"],["BNBUSDT","BNB","◆"],["SOLUSDT","SOL","◎"]];
+async function harga(){
+ try{
+  const s=encodeURIComponent(JSON.stringify(coins.map(c=>c[0])));
+  const r=await fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+s);
+  const d=Object.fromEntries((await r.json()).map(x=>[x.symbol,x]));
+  document.getElementById("harga").innerHTML=coins.map(([s,n,i])=>{
+    const x=d[s],p=+x.priceChangePercent,v=+x.lastPrice;
+    return `<div class="coin"><div><b>${i} ${n}</b><br><small>24 jam</small></div><div style="text-align:right"><div class="price">$${v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</div><small class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}%</small></div></div>`}).join("");
+  document.getElementById("waktu").textContent="• "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
+ }catch(e){document.getElementById("harga").innerHTML='<div class="box">Harga lagi nggak bisa diambil. Coba buka lagi sebentar.</div>'}
+}
+harga(); setInterval(harga,60000);
+</script></body></html>
