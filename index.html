@@ -10,7 +10,7 @@
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#f2f5fa;background:#05070b;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;background:url(bg3.webp) center top/cover no-repeat;z-index:-2}
 body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,5,9,.05),rgba(3,5,9,.28) 45%,rgba(3,5,9,.45))}
-.wrap{max-width:520px;margin:auto;padding:16px 15px 100px}
+.wrap{max-width:520px;margin:auto;padding:16px 15px 118px}
 .ticker{overflow:hidden;border:1px solid rgba(245,196,81,.35);background:rgba(10,14,22,.82);border-radius:999px;padding:8px 0;font-size:12px;font-weight:700;white-space:nowrap}
 .ticker div{display:inline-block;animation:jalan 22s linear infinite}
 @keyframes jalan{to{transform:translateX(-50%)}}
@@ -170,6 +170,7 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 #hal-admin .home-head img{width:64px;height:64px}
 #hal-admin .home-head h1{font-size:18px}
 #hal-admin .home-cta{margin-top:18px}
+#hal-admin .label{margin-top:18px}
 .aman .baris{padding:12px 15px}
 .aman .kotak{width:34px;height:34px;border-radius:10px}
 .aman b{font-size:13.5px;font-weight:700}
@@ -323,7 +324,7 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <div class="halaman" id="hal-admin">
 <header class="home-head">
 <img src="logo.jpg" alt="Pencari Airdrop">
-<div><h1>Admin Pencari Airdrop <svg class="centang" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#17d6c2"/><path d="m8 12.5 2.5 2.5L16 9.5" fill="none" stroke="#04201c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><p>@Ohsit1</p></div>
+<div><h1>Bantuan <svg class="centang" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#17d6c2"/><path d="m8 12.5 2.5 2.5L16 9.5" fill="none" stroke="#04201c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><p>Admin @Ohsit1</p></div>
 </header>
 
 <a class="home-cta" href="https://t.me/Ohsit1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Chat Admin</a>
@@ -333,7 +334,6 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <a class="baris" href="https://t.me/Ohsit1"><span class="kotak w-biru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><div><b>Telegram</b><small>@Ohsit1</small></div><span class="panah">›</span></a>
 <a class="baris" href="https://t.me/Pencariairdrop6"><span class="kotak w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><div><b>Channel</b><small>@Pencariairdrop6</small></div><span class="panah">›</span></a>
 <a class="baris" href="https://t.me/EARNOBROLAN"><span class="kotak w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Grup</b><small>EARN OBROLAN</small></div><span class="panah">›</span></a>
-<a class="baris" href="https://partner.bitgetapps.com/bg/VNKRTH"><img class="bitget-logo" src="bitget.png" alt="Bitget"><div><b>Daftar Bitget Affiliate</b><small>Kode VNKRTH</small></div><span class="panah">›</span></a>
 </section>
 
 <div class="label">Admin asli</div>
@@ -350,7 +350,7 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <button data-hal="market"><i>📊</i>Market</button>
 <button data-hal="fee"><i>⛽</i>Fee</button>
 <button data-hal="panduan"><i>🛡️</i>Panduan</button>
-<button data-hal="admin"><i>👑</i>Admin</button></nav>
+<button data-hal="admin"><i>🎧</i>Bantuan</button></nav>
 <script>
 const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
 document.getElementById("salin").onclick=async e=>{try{await navigator.clipboard.writeText("VNKRTH");e.target.textContent="✓ Disalin"}catch(_){e.target.textContent="VNKRTH"}};
