@@ -434,8 +434,8 @@ const feeHeaders=()=>({"content-type":"application/json","x-telegram-init-data":
 function feeTampilKlaim(c){
  const btn=feeEl("fee-klaim"),pesan=feeEl("fee-pesan");
  btn.disabled=c.status==="confirmed";
- btn.textContent=c.status==="confirmed"?"✓ Sudah masuk":"Cek / kirim ulang";
- pesan.className="fee-pesan"; pesan.textContent=`Slot ${c.slot} • ${c.amountBnb} BNB ke ${c.wallet.slice(0,6)}…${c.wallet.slice(-4)}`;
+ btn.textContent=c.status==="confirmed"?"✓ Sudah masuk":c.status==="failed"?"Coba klaim lagi":"Cek / kirim ulang";
+ pesan.className="fee-pesan"; pesan.textContent=(c.status==="failed"?"Pengiriman tadi gagal, slot kamu aman. Tap lagi ya. ":"")+`Slot ${c.slot} • ${c.amountBnb} BNB ke ${c.wallet.slice(0,6)}…${c.wallet.slice(-4)}`;
  if(c.txUrl){const a=document.createElement("a");a.href=c.txUrl;a.textContent="Lihat bukti di BscScan ›";pesan.append(document.createElement("br"),a);}
 }
 async function feeMuat(){
