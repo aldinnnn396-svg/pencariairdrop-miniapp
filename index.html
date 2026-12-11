@@ -47,7 +47,7 @@ a.card:active{transform:scale(.97)}
 .code button{border:0;border-radius:12px;padding:0 16px;font-weight:800;background:var(--gold)}
 .box{padding:17px;margin-bottom:10px}.box b{color:#fff}
 details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:pointer}details p{color:var(--mut);font-size:13px;line-height:1.65}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(480px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);padding:9px;border-radius:22px;background:rgba(8,12,20,.9);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 45px rgba(0,0,0,.6)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(480px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);padding:8px;border-radius:22px;background:rgba(8,12,20,.9);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 45px rgba(0,0,0,.6)}
 .nav a{color:#cbd5e1;text-decoration:none;text-align:center;font-size:10px;font-weight:700}.nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 .foot{text-align:center;color:#66758c;font-size:12px;margin-top:26px;line-height:1.7}
 
@@ -61,7 +61,7 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 
 .halaman{display:none}.halaman.aktif{display:block;animation:muncul .25s ease}
 @keyframes muncul{from{opacity:0;transform:translateY(8px)}}
-.nav button{background:none;border:0;color:#cbd5e1;font:700 10px Inter;cursor:pointer;padding:6px 0;border-radius:14px}
+.nav button{background:none;border:0;color:#cbd5e1;font:700 9.5px Inter;min-width:0;cursor:pointer;padding:6px 0;border-radius:14px}
 .nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 .nav button.aktif{color:#171006;background:linear-gradient(90deg,#f5c451,#ffe29a)}
 
@@ -173,6 +173,23 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 .aman .baris{padding:12px 15px}
 .aman .kotak{width:34px;height:34px;border-radius:10px}
 .aman b{font-size:13.5px;font-weight:700}
+/* Fee Gratis */
+#hal-fee{padding-top:6px}
+.fee-kuota{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px}
+.fee-kuota b{font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fee-kuota small{display:block;color:#718096;font-size:10.5px;font-weight:800;letter-spacing:.8px}
+.fee-bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.fee-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#17d6c2,#f5c451);transition:width .4s}
+.fee-tugas .cek{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:rgba(255,255,255,.07);color:#718096}
+.fee-tugas .cek.ok{background:rgba(14,203,129,.18);color:#0ecb81}
+.fee-input{width:100%;margin-top:12px;border:1px solid rgba(180,195,220,.16);background:rgba(11,15,24,.94);color:#fff;border-radius:13px;padding:13px 14px;font:600 13px Inter;outline:none}
+.fee-input::placeholder{color:#718096}
+#fee-klaim{width:100%;border:0;cursor:pointer;font-family:Inter}
+#fee-klaim:disabled{opacity:.45;box-shadow:none;cursor:default}
+.fee-pesan{margin-top:12px;font-size:13px;line-height:1.6;color:#aeb9ca;text-align:center}
+.fee-pesan a{color:#17d6c2;font-weight:800}
+.fee-pesan.gagal{color:#f6465d}
+.fee-catatan{margin-top:14px;text-align:center;color:#66758c;font-size:11.5px}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -283,6 +300,26 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 </div></section>
 <div class="p-kosong" id="panduan-kosong">Nggak ketemu. Coba kata lain.</div>
 </div>
+<div class="halaman" id="hal-fee">
+<header class="p-judul"><h1>Fee Gratis</h1><p id="fee-sub">Belum dibuka</p></header>
+
+<section class="panel fee-kuota">
+<div><small>SISA SLOT</small><b id="fee-sisa">–</b></div>
+<div class="fee-bar"><i id="fee-bar" style="width:0%"></i></div>
+<div style="text-align:right"><small>PER ORANG</small><b id="fee-jumlah" style="font-size:15px">0.0003 BNB</b></div>
+</section>
+
+<div class="label">Tugas</div>
+<section class="panel daftar fee-tugas">
+<a class="baris" href="https://t.me/Pencariairdrop6"><span class="cek" id="fee-cek-channel">1</span><div><b>Join channel</b><small>@Pencariairdrop6</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://t.me/EARNOBROLAN"><span class="cek" id="fee-cek-group">2</span><div><b>Join grup</b><small>EARN OBROLAN</small></div><span class="panah">›</span></a>
+</section>
+
+<input class="fee-input" id="fee-wallet" placeholder="Alamat wallet BSC kamu (0x…)" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button class="home-cta" id="fee-klaim" disabled>Belum dibuka</button>
+<div class="fee-pesan" id="fee-pesan"></div>
+<div class="fee-catatan">BSC • 1 akun • 1 wallet • FCFS</div>
+</div>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
 <img src="logo.jpg" alt="Pencari Airdrop">
@@ -311,6 +348,7 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <nav class="nav">
 <button class="aktif" data-hal="channel"><i>🪂</i>Channel</button>
 <button data-hal="market"><i>📊</i>Market</button>
+<button data-hal="fee"><i>⛽</i>Fee</button>
 <button data-hal="panduan"><i>🛡️</i>Panduan</button>
 <button data-hal="admin"><i>👑</i>Admin</button></nav>
 <script>
@@ -382,10 +420,48 @@ function bukaTab(nama){
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal===nama));
  document.getElementById("hal-"+nama).classList.add("aktif");
- window.scrollTo({top:0}); if(nama==="market"&&!koinData.length) muat();
+ window.scrollTo({top:0}); if(nama==="market"&&!koinData.length) muat(); if(nama==="fee") feeMuat();
 }
 function pasangGo(){document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>bukaTab(b.dataset.go));}
 pasangGo();
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>bukaTab(b.dataset.hal));
 muat(); setInterval(muat,120000);
+
+/* Fee Gratis: status live dari Worker; klaim hanya jalan kalau server membuka. */
+const FEE_API="https://pencari-fee-gratis.aldinnnn396.workers.dev";
+const feeEl=id=>document.getElementById(id);
+const feeHeaders=()=>({"content-type":"application/json","x-telegram-init-data":window.Telegram?.WebApp?.initData||""});
+function feeTampilKlaim(c){
+ const btn=feeEl("fee-klaim"),pesan=feeEl("fee-pesan");
+ btn.disabled=c.status==="confirmed";
+ btn.textContent=c.status==="confirmed"?"✓ Sudah masuk":"Cek / kirim ulang";
+ pesan.className="fee-pesan"; pesan.textContent=`Slot ${c.slot} • ${c.amountBnb} BNB ke ${c.wallet.slice(0,6)}…${c.wallet.slice(-4)}`;
+ if(c.txUrl){const a=document.createElement("a");a.href=c.txUrl;a.textContent="Lihat bukti di BscScan ›";pesan.append(document.createElement("br"),a);}
+}
+async function feeMuat(){
+ let s;
+ try{const r=await fetch(FEE_API+"/status",{headers:feeHeaders()}); if(!r.ok) throw 0; s=await r.json();}
+ catch(_){feeEl("fee-pesan").textContent="Server lagi tidak bisa dihubungi.";return;}
+ feeEl("fee-sisa").textContent=`${s.remaining}/${s.slots}`;
+ feeEl("fee-jumlah").textContent=s.amountBnb+" BNB";
+ feeEl("fee-bar").style.width=(s.slots?s.remaining/s.slots*100:0)+"%";
+ feeEl("fee-sub").textContent=s.enabled&&(!s.testMode||s.claimAllowed===true)?"FCFS, kuota terbatas":"Belum dibuka";
+ [["channel","1"],["group","2"]].forEach(([k,n])=>{const el=feeEl("fee-cek-"+k),done=!!s.tasks?.[k];el.classList.toggle("ok",done);el.textContent=done?"✓":n;});
+ if(s.myClaim){feeEl("fee-wallet").value=s.myClaim.wallet;feeTampilKlaim(s.myClaim);return;}
+ const btn=feeEl("fee-klaim"),tugas=!!(s.tasks?.channel&&s.tasks?.group);
+ btn.disabled=!(s.enabled&&(!s.testMode||s.claimAllowed===true)&&s.remaining>0&&tugas);
+ btn.textContent=!s.enabled||(s.testMode&&s.claimAllowed!==true)?"Belum dibuka":s.remaining<1?"Kuota habis":!s.tasks?"Buka dari bot Telegram":!tugas?"Selesaikan tugas dulu":"Klaim Fee Gratis";
+}
+feeEl("fee-klaim").onclick=async()=>{
+ const btn=feeEl("fee-klaim"),wallet=feeEl("fee-wallet").value.trim(),pesan=feeEl("fee-pesan");
+ if(!/^0x[0-9a-fA-F]{40}$/.test(wallet)){pesan.className="fee-pesan gagal";pesan.textContent="Alamat wallet BSC tidak valid.";return;}
+ btn.disabled=true;btn.textContent="Mengirim…";
+ try{
+  const r=await fetch(FEE_API+"/claim",{method:"POST",headers:feeHeaders(),body:JSON.stringify({wallet})});
+  const d=await r.json().catch(()=>({}));
+  if(d.myClaim) feeTampilKlaim(d.myClaim);
+  if(d.error){pesan.className="fee-pesan gagal";pesan.textContent=d.error;}
+ }catch(_){pesan.className="fee-pesan gagal";pesan.textContent="Gagal terhubung. Coba lagi, tidak akan terkirim dua kali.";}
+ feeMuat();
+};
 </script></body></html>
