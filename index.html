@@ -568,7 +568,7 @@ async function feeMuat(){
  feeEl("fee-bar").style.width=(s.slots?s.remaining/s.slots*100:0)+"%";
  feeEl("fee-sub").textContent=s.enabled&&(!s.testMode||s.claimAllowed===true)?"FCFS, kuota terbatas":"Belum dibuka";
  [["channel","1"],["group","2"]].forEach(([k,n])=>{const el=feeEl("fee-cek-"+k),done=!!s.tasks?.[k];el.classList.toggle("ok",done);el.textContent=done?"✓":n;});
- feeTugasBeres=!!(s.tasks?.channel&&s.tasks?.group)||!!s.myClaim;
+ feeTugasBeres=!!(s.tasks?.channel&&s.tasks?.group)||!!s.myClaim||!s.enabled||s.remaining<1; /* tutup/habis: jangan polling terus */
  if(s.myClaim){feeEl("fee-wallet").value=s.myClaim.wallet;feeTampilKlaim(s.myClaim);feeMuatJalan=false;return;}
  const btn=feeEl("fee-klaim"),tugas=!!(s.tasks?.channel&&s.tasks?.group);
  btn.disabled=!(s.enabled&&(!s.testMode||s.claimAllowed===true)&&s.remaining>0&&tugas);
@@ -815,7 +815,9 @@ function gaKelola(s,g,box){
  }
  if(g.status==="open")box.append(gaTombol("Tutup giveaway",()=>gaKirim("/giveaway/close",{id:g.id})));
  if((g.status==="closed"||g.status==="ended")&&g.participants>0)
-  box.append(gaTombol("Undi pemenang sekarang",()=>gaKirim("/giveaway/draw",{id:g.id})));
+  box.append(gaTombol("Undi pemenang sekarang",async()=>{
+   /* Peserta banyak = undian bertahap di server; ulangi sampai selesai. */
+   for(let i=0;i<200;i++){const d=await gaKirim("/giveaway/draw",{id:g.id});if(!d.drawing)break;}}));
  if(s.isAdmin){
   const h=buat("div","fee-catatan");
   h.append(gaTombol("Hapus giveaway ini",async()=>{await gaKirim("/giveaway/remove",{id:g.id});gaPilih=null;},"ga-kecil merah"));
