@@ -596,7 +596,7 @@ const gaDest=e=>(e.destinationDetail?e.destinationDetail+" • ":"")+(e.destinat
 const gaEl=id=>document.getElementById(id);
 const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks!=null)e.textContent=teks;return e;};
 const gaWaktu=ms=>new Date(ms).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB";
-let gaJalan=false,gaTimer=null,gaPesan="";
+let gaJalan=false,gaTimer=null,gaPesan="",gaLagi=false;
 const gaSvgP={hadiah:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
  cek:'<path d="M20 6 9 17l-5-5"/>',
  piala:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'};
@@ -610,19 +610,30 @@ async function gaKirim(path,body){
 }
 function gaTombol(teks,fn,cls){const b=buat("button",cls||"home-cta ga-btn",teks);b.onclick=async()=>{b.disabled=true;await fn();gaMuat();};return b;}
 async function gaMuat(){
- if(gaJalan)return; gaJalan=true;
- let s;
+ /* Selalu ambil ulang tiap halaman dibuka. Kalau pengambilan lama masih
+    jalan, antrekan satu pengambilan baru — hasil lama tidak boleh menang. */
+ if(gaJalan){gaLagi=true;return;} gaJalan=true;
+ const muatBox=buat("div","panel ga-kosong"),muatD=buat("div");
+ muatD.append(buat("b",null,"Mengambil giveaway…"),buat("p",null,"Mengecek akun Telegram kamu."));
+ muatBox.append(gaIkon("hadiah"),muatD);
+ gaEl("ga-isi").replaceChildren(muatBox); gaEl("ga-admin").replaceChildren();
+ let s=null;
  /* Coba sampai 4x: initData bisa telat kebaca (telegram-web-app.js lambat)
-    dan jaringan HP bisa putus sebentar. Jangan sekali gagal lalu panel
-    admin hilang diam-diam. */
+    dan jaringan HP bisa putus sebentar. Respons belum-login TIDAK pernah
+    disimpan/di-cache: no-store + penanda waktu, lalu dicoba lagi. */
  for(let coba=0;coba<4;coba++){
   if(coba)await new Promise(r=>setTimeout(r,600*coba));
-  try{const r=await fetch(FEE_API+"/giveaway",{headers:feeHeaders(),cache:"no-store"});
+  try{const r=await fetch(FEE_API+"/giveaway?t="+Date.now(),
+    {headers:feeHeaders(),cache:"no-store"});
    if(!r.ok)throw 0;s=await r.json();}catch(_){s=null;continue;}
-  if(s.authed)break; /* belum kebaca: tunggu, coba lagi */
+  if(s.authed)break;
  }
- if(!s){gaEl("ga-isi").replaceChildren((()=>{const k=buat("div","panel ga-kosong"),d=buat("div");d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),buat("p",null,"Coba buka tab ini lagi sebentar."));k.append(gaIkon("hadiah"),d);return k;})());gaJalan=false;return;}
- gaJalan=false;
+ if(!s){const k=buat("div","panel ga-kosong"),d=buat("div");
+  d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),buat("p",null,"Data giveaway aman di server. Coba lagi ya."));
+  k.append(gaIkon("hadiah"),d);gaEl("ga-isi").replaceChildren(k);
+  const ulang=buat("div","fee-catatan"),ub=buat("button","ga-kecil","↻ Coba lagi");
+  ub.onclick=gaMuat;ulang.append(ub);gaEl("ga-isi").append(ulang);
+  gaJalan=false;if(gaLagi){gaLagi=false;gaMuat();}return;}
  const isi=gaEl("ga-isi"),g=s.giveaway; isi.replaceChildren();
  {const p=gaEl("ga-pesan");p.className="fee-pesan"+(gaPesan?" gagal":"");p.textContent=gaPesan;gaPesan="";}
  clearInterval(gaTimer);
@@ -717,8 +728,15 @@ async function gaMuat(){
  else if(!s.isAdmin)isi.append(buat("div","fee-catatan",
   "Masuk sebagai "+(s.me?.username?"@"+s.me.username:(s.me?.firstName||"akun ini"))+
   " • Panel admin cuma muncul di akun @Ohsit1."));
+ if(s.authed===false){const ulang=buat("div","fee-catatan"),ub=buat("button","ga-kecil","↻ Cek akun lagi");
+  ub.onclick=gaMuat;ulang.append(ub);isi.append(ulang);}
  gaAdmin(s);
+ gaJalan=false; if(gaLagi){gaLagi=false;gaMuat();}
 }
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&gaEl("hal-giveaway").classList.contains("aktif"))gaMuat();});
+window.addEventListener("pageshow",()=>{
+ if(gaEl("hal-giveaway").classList.contains("aktif"))gaMuat();});
 function gaAdmin(s){
  const box=gaEl("ga-admin"); box.replaceChildren();
  if(!s.isAdmin)return;
