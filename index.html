@@ -612,8 +612,16 @@ function gaTombol(teks,fn,cls){const b=buat("button",cls||"home-cta ga-btn",teks
 async function gaMuat(){
  if(gaJalan)return; gaJalan=true;
  let s;
- try{const r=await fetch(FEE_API+"/giveaway",{headers:feeHeaders(),cache:"no-store"});if(!r.ok)throw 0;s=await r.json();}
- catch(_){gaEl("ga-isi").replaceChildren((()=>{const k=buat("div","panel ga-kosong"),d=buat("div");d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),buat("p",null,"Coba buka tab ini lagi sebentar."));k.append(gaIkon("hadiah"),d);return k;})());gaJalan=false;return;}
+ /* Coba sampai 4x: initData bisa telat kebaca (telegram-web-app.js lambat)
+    dan jaringan HP bisa putus sebentar. Jangan sekali gagal lalu panel
+    admin hilang diam-diam. */
+ for(let coba=0;coba<4;coba++){
+  if(coba)await new Promise(r=>setTimeout(r,600*coba));
+  try{const r=await fetch(FEE_API+"/giveaway",{headers:feeHeaders(),cache:"no-store"});
+   if(!r.ok)throw 0;s=await r.json();}catch(_){s=null;continue;}
+  if(s.authed)break; /* belum kebaca: tunggu, coba lagi */
+ }
+ if(!s){gaEl("ga-isi").replaceChildren((()=>{const k=buat("div","panel ga-kosong"),d=buat("div");d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),buat("p",null,"Coba buka tab ini lagi sebentar."));k.append(gaIkon("hadiah"),d);return k;})());gaJalan=false;return;}
  gaJalan=false;
  const isi=gaEl("ga-isi"),g=s.giveaway; isi.replaceChildren();
  {const p=gaEl("ga-pesan");p.className="fee-pesan"+(gaPesan?" gagal":"");p.textContent=gaPesan;gaPesan="";}
@@ -706,6 +714,9 @@ async function gaMuat(){
   }
  }
  if(s.authed===false)isi.append(buat("div","fee-catatan","Akun Telegram belum kebaca. Tutup, lalu buka lagi dari tombol di bot @PencariAirdropInfoBot ya."));
+ else if(!s.isAdmin)isi.append(buat("div","fee-catatan",
+  "Masuk sebagai "+(s.me?.username?"@"+s.me.username:(s.me?.firstName||"akun ini"))+
+  " • Panel admin cuma muncul di akun @Ohsit1."));
  gaAdmin(s);
 }
 function gaAdmin(s){
