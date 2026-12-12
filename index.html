@@ -371,6 +371,76 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 #hal-undang .label{margin-top:14px}
 .ud-dua{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .ud-dua .fee-input{min-width:0}
+
+/* Form Buat Giveaway baru — seluruh gaya dibatasi ke form ini saja. */
+#hal-giveaway .ga-new-card{padding:18px;border-color:rgba(220,180,94,.28);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 42%),rgba(9,12,18,.96)}
+#hal-giveaway .ga-new-eyebrow{color:#dcb45e;font-size:10px;font-weight:800;letter-spacing:.28em}
+#hal-giveaway .ga-new-heading{margin:6px 0 0;font-size:27px;line-height:1.1;letter-spacing:-.8px;color:#f4f5f7}
+#hal-giveaway .ga-new-rule{width:34px;height:3px;margin:11px 0 18px;border-radius:99px;background:#dcb45e}
+#hal-giveaway .ga-new-sub{margin:0 0 14px}
+#hal-giveaway .ga-new-field{min-width:0;margin-top:16px}
+#hal-giveaway .ga-new-field:first-child{margin-top:0}
+#hal-giveaway .ga-new-field>label{display:block;margin:0 0 8px;color:#8b93a7;font-size:10px;font-weight:800;letter-spacing:.17em}
+#hal-giveaway .ga-new-input{display:block;width:100%;min-width:0;height:48px;margin:0;padding:0 13px;border:1px solid #262c3d;border-radius:13px;outline:none;background:#080a10;color:#f4f5f7;font:600 14px Inter,system-ui,sans-serif}
+#hal-giveaway .ga-new-input::placeholder{color:#697286}
+#hal-giveaway .ga-new-input:focus{border-color:rgba(220,180,94,.72);box-shadow:0 0 0 3px rgba(220,180,94,.1)}
+#hal-giveaway .ga-new-input[hidden]{display:none}
+#hal-giveaway .ga-new-prize-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(92px,.85fr);gap:8px}
+#hal-giveaway .ga-new-unit[hidden],#hal-giveaway .ga-new-input[hidden]{display:none}
+#hal-giveaway .ga-new-unit{height:48px;display:flex;align-items:center;min-width:0;padding:0 13px;border:1px solid #262c3d;border-radius:13px;background:#080a10;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+#hal-giveaway .ga-new-preview{margin:8px 1px 0;color:#8b93a7;font-size:12px}
+#hal-giveaway .ga-new-preview strong{color:#dcb45e}
+#hal-giveaway .ga-new-destination{position:relative;border:1px solid #262c3d;border-radius:13px;background:#080a10;overflow:hidden}
+#hal-giveaway .ga-new-destination.open{border-color:rgba(220,180,94,.7)}
+#hal-giveaway .ga-new-dest-toggle{width:100%;height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 13px;border:0;background:transparent;color:#f4f5f7;text-align:left;font:800 13px Inter;cursor:pointer}
+#hal-giveaway .ga-new-destination.open .ga-new-dest-toggle{background:#241d0e}
+#hal-giveaway .ga-new-arrow{color:#dcb45e;font-size:20px;line-height:1}
+#hal-giveaway .ga-new-dest-panel{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #1a1f2c}
+#hal-giveaway .ga-new-dest-panel[hidden]{display:none}
+#hal-giveaway .ga-new-dest-option{min-width:0;min-height:42px;padding:7px 10px;border:0;border-bottom:1px solid #1a1f2c;background:transparent;color:#d6dae3;text-align:left;font:650 12px Inter;overflow-wrap:anywhere;cursor:pointer}
+#hal-giveaway .ga-new-dest-option:nth-child(odd){border-right:1px solid #1a1f2c}
+#hal-giveaway .ga-new-dest-option:hover{background:rgba(220,180,94,.08);color:#fff}
+#hal-giveaway .ga-new-providers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+#hal-giveaway .ga-new-providers[hidden]{display:none}
+#hal-giveaway .ga-new-provider{grid-column:span 2;min-height:38px;padding:0 5px;border:1px solid #262c3d;border-radius:10px;background:#080a10;color:#c8cdd8;font:800 10px Inter;cursor:pointer}
+#hal-giveaway .ga-new-provider:nth-child(n+4){grid-column:span 3}
+#hal-giveaway .ga-new-provider.selected{border-color:rgba(220,180,94,.78);background:#241d0e;color:#dcb45e}
+#hal-giveaway .ga-new-two{display:grid;grid-template-columns:minmax(86px,.7fr) minmax(0,1.3fr);gap:9px}
+#hal-giveaway .ga-new-two .ga-new-field{min-width:0}
+#hal-giveaway .ga-new-divider{height:1px;margin:20px 0 16px;background:#1a1f2c}
+#hal-giveaway .ga-new-settings h4{margin:0 0 7px;color:#f4f5f7;font-size:18px;letter-spacing:-.3px}
+#hal-giveaway .ga-new-chat{min-height:54px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #1a1f2c}
+#hal-giveaway .ga-new-chat-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7d8598;font-size:13px;font-weight:700}
+#hal-giveaway .ga-new-chat.on .ga-new-chat-name{color:#f4f5f7}
+#hal-giveaway .ga-new-check{width:22px;height:22px;flex:none;display:grid;place-items:center;border:1px solid #343b4e;border-radius:50%;color:transparent;font-size:12px;font-weight:900}
+#hal-giveaway .ga-new-chat.on .ga-new-check{border-color:rgba(220,180,94,.7);background:rgba(220,180,94,.12);color:#dcb45e}
+#hal-giveaway .ga-new-state{width:24px;color:#697286;font-size:10px;font-weight:900;text-align:right}
+#hal-giveaway .ga-new-chat.on .ga-new-state{color:#dcb45e}
+#hal-giveaway .ga-new-switch{position:relative;flex:none;width:48px;height:28px;padding:0;border:1px solid #30374a;border-radius:99px;background:#171b26;cursor:pointer}
+#hal-giveaway .ga-new-switch:after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#7d8598;transition:left .18s ease,background .18s ease}
+#hal-giveaway .ga-new-chat.on .ga-new-switch{border-color:#dcb45e;background:#dcb45e}
+#hal-giveaway .ga-new-chat.on .ga-new-switch:after{left:22px;background:#090b10}
+#hal-giveaway .ga-new-extra-row{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;margin-top:9px}
+#hal-giveaway .ga-new-extra-row .ga-new-input{height:44px}
+#hal-giveaway .ga-new-remove{height:44px;border:1px solid #262c3d;border-radius:12px;background:#080a10;color:#8b93a7;font-size:20px;cursor:pointer}
+#hal-giveaway .ga-new-add{width:100%;height:46px;margin-top:11px;border:1px solid rgba(220,180,94,.48);border-radius:12px;background:rgba(220,180,94,.025);color:#dcb45e;font:700 13px Inter;cursor:pointer}
+#hal-giveaway .ga-new-add[hidden]{display:none}
+#hal-giveaway .ga-new-note{margin:10px 0 0;color:#8b93a7;font-size:11.5px;text-align:center}
+#hal-giveaway .ga-new-guard{margin-top:11px;padding:10px 7px;border:1px solid #262c3d;border-radius:99px;color:#c8cdd8;font-size:11px;text-align:center;white-space:normal}
+#hal-giveaway .ga-new-error{margin:7px 1px 0;color:#ff8f8f;font-size:12px;line-height:1.4}
+#hal-giveaway .ga-new-error[hidden]{display:none}
+#hal-giveaway .ga-new-message{margin-top:12px;padding:10px 12px;border:1px solid rgba(255,143,143,.35);border-radius:12px;background:rgba(255,143,143,.06);color:#ffb0b0;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+#hal-giveaway .ga-new-message[hidden]{display:none}
+#hal-giveaway .ga-new-submit{width:100%;height:52px;margin-top:14px;border:0;border-radius:14px;background:#dcb45e;color:#090b10;font:850 15px Inter;cursor:pointer}
+#hal-giveaway .ga-new-submit:disabled{opacity:.55;cursor:default}
+@media(max-width:370px){
+ #hal-giveaway .ga-new-card{padding:15px}
+ #hal-giveaway .ga-new-prize-row{grid-template-columns:minmax(0,1.2fr) minmax(78px,.8fr);gap:7px}
+ #hal-giveaway .ga-new-input{padding-inline:10px;font-size:13px}
+ #hal-giveaway .ga-new-provider{font-size:9px}
+ #hal-giveaway .ga-new-guard{font-size:10px}
+}
+
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -1038,66 +1108,218 @@ function gaForm(s,daftar,box){
  const jalan=daftar.some(g=>g.mine&&["open","ended","closed"].includes(g.status));
  if(!s.isAdmin&&(s.myPending||jalan))return; /* 1 pending/aktif per member */
  if(s.tasksPending)return; /* form menyusul begitu cek Telegram selesai */
- /* Admin channel lain boleh mengajukan tanpa join channel/grup Bram. */
- const f=buat("section","panel ga-kartu");
- f.append(buat("h3",null,"Buat giveaway"));
- if(!s.isAdmin)f.append(buat("p","ga-sub","Dicek admin @Ohsit1 dulu, baru tayang. Hadiah kamu kirim manual ke pemenang."));
- const kolom=(label,inp)=>{const d=buat("div","ga-field");d.append(buat("label",null,label),inp);return d;};
- const judul=buat("input","fee-input");judul.placeholder="Contoh: GA Perdana";
- const hadiah=buat("input","fee-input");hadiah.placeholder="Contoh: 0.001 BNB buat 3 orang";
- const jumlah=buat("input","fee-input");jumlah.type="number";jumlah.min=1;jumlah.max=50;jumlah.value=3;
- const selesai=buat("input","fee-input");selesai.type="datetime-local";
- const besok=new Date(Date.now()+86400000);besok.setMinutes(besok.getMinutes()-besok.getTimezoneOffset());
- selesai.value=besok.toISOString().slice(0,16);
- const baris=buat("div","ga-baris2");baris.append(kolom("Pemenang",jumlah),kolom("Selesai",selesai));
- const jenis=buat("select","fee-input");
- [["evm","Wallet EVM (BSC / ETH)"],["solana","Wallet Solana"],["ton","Wallet TON"],
-  ["ewallet","E-Wallet (DANA / OVO / GoPay / ShopeePay)"],["bitget","UID Bitget"],
-  ["binance","UID Binance"],["custom","Lainnya…"]].forEach(([v,t])=>{
-    const o=buat("option",null,t);o.value=v;jenis.append(o);});
- const custom=buat("input","fee-input");custom.placeholder="Contoh: UID Bybit";
- const kolomCustom=kolom("Tujuan hadiah",custom);kolomCustom.style.display="none";
- const contoh={evm:"Contoh: 0.001 BNB buat 3 orang",solana:"Contoh: 0.05 SOL buat 3 orang",
-  ton:"Contoh: 1 TON buat 3 orang",ewallet:"Contoh: Saldo Rp10.000 buat 3 orang",
-  bitget:"Contoh: 1 USDT buat 3 orang",binance:"Contoh: 1 USDT buat 3 orang",
-  custom:"Contoh: 1 USDT buat 3 orang"};
- jenis.onchange=()=>{kolomCustom.style.display=jenis.value==="custom"?"":"none";
-  hadiah.placeholder=contoh[jenis.value];};
- const setting=buat("div","ga-setting");
- setting.append(buat("h4",null,"Pengaturan"),
-  buat("p","ga-sub","Pilih channel/grup yang wajib di-join peserta. Minimal 1. Channel kamu sendiri juga bisa jadi satu-satunya syarat."));
- const cekBawaan=(judulCek,sub)=>{
-  const l=buat("label","ga-cekbaris"),c=buat("input");c.type="checkbox";c.checked=true;
-  const d=buat("div");d.append(buat("b",null,judulCek),buat("small",null,sub));
-  l.append(c,d);setting.append(l);return c;};
- const wajibChannel=cekBawaan("Join @Pencariairdrop6","Channel Pencari Airdrop");
- const wajibGrup=cekBawaan("Join @EARNOBROLAN","Grup EARN OBROLAN");
- const tambahan=[];
- for(let i=1;i<=3;i++){
-  const inp=buat("input","fee-input");inp.placeholder="Contoh: @channelkamu atau t.me/grupkamu";
-  inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;
-  tambahan.push(inp);setting.append(kolom("Channel/grup lain "+i+" (opsional)",inp));
+
+ const f=buat("section","panel ga-kartu ga-new-card");
+ const eyebrow=buat("div","ga-new-eyebrow","PENCARI AIRDROP");
+ f.append(eyebrow,buat("h3","ga-new-heading","Buat Giveaway"),
+  buat("div","ga-new-rule"));
+ if(!s.isAdmin)f.append(buat("p","ga-sub ga-new-sub","Dicek admin @Ohsit1 dulu, baru tayang. Hadiah kamu kirim manual ke pemenang."));
+
+ const kolom=(label,inp,id)=>{const d=buat("div","ga-new-field");const l=buat("label",null,label);if(id)l.htmlFor=id;d.append(l,inp);return d;};
+ const input=(id,placeholder)=>{const x=buat("input","ga-new-input");x.id=id;x.placeholder=placeholder;x.autocomplete="off";return x;};
+ const judul=input("ga-new-title","Nama giveaway");judul.maxLength=80;
+ const jumlah=input("ga-new-amount","1");jumlah.value="1";jumlah.inputMode="decimal";
+ const satuan=buat("div","ga-new-unit","USDT");
+ const customUnit=input("ga-new-custom-unit","Tujuan hadiah (2–40 karakter)");customUnit.maxLength=40;customUnit.hidden=true;
+ const prizeRow=buat("div","ga-new-prize-row");prizeRow.append(jumlah,satuan,customUnit);
+ const preview=buat("p","ga-new-preview");preview.append(document.createTextNode("Tampil: "));
+ const previewValue=buat("strong",null,"1 USDT per pemenang");preview.append(previewValue);
+ const prizeError=buat("p","ga-new-error");prizeError.hidden=true;
+ const hadiah=buat("div","ga-new-field");hadiah.append(buat("label",null,"HADIAH PER PEMENANG"),prizeRow,preview,prizeError);
+
+ const destinations=[
+  {id:"usdt-chain-bnb",label:"USDT CHAIN BNB",unit:"USDT",type:"evm",reward:"USDT CHAIN BNB"},
+  {id:"bnb",label:"BNB",unit:"BNB",type:"evm",reward:"BNB"},
+  {id:"eth",label:"ETH",unit:"ETH",type:"evm",reward:"ETH"},
+  {id:"solana",label:"SOLANA",unit:"SOL",type:"solana",reward:"Wallet Solana"},
+  {id:"ton",label:"TON",unit:"TON",type:"ton",reward:"Wallet TON"},
+  {id:"ewallet",label:"E-WALLET",unit:"Rp",type:"ewallet",reward:"E-Wallet"},
+  {id:"bitget",label:"UID BITGET",unit:"USDT",type:"bitget",reward:"UID Bitget"},
+  {id:"binance",label:"UID BINANCE",unit:"USDT",type:"binance",reward:"UID Binance"},
+  {id:"custom",label:"LAINNYA",unit:"",type:"custom",reward:""}
+ ];
+ const providers=[
+  {id:"semua",label:"SEMUA",reward:"E-Wallet"},
+  {id:"dana",label:"DANA",reward:"E-Wallet DANA"},
+  {id:"ovo",label:"OVO",reward:"E-Wallet OVO"},
+  {id:"gopay",label:"GOPAY",reward:"E-Wallet GoPay"},
+  {id:"shopeepay",label:"SHOPEEPAY",reward:"E-Wallet ShopeePay"}
+ ];
+ let selectedDestination="usdt-chain-bnb",selectedProvider="semua",extras=[],submitting=false;
+ const tujuanBox=buat("div","ga-new-field");
+ tujuanBox.append(buat("label",null,"DIKIRIM KE"));
+ const destination=buat("div","ga-new-destination");
+ const destToggle=buat("button","ga-new-dest-toggle","USDT CHAIN BNB");destToggle.type="button";destToggle.setAttribute("aria-expanded","false");
+ const arrow=buat("span","ga-new-arrow","⌄");destToggle.append(arrow);
+ const destPanel=buat("div","ga-new-dest-panel");destPanel.hidden=true;
+ destination.append(destToggle,destPanel);tujuanBox.append(destination);
+ const providerWrap=buat("div","ga-new-providers");providerWrap.hidden=true;
+ const providerButtons=new Map();
+ providers.forEach(p=>{
+  const b=buat("button","ga-new-provider",p.label);b.type="button";b.setAttribute("aria-pressed",String(p.id==="semua"));
+  b.onclick=()=>{selectedProvider=p.id;renderProviders();updatePreview();};providerButtons.set(p.id,b);providerWrap.append(b);
+ });
+ tujuanBox.append(providerWrap);
+ const errorTujuan=buat("p","ga-new-error");errorTujuan.hidden=true;tujuanBox.append(errorTujuan);
+
+ function currentDestination(){return destinations.find(x=>x.id===selectedDestination);}
+ function renderProviders(){
+  providerButtons.forEach((b,id)=>{const on=id===selectedProvider;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
+  providerWrap.hidden=selectedDestination!=="ewallet";
  }
- setting.append(buat("p","ga-sub","Maksimal 3 channel/grup publik. Tambahkan @PencariAirdropInfoBot sebagai admin di channel/grup itu dulu, biar bot bisa ngecek peserta. Link privat tidak bisa dipakai."),
-  buat("div","ga-aman","Perlindungan tetap aktif: 1 akun · 1 tujuan reward · 1 IP · username Telegram wajib."));
- const pesanForm=buat("div","fee-pesan gagal");
- const tombolBuat=buat("button","home-cta ga-btn",s.isAdmin?"Buka giveaway":"Kirim buat disetujui");
- tombolBuat.onclick=async()=>{
-  const extraChats=tambahan.map(x=>x.value.trim()).filter(Boolean);
-  if(!wajibChannel.checked&&!wajibGrup.checked&&!extraChats.length){
-   pesanForm.textContent="Minimal harus ada 1 syarat join channel atau grup.";return;}
-  tombolBuat.disabled=true;pesanForm.textContent="";
-  const d=await gaKirim("/giveaway/create",
-   {title:judul.value,prize:hadiah.value,winnersCount:+jumlah.value,endsAt:new Date(selesai.value).getTime(),
-    rewardType:jenis.value,rewardLabel:custom.value,
-    requirements:{baseChannel:wajibChannel.checked,baseGroup:wajibGrup.checked,extraChats}});
-  if(!d.giveaway){pesanForm.textContent=gaPesan||"Belum berhasil. Cek lagi isianmu ya.";gaPesan="";tombolBuat.disabled=false;return;}
-  if(d.pending)gaPesanOk="Terkirim. Nunggu persetujuan admin @Ohsit1 ya.";
-  else gaPilih=d.giveaway.id;
-  gaMuat();
+ function renderDestinations(){
+  const item=currentDestination();destToggle.firstChild.textContent=item.label;
+  destPanel.replaceChildren();
+  destinations.filter(x=>x.id!==selectedDestination).forEach(x=>{
+   const b=buat("button","ga-new-dest-option",x.label);b.type="button";
+   b.onclick=()=>{selectedDestination=x.id;destPanel.hidden=true;destination.classList.remove("open");destToggle.setAttribute("aria-expanded","false");renderDestinations();renderProviders();updatePreview();clearPrizeError();};
+   destPanel.append(b);
+  });
+  satuan.hidden=item.id==="custom";customUnit.hidden=item.id!=="custom";
+  satuan.textContent=item.unit;
+  renderProviders();
+ }
+ destToggle.onclick=()=>{const open=destPanel.hidden;destPanel.hidden=!open;destination.classList.toggle("open",open);destToggle.setAttribute("aria-expanded",String(open));};
+
+ function normalizeAmount(raw){
+  const v=String(raw??"").trim();
+  if(selectedDestination==="ewallet"){
+   let digits=null;
+   if(/^\d+$/.test(v))digits=v;
+   else if(/^\d{1,3}(?:\.\d{3})+$/.test(v))digits=v.replaceAll(".","");
+   else if(/^\d{1,3}(?:,\d{3})+$/.test(v))digits=v.replaceAll(",","");
+   else if(/^\d+[.,]0+$/.test(v))digits=v.split(/[.,]/)[0];
+   if(!digits||!/[1-9]/.test(digits))return null;
+   return digits.replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  }
+  if(!/^\d+(?:[.,]\d+)?$/.test(v))return null;
+  const parts=v.replace(",",".").split(".");
+  if(!/[1-9]/.test(parts.join("")))return null;
+  return parts[0].replace(/^0+(?=\d)/,"")+(parts.length>1?"."+parts[1]:"");
+ }
+ function prizeValue(){
+  const n=normalizeAmount(jumlah.value);if(!n)return null;
+  if(selectedDestination==="ewallet")return "Rp"+n+" per pemenang";
+  if(selectedDestination==="custom"){
+   const unit=customUnit.value.trim().replace(/\s+/g," ");
+   if(unit.length<2||unit.length>40)return null;
+   return n+" "+unit+" per pemenang";
+  }
+  return n+" "+currentDestination().unit+" per pemenang";
+ }
+ function updatePreview(){
+  const v=prizeValue();previewValue.textContent=v||"—";
+ }
+ function clearPrizeError(){prizeError.textContent="";prizeError.hidden=true;}
+ jumlah.addEventListener("input",()=>{updatePreview();clearPrizeError();});
+ customUnit.addEventListener("input",()=>{updatePreview();clearPrizeError();});
+ renderDestinations();updatePreview();
+
+ const pemenang=input("ga-new-winners","3");pemenang.type="number";pemenang.min="1";pemenang.max="50";pemenang.step="1";pemenang.value="3";pemenang.inputMode="numeric";
+ const selesai=input("ga-new-ends","");selesai.type="datetime-local";
+ const besok=new Date(Date.now()+86400000);besok.setMinutes(besok.getMinutes()-besok.getTimezoneOffset());selesai.value=besok.toISOString().slice(0,16);
+ const dua=buat("div","ga-new-two");dua.append(kolom("PEMENANG",pemenang),kolom("SELESAI",selesai));
+ const scheduleError=buat("p","ga-new-error");scheduleError.hidden=true;
+
+ const divider=buat("div","ga-new-divider");
+ const setting=buat("section","ga-new-settings");
+ setting.append(buat("h4",null,"Pengaturan"));
+ const baseChats=buat("div","ga-new-base");
+ const baseState=[true,true];
+ ["@Pencariairdrop6","@EARNOBROLAN"].forEach((name,index)=>{
+  const row=buat("div","ga-new-chat"+(baseState[index]?" on":""));
+  const check=buat("span","ga-new-check","✓");
+  const label=buat("span","ga-new-chat-name",name);
+  const stateLabel=buat("span","ga-new-state",baseState[index]?"ON":"OFF");
+  const toggle=buat("button","ga-new-switch");toggle.type="button";toggle.setAttribute("role","switch");toggle.setAttribute("aria-checked","true");toggle.setAttribute("aria-label","Wajib join "+name);
+  toggle.onclick=()=>{baseState[index]=!baseState[index];row.classList.toggle("on",baseState[index]);stateLabel.textContent=baseState[index]?"ON":"OFF";toggle.setAttribute("aria-checked",String(baseState[index]));};
+  row.append(check,label,stateLabel,toggle);baseChats.append(row);
+ });
+ setting.append(baseChats);
+ const extraWrap=buat("div","ga-new-extras");
+ const add=buat("button","ga-new-add","+ Tambah channel/grup lain");add.type="button";
+ function renderExtras(focusLast=false){
+  extraWrap.replaceChildren();
+  extras.forEach((value,index)=>{
+   const row=buat("div","ga-new-extra-row");
+   const inp=input("ga-new-extra-"+(index+1),"@usernamechannel");inp.value=value;inp.autocapitalize="none";inp.spellcheck=false;
+   inp.addEventListener("input",()=>{extras[index]=inp.value;});
+   const remove=buat("button","ga-new-remove","×");remove.type="button";remove.setAttribute("aria-label","Hapus channel/grup tambahan "+(index+1));
+   remove.onclick=()=>{extras.splice(index,1);renderExtras();};
+   row.append(inp,remove);extraWrap.append(row);
+  });
+  add.hidden=extras.length>=3;
+  if(focusLast)extraWrap.querySelector("input:last-of-type")?.focus();
+ }
+ add.onclick=()=>{if(extras.length>=3)return;extras.push("");renderExtras(true);};
+ setting.append(extraWrap,add,
+  buat("p","ga-new-note","Publik saja · bot harus admin dulu"));
+ const settingsError=buat("p","ga-new-error");settingsError.hidden=true;
+ const guard=buat("div","ga-new-guard","1 akun · 1 tujuan · 1 IP · username wajib");
+ setting.append(settingsError,guard);
+
+ const message=buat("div","ga-new-message");message.hidden=true;
+ const submit=buat("button","ga-new-submit",s.isAdmin?"Buat Giveaway":"Kirim buat disetujui");submit.type="button";
+ submit.onclick=async()=>{
+  if(submitting)return;
+  message.hidden=true;message.textContent="";
+  [prizeError,errorTujuan,scheduleError,settingsError].forEach(e=>{e.hidden=true;e.textContent="";});
+  const title=judul.value.trim().replace(/\s+/g," ");
+  if(!title){message.textContent="Isi judul giveaway.";message.hidden=false;judul.focus();return;}
+  if(title.length>80){message.textContent="Judul maksimal 80 karakter.";message.hidden=false;judul.focus();return;}
+  const prize=prizeValue();
+  if(!prize){prizeError.textContent=selectedDestination==="custom"?"Tujuan hadiah harus 2–40 karakter.":"Isi jumlah hadiah yang valid, lebih dari 0.";prizeError.hidden=false;return;}
+  const winnerCount=Number(pemenang.value);
+  if(!Number.isInteger(winnerCount)||winnerCount<1||winnerCount>50){scheduleError.textContent="Pemenang harus 1–50 orang.";scheduleError.hidden=false;return;}
+  const endDate=selesai.value?new Date(selesai.value):null;
+  if(!endDate||Number.isNaN(endDate.getTime())||endDate.getTime()<=Date.now()||endDate.getTime()-Date.now()>90*86400000){
+   scheduleError.textContent="Pilih waktu selesai setelah sekarang, maksimal 90 hari.";scheduleError.hidden=false;return;
+  }
+  const chats=[];
+  const normalizeChat=raw=>{
+   let v=String(raw??"").trim().replace(/^https?:\/\/(?:www\.)?t\.me\//i,"").replace(/^t\.me\//i,"").replace(/\/$/,"").replace(/^@/,"");
+   return /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v)?"@"+v:null;
+  };
+  for(const [i,on] of baseState.entries())if(on)chats.push(["@Pencariairdrop6","@EARNOBROLAN"][i]);
+  for(const raw of extras){
+   if(!raw.trim()){settingsError.textContent="Isi atau hapus channel/grup tambahan.";settingsError.hidden=false;return;}
+   const chat=normalizeChat(raw);if(!chat){settingsError.textContent="Username channel/grup tidak valid.";settingsError.hidden=false;return;}chats.push(chat);
+  }
+  const seen=new Set();
+  for(const chat of chats){const key=chat.toLowerCase();if(seen.has(key)){settingsError.textContent="Channel/grup tidak boleh dobel.";settingsError.hidden=false;return;}seen.add(key);}
+  if(!chats.length){settingsError.textContent="Pilih setidaknya satu channel atau grup.";settingsError.hidden=false;return;}
+  const d=currentDestination();
+  let rewardType=d.type,rewardLabel=d.reward;
+  if(d.id==="ewallet")rewardLabel=providers.find(x=>x.id===selectedProvider).reward;
+  if(d.id==="custom"){rewardLabel=customUnit.value.trim().replace(/\s+/g," ");if(rewardLabel.length<2||rewardLabel.length>40){prizeError.textContent="Tujuan hadiah harus 2–40 karakter.";prizeError.hidden=false;return;}}
+  const payload={
+   title,prize,winnersCount:winnerCount,endsAt:endDate.getTime(),
+   rewardType,rewardLabel,
+   requirements:{baseChannel:baseState[0],baseGroup:baseState[1],extraChats:extras.map(x=>normalizeChat(x)).filter(Boolean)}
+  };
+  submitting=true;submit.disabled=true;submit.textContent="Mengirim…";
+  try{
+   const response=await fetch(FEE_API+"/giveaway/create",{method:"POST",headers:feeHeaders(),body:JSON.stringify(payload)});
+   const raw=await response.text();let result={};
+   try{result=raw?JSON.parse(raw):{};}catch(_){result={};}
+   if(!response.ok||result.error||!result.giveaway){
+    const serverMessage=typeof result.error==="string"?result.error:
+     typeof result.message==="string"?result.message:
+     raw.trim()||("Server merespons HTTP "+response.status+".");
+    message.textContent=serverMessage;message.hidden=false;
+    submitting=false;submit.disabled=false;submit.textContent=s.isAdmin?"Buat Giveaway":"Kirim buat disetujui";return;
+   }
+   if(result.pending)gaPesanOk="Terkirim. Nunggu persetujuan admin @Ohsit1 ya.";
+   else gaPilih=result.giveaway.id;
+   gaMuat();
+  }catch(_){
+   message.textContent="Jaringan lagi putus. Coba lagi ya.";message.hidden=false;
+   submitting=false;submit.disabled=false;submit.textContent=s.isAdmin?"Buat Giveaway":"Kirim buat disetujui";
+  }
  };
- f.append(kolom("Judul",judul),kolom("Hadiah",hadiah),kolom("Hadiah dikirim ke",jenis),kolomCustom,baris,
-  setting,pesanForm,tombolBuat);
+
+ f.append(kolom("JUDUL",judul,"ga-new-title"),hadiah,tujuanBox,dua,scheduleError,
+  divider,setting,message,submit);
  box.append(buat("div","label","Punya kamu"),f);
 }
 /* Deep link dari pengumuman: ?ga=<id> (tombol bot) atau start_param Telegram. */
