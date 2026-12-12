@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pencari Airdrop</title>
+<link rel="preconnect" href="https://pencari-fee-gratis.aldinnnn396.workers.dev" crossorigin>
+<script id="ga-awal">
+/* Giveaway diambil PALING AWAL, sebelum telegram-web-app.js/CSS/market:
+   initData sudah ada di hash URL. Daftar + tugas jalan PARALEL, bukan
+   tugas menunggu daftar selesai (penyebab delay terasa di HP 2026-12-12). */
+window.__gaAwal=(()=>{try{
+ const h=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||"";
+ const H={"content-type":"application/json","x-telegram-init-data":h};
+ const ambil=q=>{const c=new AbortController();setTimeout(()=>c.abort(),6000);
+  const j=fetch("https://pencari-fee-gratis.aldinnnn396.workers.dev"+q,
+   {headers:H,cache:"no-store",signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json();});
+  j.catch(()=>{});return j;};
+ return {daftar:ambil("/giveaway?cepat=1"),tugas:h?ambil("/giveaway/tasks"):null};
+}catch(_){return null;}})();
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#f5c451;--teal:#17d6c2;--silver:#d7dde8;--mut:#8e9bb0}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#f2f5fa;background:#05070b;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:url(bg3.webp) center top/cover no-repeat;z-index:-2}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,5,9,.05),rgba(3,5,9,.28) 45%,rgba(3,5,9,.45))}
+.wrap{max-width:520px;margin:auto;padding:16px 15px 118px}
+.ticker{overflow:hidden;border:1px solid rgba(245,196,81,.35);background:rgba(10,14,22,.82);border-radius:999px;padding:8px 0;font-size:12px;font-weight:700;white-space:nowrap}
+.ticker div{display:inline-block;animation:jalan 22s linear infinite}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.hero{position:relative;margin-top:14px;padding:34px 20px 24px;text-align:center;border-radius:28px;overflow:hidden;
+ background:linear-gradient(160deg,rgba(20,28,45,.72),rgba(6,9,16,.82) 50%,rgba(3,35,34,.75));backdrop-filter:blur(10px);
+ border:1px solid rgba(215,221,232,.35);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;left:50%;top:-190px;transform:translateX(-50%);background:radial-gradient(circle,rgba(245,196,81,.5),transparent 68%);filter:blur(8px)}
+.ring{position:relative;width:190px;height:190px;margin:auto;border-radius:50%;padding:4px;background:conic-gradient(from 20deg,#6b7280,#f8fafc,#f5c451,#17d6c2,#f8fafc,#6b7280);box-shadow:0 0 45px rgba(23,214,194,.35),0 18px 35px rgba(0,0,0,.6);animation:naik 3.5s ease-in-out infinite}
+@keyframes naik{50%{transform:translateY(-7px)}}
+.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.badge{display:inline-block;margin-top:16px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#07110f;background:linear-gradient(90deg,var(--teal),#8ff5e8)}
+h1{font-family:Orbitron,sans-serif;font-size:29px;line-height:1.12;margin:12px 0 6px;background:linear-gradient(180deg,#fff,#aeb9ca 55%,#f5c451);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#d6deeb;font-size:13px;font-weight:600;letter-spacing:.4px;margin:20px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 4px}
+.stat b{display:block;font-size:16px;color:var(--gold)}.stat span{font-size:10px;color:var(--mut);letter-spacing:.5px}
+.btn{display:block;text-decoration:none;text-align:center;font-weight:800;border-radius:16px;padding:16px;color:#171006;background:linear-gradient(90deg,#b9821e,#f5c451 45%,#ffe29a);box-shadow:0 12px 30px rgba(245,196,81,.28)}
+.btn2{margin-top:9px;color:#eafffb;background:rgba(23,214,194,.12);border:1px solid rgba(23,214,194,.55);box-shadow:none}
+h2{font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:1px;margin:28px 2px 12px;display:flex;align-items:center;gap:10px}
+h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(245,196,81,.7),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card,.coin,.box,details{background:linear-gradient(150deg,rgba(25,35,55,.82),rgba(7,11,19,.88));backdrop-filter:blur(10px);border:1px solid rgba(180,195,220,.18);border-radius:20px;box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}
+a.card{color:#fff;text-decoration:none;padding:17px;position:relative;overflow:hidden}
+a.card:before{content:"";position:absolute;width:90px;height:90px;right:-45px;top:-45px;border-radius:50%;background:var(--c);opacity:.28;filter:blur(4px)}
+a.card:active{transform:scale(.97)}
+.ico{width:48px;height:48px;display:grid;place-items:center;font-size:24px;border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16)}
+.card b{display:block;margin:12px 0 4px}.card span,.box,.coin small{color:var(--mut);font-size:13px;line-height:1.55}
+.coin{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:9px}
+.sym{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#111;background:var(--c);float:left;margin-right:11px}
+.price{font-weight:800;font-size:16px}.up{color:#34d399!important}.down{color:#fb7185!important}
+.promo{padding:20px;border-radius:22px;background:linear-gradient(130deg,#3a2a05,#151006 55%,#063b36);border:1px solid rgba(245,196,81,.55)}
+.promo b{font-size:18px}.promo p{color:#cbd5e1;font-size:13px;line-height:1.6}
+.code{display:flex;gap:8px}.code span{flex:1;text-align:center;letter-spacing:3px;font-weight:900;padding:12px;border:1px dashed var(--gold);border-radius:12px;color:var(--gold)}
+.code button{border:0;border-radius:12px;padding:0 16px;font-weight:800;background:var(--gold)}
+.box{padding:17px;margin-bottom:10px}.box b{color:#fff}
+details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:pointer}details p{color:var(--mut);font-size:13px;line-height:1.65}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(480px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);padding:8px;border-radius:22px;background:rgba(8,12,20,.9);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 45px rgba(0,0,0,.6)}
+.nav a{color:#cbd5e1;text-decoration:none;text-align:center;font-size:10px;font-weight:700}.nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.foot{text-align:center;color:#66758c;font-size:12px;margin-top:26px;line-height:1.7}
+
+.mkt{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mcard{padding:16px;border-radius:20px;background:linear-gradient(150deg,rgba(25,35,55,.84),rgba(7,11,19,.9));backdrop-filter:blur(10px);border:1px solid rgba(180,195,220,.2)}
+.mcard small{color:var(--mut);font-size:11px;letter-spacing:.6px}.mcard b{display:block;font-size:19px;margin:6px 0 3px}
+.gauge{height:9px;border-radius:99px;background:linear-gradient(90deg,#ef4444,#f59e0b,#facc15,#22c55e);position:relative;margin-top:10px}
+.gauge i{position:absolute;top:-4px;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid #111827;transform:translateX(-50%)}
+.coin img{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;float:left;margin-right:11px}
+.rank{color:var(--gold);font-size:11px;font-weight:800}.spark{margin-top:4px}
+
+.halaman{display:none}.halaman.aktif{display:block;animation:muncul .25s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(8px)}}
+.nav button{background:none;border:0;color:#cbd5e1;font:700 9.5px Inter;min-width:0;cursor:pointer;padding:6px 0;border-radius:14px}
+.nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.nav button.aktif{color:#171006;background:linear-gradient(90deg,#f5c451,#ffe29a)}
+
+/* Market exchange */
+.ex{border-radius:20px;overflow:hidden;background:rgba(11,15,24,.94);backdrop-filter:blur(12px);border:1px solid rgba(180,195,220,.18);box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.ex-top{padding:13px 13px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.cari{width:100%;border:1px solid rgba(255,255,255,.1);background:#1a2233;color:#fff;border-radius:12px;padding:11px 13px;font:600 13px Inter;outline:none}
+.cari::placeholder{color:#718096}
+.ex-tabs{display:flex;gap:6px;margin-top:11px}
+.ex-tabs button{flex:1;border:0;cursor:pointer;padding:9px 2px;border-radius:10px;background:transparent;color:#8e9bb0;font:800 12px Inter}
+.ex-tabs button.aktif{background:linear-gradient(90deg,#f5c451,#ffe29a);color:#171006}
+.ex-head,.ex-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto 70px;gap:8px;align-items:center;padding:9px 13px}
+.ex-head{color:#718096;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.07)}
+.ex-head span:nth-child(3),.ex-head span:nth-child(4){text-align:right}
+.ex-row{padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.055)}
+.ex-row:last-child{border-bottom:0}
+.ex-no{color:#718096;font-size:12px;font-weight:700;text-align:center}
+.ex-koin{display:flex;align-items:center;gap:10px;min-width:0}
+.ex-koin img{width:34px;height:34px;border-radius:50%;background:#fff;padding:1px;flex:none}
+.ex-koin b{display:block;font-size:14px;line-height:1.15}
+.ex-koin small{display:block;color:#718096;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.ex-harga{text-align:right;font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ex-harga .spark{display:block;margin:2px 0 0 auto}
+.pill{justify-self:end;min-width:66px;text-align:center;padding:6px 4px;border-radius:8px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pill.naik{background:rgba(14,203,129,.16);color:#0ecb81}
+.pill.turun{background:rgba(246,70,93,.16);color:#f6465d}
+.ex-kosong{padding:26px 16px;text-align:center;color:#8e9bb0;font-size:13px}
+/* Panduan */
+details summary{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"›";color:var(--gold);font-size:20px;line-height:1;transition:.2s}
+details[open] summary:after{transform:rotate(90deg)}
+details p,details li{color:#aeb9ca;font-size:13px;line-height:1.65}
+details ul,details ol{margin:8px 0;padding-left:19px}
+details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
+.istilah b{color:var(--gold)}
+
+/* Home */
+#hal-channel{padding-top:6px}
+.home-head{display:flex;align-items:center;gap:13px;padding:4px 2px 0}
+.home-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid rgba(215,221,232,.65);box-shadow:0 0 0 3px rgba(23,214,194,.14),0 8px 20px rgba(0,0,0,.45)}
+.home-head h1{font-family:Inter,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.2px;line-height:1.2;margin:0;color:#fff;background:none;-webkit-text-fill-color:#fff;display:flex;align-items:center;gap:6px}
+.centang{width:17px;height:17px;flex:none}
+.home-head p{margin:3px 0 0;color:var(--mut);font-size:13px;font-weight:600}
+.home-live{margin-left:auto;display:flex;align-items:center;gap:6px;color:#aeb9ca;font-size:10px;font-weight:800;letter-spacing:1px}
+.home-live i{width:7px;height:7px;border-radius:50%;background:#0ecb81;box-shadow:0 0 9px #0ecb81}
+.home-tag{margin:14px 2px 0;color:#aeb9ca;font-size:13px}
+.panel{background:rgba(11,15,24,.92);backdrop-filter:blur(12px);border:1px solid rgba(180,195,220,.15);border-radius:18px;box-shadow:0 14px 32px rgba(0,0,0,.34)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;overflow:hidden}
+.strip button{appearance:none;background:none;border:0;color:inherit;font-family:Inter;text-align:left;padding:13px 14px 12px;cursor:pointer;min-width:0}
+.strip button+button{border-left:1px solid rgba(255,255,255,.07)}
+.strip small{display:block;color:#718096;font-size:10.5px;font-weight:800;letter-spacing:.8px}
+.strip b{display:block;margin-top:4px;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strip span{display:block;margin-top:2px;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.home-cta{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;margin-top:14px;border-radius:15px;text-decoration:none;color:#171006;font-weight:800;font-size:15px;background:linear-gradient(90deg,#d9a62e,#f5c451 48%,#ffe29a);box-shadow:0 10px 26px rgba(245,196,81,.22)}
+.home-cta svg{width:18px;height:18px}
+.home-cta:active,.cepat a:active,.cepat button:active{transform:scale(.98)}
+.cepat{display:flex;flex-wrap:wrap;justify-content:center;row-gap:16px;margin:20px 0 4px}
+.cepat a,.cepat button{flex:0 0 25%;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;color:#cbd5e1;font:700 10.5px Inter;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+.cepat .bulat{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:rgba(17,24,39,.94);border:1px solid rgba(180,195,220,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.28)}
+.cepat svg{width:21px;height:21px}
+.cepat .bulat.ga-cepat{color:var(--gold);background:rgba(245,196,81,.1);border-color:rgba(245,196,81,.38)}
+.w-biru{color:#4db8e8}.w-teal{color:var(--teal)}.w-gold{color:var(--gold)}.w-silver{color:var(--silver)}
+.label{margin:24px 3px 9px;color:#718096;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.daftar{overflow:hidden}
+.baris{display:flex;align-items:center;gap:13px;padding:13px 15px;text-decoration:none;color:#fff}
+.baris+.baris{border-top:1px solid rgba(255,255,255,.065)}
+.baris .kotak{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09)}
+.baris svg{width:19px;height:19px}
+.baris div{min-width:0;flex:1}
+.baris b{display:block;font-size:14.5px;line-height:1.25}
+.baris small{display:block;margin-top:2px;color:#718096;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.baris .panah{color:#55657c;font-size:20px;line-height:1}
+.fg{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px}
+.fg small{display:block;color:#718096;font-size:10.5px;font-weight:800;letter-spacing:.8px}
+.fg b{display:block;margin-top:3px;font-size:14px}
+.fg .gauge{flex:1;margin:0}
+.bitget{margin-top:12px;padding:16px}
+.bitget-atas{display:flex;align-items:center;gap:12px}
+.bitget-logo{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;object-fit:cover}
+.bitget b{font-size:15px}.bitget p{margin:2px 0 0;color:#718096;font-size:12px}
+.bitget .buka{margin-left:auto;color:var(--teal);text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}
+.bitget .code{margin-top:14px}
+.bitget .code span{padding:10px;font-size:14px}
+.bitget .code button{cursor:pointer;font-family:Inter}
+/* Panduan rapi */
+#hal-panduan{padding-top:6px}
+.p-judul{padding:4px 2px 0}
+.p-judul h1{font-family:Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.3px;margin:0;color:#fff;background:none;-webkit-text-fill-color:#fff}
+.p-judul p{margin:5px 0 0;color:var(--mut);font-size:13px}
+.p-cari{width:100%;margin-top:16px;border:1px solid rgba(180,195,220,.16);background:rgba(11,15,24,.94);color:#fff;border-radius:13px;padding:12px 14px;font:600 13.5px Inter;outline:none}
+.p-cari::placeholder{color:#718096}
+.p-cat .label{display:flex;justify-content:space-between;align-items:baseline}
+.p-cat .label span{letter-spacing:0;text-transform:none;color:#55657c;font-size:11px}
+.p-panel{overflow:hidden}
+#hal-panduan details{background:transparent;backdrop-filter:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0}
+#hal-panduan details+details{border-top:1px solid rgba(255,255,255,.065)}
+#hal-panduan summary{padding:15px 16px;font-size:14px;font-weight:700;line-height:1.35}
+#hal-panduan details[open] summary{color:var(--gold)}
+.p-isi{padding:0 16px 16px}
+.p-isi p{margin:0 0 9px}.p-isi p:last-child{margin-bottom:0}
+.p-isi ul,.p-isi ol{margin:0 0 9px}
+.p-isi li{margin:4px 0}
+.p-kosong{display:none;padding:28px 16px;text-align:center;color:var(--mut);font-size:13px}
+/* Admin */
+#hal-admin{padding-top:6px}
+#hal-admin .home-head img{width:64px;height:64px}
+#hal-admin .home-head h1{font-size:18px}
+#hal-admin .home-cta{margin-top:18px}
+#hal-admin .label{margin-top:18px}
+.aman .baris{padding:12px 15px}
+.aman .kotak{width:34px;height:34px;border-radius:10px}
+.aman b{font-size:13.5px;font-weight:700}
+/* Fee Gratis */
+#hal-fee{padding-top:6px}
+.fee-kuota{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px}
+.fee-kuota b{font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fee-kuota small{display:block;color:#718096;font-size:10.5px;font-weight:800;letter-spacing:.8px}
+.fee-bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.fee-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#17d6c2,#f5c451);transition:width .4s}
+.fee-tugas .cek{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:rgba(255,255,255,.07);color:#718096}
+.fee-tugas .cek.ok{background:rgba(14,203,129,.18);color:#0ecb81}
+.fee-input{width:100%;margin-top:12px;border:1px solid rgba(180,195,220,.16);background:rgba(11,15,24,.94);color:#fff;border-radius:13px;padding:13px 14px;font:600 13px Inter;outline:none}
+.fee-input::placeholder{color:#718096}
+#fee-klaim{width:100%;border:0;cursor:pointer;font-family:Inter}
+#fee-klaim:disabled{opacity:.45;box-shadow:none;cursor:default}
+.fee-pesan{margin-top:12px;font-size:13px;line-height:1.6;color:#aeb9ca;text-align:center}
+.fee-pesan a{color:#17d6c2;font-weight:800}
+.fee-pesan.gagal{color:#f6465d}
+.fee-catatan{margin-top:14px;text-align:center;color:#66758c;font-size:11.5px}
+/* Giveaway — ringkas premium, ikut gaya home (panel, daftar, strip) */
+#hal-giveaway{padding-top:6px}
+.ga-kembali{display:inline-flex;align-items:center;gap:2px;margin:2px 0 12px;padding:7px 13px 7px 8px;border-radius:999px;border:1px solid rgba(180,195,220,.18);background:rgba(17,24,39,.85);color:#cbd5e1;font:800 12px Inter;cursor:pointer}
+.ga-kembali svg{width:16px;height:16px}
+.ga-kembali:active{transform:scale(.98)}
+.ga-kartu{margin-top:12px;padding:16px}
+.ga-kartu h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+.ga-hero{position:relative;overflow:hidden;margin-top:16px;padding:18px 16px 6px;border-radius:18px;background:rgba(11,15,24,.94);backdrop-filter:blur(12px);border:1px solid rgba(245,196,81,.3);box-shadow:0 14px 32px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07)}
+.ga-hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-110px;top:-140px;background:radial-gradient(circle,rgba(245,196,81,.22),transparent 68%)}
+.ga-hero>*{position:relative}
+.ga-atas{display:flex;align-items:center;gap:12px}
+.ga-ikon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;color:var(--gold);background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.32)}
+.ga-ikon svg{width:20px;height:20px}
+.ga-judul{flex:1;min-width:0}
+.ga-judul small{display:block;color:#718096;font-size:9.5px;font-weight:800;letter-spacing:1.2px}
+.ga-judul h3{margin:3px 0 0;font-size:15.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
+.ga-status{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:1px;color:#0ecb81;background:rgba(14,203,129,.12);border:1px solid rgba(14,203,129,.3)}
+.ga-status i{width:6px;height:6px;border-radius:50%;background:#0ecb81;box-shadow:0 0 8px #0ecb81;animation:gaDenyut 1.6s ease-in-out infinite}
+.ga-status.mati{color:#8e9bb0;background:rgba(255,255,255,.05);border-color:rgba(180,195,220,.16)}
+.ga-status.mati i{background:#55657c;box-shadow:none;animation:none}
+@keyframes gaDenyut{50%{opacity:.3}}
+.ga-hadiah-isi{margin-top:18px}
+.ga-hadiah-isi small{display:block;color:#718096;font-size:9.5px;font-weight:800;letter-spacing:1.2px}
+.ga-hadiah{margin:5px 0 0;font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.5px;color:#ffe29a;overflow-wrap:anywhere}
+.ga-itung{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px}
+.ga-itung div{padding:10px 2px 8px;text-align:center;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(180,195,220,.12)}
+.ga-itung b{display:block;font-size:19px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.ga-itung small{display:block;margin-top:2px;color:#718096;font-size:8.5px;font-weight:800;letter-spacing:1.1px}
+.ga-tutup{margin-top:9px;color:#718096;font-size:11.5px;text-align:center}
+.ga-stat{display:grid;grid-template-columns:repeat(3,1fr);margin:16px -16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.ga-stat div{padding:12px 14px 13px;min-width:0}
+.ga-stat div+div{border-left:1px solid rgba(255,255,255,.07)}
+.ga-stat small{display:block;color:#718096;font-size:9px;font-weight:800;letter-spacing:1px}
+.ga-stat b{display:block;margin-top:3px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ga-stat span{display:block;margin-top:1px;color:#718096;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ga-kosong{display:flex;align-items:center;gap:13px;margin-top:16px;padding:16px}
+.ga-kosong b{display:block;font-size:14.5px}
+.ga-kosong p{margin:3px 0 0;color:#718096;font-size:12.5px;line-height:1.5}
+.ga-tiket{display:flex;align-items:center;gap:13px;margin-top:12px;padding:14px 16px;border-color:rgba(23,214,194,.3)}
+.ga-centang{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;color:#04201c;background:var(--teal)}
+.ga-centang svg{width:18px;height:18px}
+.ga-tiket b{display:block;font-size:14.5px}
+.ga-tiket p{margin:2px 0 0;color:#718096;font-size:12px;line-height:1.5}
+.ga-menang .baris{padding:13px 15px}
+.ga-menang .satu{background:linear-gradient(90deg,rgba(245,196,81,.13),rgba(245,196,81,.02) 70%)}
+.ga-rank{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;color:#aeb9ca;background:rgba(255,255,255,.055);border:1px solid rgba(180,195,220,.18)}
+.ga-rank.r1{color:#171006;background:linear-gradient(145deg,#ffe29a,#f5c451 60%,#d9a62e);border-color:transparent;box-shadow:0 6px 16px rgba(245,196,81,.25)}
+.ga-rank.r2{color:#e8edf5;border-color:rgba(215,221,232,.45)}
+.ga-rank.r3{color:#e0a375;border-color:rgba(224,163,117,.4)}
+.ga-menang .piala{flex:none;color:var(--gold);display:grid;place-items:center}
+.ga-menang .piala svg{width:19px;height:19px}
+.ga-wallet{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px!important;white-space:normal!important;word-break:break-all;line-height:1.45}
+.ga-ava{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:900;color:var(--teal);background:rgba(23,214,194,.09);border:1px solid rgba(23,214,194,.22);text-transform:uppercase}
+.ga-nama{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ga-tag{padding:2px 7px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:.6px;color:#171006;background:linear-gradient(90deg,#f5c451,#ffe29a)}
+.ga-tag.merah{color:#f6465d;background:rgba(246,70,93,.13)}
+.ga-btn{width:100%;border:0;cursor:pointer;font-family:Inter}
+.ga-btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.ga-kecil{border:1px solid rgba(180,195,220,.2);background:transparent;color:#17d6c2;border-radius:999px;padding:7px 13px;font:800 11.5px Inter;cursor:pointer;flex:none}
+.ga-kecil.merah{color:#f6465d;border-color:rgba(246,70,93,.3)}
+.ga-kecil:disabled{opacity:.45}
+.ga-field{margin-top:13px}
+.ga-field label{display:block;margin:0 2px 6px;color:#718096;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.ga-field .fee-input{margin-top:0}
+.ga-baris2{display:grid;grid-template-columns:92px 1fr;gap:9px}
+.ga-ke{display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.3px;color:#ffe29a;background:rgba(245,196,81,.09);border:1px solid rgba(245,196,81,.28)}
+.ga-ke i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.ga-baris-ew{display:grid;grid-template-columns:126px 1fr;gap:9px}
+.ga-baris-ew .fee-input{margin-top:0}
+.ga-tag.ip{color:#f5c451;background:rgba(245,196,81,.14)}
+.coret{opacity:.5}
+.ga-bisa{cursor:pointer}
+.ga-bisa:active{transform:scale(.995)}
+.ga-sub{margin:5px 0 0;color:#718096;font-size:12px;line-height:1.55}
+.ga-aksi2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.ga-aksi2 .home-cta{margin-top:0}
+.ga-tolak{width:100%;height:52px;border-radius:14px;border:1px solid rgba(246,70,93,.35);background:rgba(246,70,93,.08);color:#f6465d;font:800 14px Inter;cursor:pointer}
+.ga-tolak:disabled{opacity:.45}
+.ga-hapus-baris{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.ga-hapus-baris .fee-catatan{margin-top:0;text-align:left}
+.ga-hapus{width:100%;height:48px;margin-top:12px;border-radius:14px;border:1px solid rgba(246,70,93,.4);background:rgba(246,70,93,.08);color:#f6465d;font:800 13.5px Inter;cursor:pointer}
+.ga-hapus:disabled{opacity:.45}
+.ga-setting{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.ga-setting h4{margin:0;font-size:13.5px;font-weight:800}
+.ga-setting .ga-sub{margin-top:4px}
+.ga-cekbaris{display:flex;align-items:center;gap:11px;margin-top:9px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(180,195,220,.13);cursor:pointer}
+.ga-cekbaris input{width:19px;height:19px;flex:none;accent-color:#f5c451}
+.ga-cekbaris b{display:block;font-size:12.5px}
+.ga-cekbaris small{display:block;margin-top:1px;color:#718096;font-size:11px}
+.ga-aman{margin-top:11px;padding:10px 12px;border-radius:12px;color:#aeb9ca;background:rgba(23,214,194,.06);border:1px solid rgba(23,214,194,.18);font-size:11.5px;line-height:1.55}
+.ga-syarat{margin-top:9px;padding:11px 13px;border-radius:13px;background:rgba(11,15,24,.92);border:1px solid rgba(180,195,220,.15);font-size:12px;line-height:1.6;color:#cbd5e1}
+.ga-syarat b{color:#ffe29a}
+/* Member Teraktif — ikon saja di home (gaya sama ikon lain), halaman
+   sendiri compact seperti Giveaway: panel gelap, garis tipis, emas
+   cuma aksen peringkat 1 */
+#hal-aktif{padding-top:6px;padding-bottom:26px}
+#hal-aktif .p-judul p{max-width:235px;line-height:1.45}
+.lb-atas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.lb-bulan{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:1.1px;color:#cbd5e1;background:rgba(11,15,24,.92);border:1px solid rgba(180,195,220,.2);text-transform:uppercase}
+.lb-live{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(11,15,24,.92);border:1px solid rgba(180,195,220,.2);font-size:10.5px;font-weight:800;letter-spacing:.6px;color:#aeb9ca;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-live i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(23,214,194,.8)}
+.lb-live.mati i{background:#55657c;box-shadow:none}
+.lb-panel{margin-top:12px;overflow:hidden}
+.lb-panel .baris{padding:11px 14px;gap:11px}
+.lb-panel .aku{background:rgba(23,214,194,.07)}
+.lb-ava{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:900;color:#cbd5e1;background:rgba(255,255,255,.055);border:1px solid rgba(180,195,220,.18)}
+.lb-panel .ga-rank{width:28px;height:28px;font-size:12px}
+.lb-nama{min-width:0;flex:1}
+.lb-nama b{display:block;font-size:13.5px;line-height:1.3;overflow-wrap:anywhere}
+.lb-nama small{display:block;margin-top:1px;color:#718096;font-size:11px}
+.lb-nama .lb-juara{color:var(--gold);font-weight:800;letter-spacing:.4px}
+.lb-panel .lb-poin{flex:none;text-align:right}
+.lb-poin b{font-size:15px;font-variant-numeric:tabular-nums}
+.lb-poin small{display:block;color:#718096;font-size:8.5px;font-weight:800;letter-spacing:1px}
+.lb-saya{display:flex;align-items:center;gap:8px;padding:11px 14px;border-top:1px solid rgba(23,214,194,.2);background:rgba(23,214,194,.07);font-size:12.5px;color:#aeb9ca}
+.lb-saya b{color:var(--teal)}
+.lb-saya span{margin-left:auto;font-weight:900;font-variant-numeric:tabular-nums}
+#hal-aktif .fee-catatan{margin-top:12px;line-height:1.6}
+/* Task referral — compact seperti Giveaway: panel gelap garis tipis,
+   emas cuma aksen reward. Tanpa uang pengguna di bot sama sekali. */
+#hal-undang{padding-top:6px;padding-bottom:26px}
+.tk-awas{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(11,15,24,.92);border:1px solid rgba(245,196,81,.25);color:#aeb9ca;font-size:12px;line-height:1.6}
+.tk-awas b{color:#ffe29a}
+.tk-kartu{margin-top:12px;padding:15px 16px}
+.tk-atas{display:flex;gap:12px;align-items:flex-start}
+.tk-logo{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;font-size:16px;font-weight:900;color:#cbd5e1;background:rgba(255,255,255,.055);border:1px solid rgba(180,195,220,.18);text-transform:uppercase}
+.tk-judul{flex:1;min-width:0}
+.tk-judul h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
+.tk-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tk-chip{padding:3px 8px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:#aeb9ca;background:rgba(255,255,255,.05);border:1px solid rgba(180,195,220,.18)}
+.tk-chip.ref{color:var(--teal);border-color:rgba(23,214,194,.32);background:rgba(23,214,194,.08)}
+.tk-chip.mati{color:#f6465d;border-color:rgba(246,70,93,.32);background:rgba(246,70,93,.08)}
+.tk-reward{margin:13px 0 0}
+.tk-reward small{display:block;color:#718096;font-size:9px;font-weight:800;letter-spacing:1.1px}
+.tk-reward b{display:block;margin-top:3px;font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.3px;color:#ffe29a;overflow-wrap:anywhere}
+.tk-isi-teks{margin:9px 0 0;color:#aeb9ca;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
+.tk-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;color:#8e9bb0;line-height:1.45}
+.tk-meta b{display:block;color:#cbd5e1;font-size:12px;overflow-wrap:anywhere}
+.tk-meta small{display:block;color:#55657c;font-size:8.5px;font-weight:800;letter-spacing:1px}
+.tk-aksi{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.tk-aksi .home-cta{margin-top:0;height:48px;font-size:13.5px}
+.tk-aksi .satu{grid-column:1/-1}
+.tk-selesai{width:100%;height:48px;border-radius:15px;border:1px solid rgba(23,214,194,.4);background:rgba(23,214,194,.1);color:var(--teal);font:800 13.5px Inter;cursor:pointer}
+.tk-selesai:disabled{opacity:.55;cursor:default}
+.tk-kelola{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07)}
+.tk-link{display:block;margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#718096;word-break:break-all;line-height:1.5}
+#hal-undang textarea.fee-input{resize:vertical;min-height:74px;font-family:Inter;line-height:1.55}
+.tk-baris2{display:grid;grid-template-columns:1fr 96px;gap:9px}
+.tk-baris2 .fee-input{min-width:0}
+input[type=datetime-local].fee-input{color-scheme:dark}
+#hal-undang .tk-kartu{margin-top:9px;padding:12px 13px}
+#hal-undang .tk-reward{margin:0}
+#hal-undang .tk-reward b{font-size:17px;margin-top:1px}
+#hal-undang .tk-meta{gap:5px 10px;margin-top:9px;padding-top:8px}
+#hal-undang .tk-link{margin-top:7px;font-size:10px}
+#hal-undang .tk-aksi{gap:7px;margin-top:9px}
+#hal-undang .tk-aksi .home-cta,#hal-undang .tk-selesai{height:40px;font-size:12.5px;border-radius:12px}
+#hal-undang .fee-input{margin-top:7px;padding:9px 11px;font-size:12px;border-radius:11px}
+#hal-undang .home-cta.ga-btn{height:40px;font-size:12.5px;margin-top:8px}
+#hal-undang .tk-isi-teks{margin:0 0 2px;font-size:11.5px}
+#hal-undang .label{margin-top:14px}
+.ud-dua{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ud-dua .fee-input{min-width:0}
+
+/* Form Buat Giveaway baru — seluruh gaya dibatasi ke form ini saja. */
+#hal-giveaway .ga-new-card{padding:18px;border-color:rgba(220,180,94,.28);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 42%),rgba(9,12,18,.96)}
+#hal-giveaway .ga-new-eyebrow{color:#dcb45e;font-size:10px;font-weight:800;letter-spacing:.28em}
+#hal-giveaway .ga-new-heading{margin:6px 0 0;font-size:27px;line-height:1.1;letter-spacing:-.8px;color:#f4f5f7}
+#hal-giveaway .ga-new-rule{width:34px;height:3px;margin:11px 0 18px;border-radius:99px;background:#dcb45e}
+#hal-giveaway .ga-new-sub{margin:0 0 14px}
+#hal-giveaway .ga-new-field{min-width:0;margin-top:16px}
+#hal-giveaway .ga-new-field:first-child{margin-top:0}
+#hal-giveaway .ga-new-field>label{display:block;margin:0 0 8px;color:#8b93a7;font-size:10px;font-weight:800;letter-spacing:.17em}
+#hal-giveaway .ga-new-input{display:block;width:100%;min-width:0;height:48px;margin:0;padding:0 13px;border:1px solid #262c3d;border-radius:13px;outline:none;background:#080a10;color:#f4f5f7;font:600 14px Inter,system-ui,sans-serif}
+#hal-giveaway .ga-new-input::placeholder{color:#697286}
+#hal-giveaway .ga-new-input:focus{border-color:rgba(220,180,94,.72);box-shadow:0 0 0 3px rgba(220,180,94,.1)}
+#hal-giveaway .ga-new-input[hidden]{display:none}
+#hal-giveaway .ga-new-prize-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(92px,.85fr);gap:8px}
+#hal-giveaway .ga-new-unit[hidden],#hal-giveaway .ga-new-input[hidden]{display:none}
+#hal-giveaway .ga-new-unit{height:48px;display:flex;align-items:center;min-width:0;padding:0 13px;border:1px solid #262c3d;border-radius:13px;background:#080a10;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+#hal-giveaway .ga-new-preview{margin:8px 1px 0;color:#8b93a7;font-size:12px}
+#hal-giveaway .ga-new-preview strong{color:#dcb45e}
+#hal-giveaway .ga-new-destination{position:relative;border:1px solid #262c3d;border-radius:13px;background:#080a10;overflow:hidden}
+#hal-giveaway .ga-new-destination.open{border-color:rgba(220,180,94,.7)}
+#hal-giveaway .ga-new-dest-toggle{width:100%;height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 13px;border:0;background:transparent;color:#f4f5f7;text-align:left;font:800 13px Inter;cursor:pointer}
+#hal-giveaway .ga-new-destination.open .ga-new-dest-toggle{background:#241d0e}
+#hal-giveaway .ga-new-arrow{color:#dcb45e;font-size:20px;line-height:1}
+#hal-giveaway .ga-new-dest-panel{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #1a1f2c}
+#hal-giveaway .ga-new-dest-panel[hidden]{display:none}
+#hal-giveaway .ga-new-dest-option{min-width:0;min-height:42px;padding:7px 10px;border:0;border-bottom:1px solid #1a1f2c;background:transparent;color:#d6dae3;text-align:left;font:650 12px Inter;overflow-wrap:anywhere;cursor:pointer}
+#hal-giveaway .ga-new-dest-option:nth-child(odd){border-right:1px solid #1a1f2c}
+#hal-giveaway .ga-new-dest-option:hover{background:rgba(220,180,94,.08);color:#fff}
+#hal-giveaway .ga-new-providers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+#hal-giveaway .ga-new-providers[hidden]{display:none}
+#hal-giveaway .ga-new-provider{grid-column:span 2;min-height:38px;padding:0 5px;border:1px solid #262c3d;border-radius:10px;background:#080a10;color:#c8cdd8;font:800 10px Inter;cursor:pointer}
+#hal-giveaway .ga-new-provider:nth-child(n+4){grid-column:span 3}
+#hal-giveaway .ga-new-provider.selected{border-color:rgba(220,180,94,.78);background:#241d0e;color:#dcb45e}
+#hal-giveaway .ga-new-two{display:grid;grid-template-columns:minmax(86px,.7fr) minmax(0,1.3fr);gap:9px}
+#hal-giveaway .ga-new-two .ga-new-field{min-width:0}
+#hal-giveaway .ga-new-divider{height:1px;margin:20px 0 16px;background:#1a1f2c}
+#hal-giveaway .ga-new-settings h4{margin:0 0 7px;color:#f4f5f7;font-size:18px;letter-spacing:-.3px}
+#hal-giveaway .ga-new-chat{min-height:54px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #1a1f2c}
+#hal-giveaway .ga-new-chat-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7d8598;font-size:13px;font-weight:700}
+#hal-giveaway .ga-new-chat.on .ga-new-chat-name{color:#f4f5f7}
+#hal-giveaway .ga-new-check{width:22px;height:22px;flex:none;display:grid;place-items:center;border:1px solid #343b4e;border-radius:50%;color:transparent;font-size:12px;font-weight:900}
+#hal-giveaway .ga-new-chat.on .ga-new-check{border-color:rgba(220,180,94,.7);background:rgba(220,180,94,.12);color:#dcb45e}
+#hal-giveaway .ga-new-state{width:24px;color:#697286;font-size:10px;font-weight:900;text-align:right}
+#hal-giveaway .ga-new-chat.on .ga-new-state{color:#dcb45e}
+#hal-giveaway .ga-new-switch{position:relative;flex:none;width:48px;height:28px;padding:0;border:1px solid #30374a;border-radius:99px;background:#171b26;cursor:pointer}
+#hal-giveaway .ga-new-switch:after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#7d8598;transition:left .18s ease,background .18s ease}
+#hal-giveaway .ga-new-chat.on .ga-new-switch{border-color:#dcb45e;background:#dcb45e}
+#hal-giveaway .ga-new-chat.on .ga-new-switch:after{left:22px;background:#090b10}
+#hal-giveaway .ga-new-extra-row{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;margin-top:9px}
+#hal-giveaway .ga-new-extra-row .ga-new-input{height:44px}
+#hal-giveaway .ga-new-remove{height:44px;border:1px solid #262c3d;border-radius:12px;background:#080a10;color:#8b93a7;font-size:20px;cursor:pointer}
+#hal-giveaway .ga-new-add{width:100%;height:46px;margin-top:11px;border:1px solid rgba(220,180,94,.48);border-radius:12px;background:rgba(220,180,94,.025);color:#dcb45e;font:700 13px Inter;cursor:pointer}
+#hal-giveaway .ga-new-add[hidden]{display:none}
+#hal-giveaway .ga-new-note{margin:10px 0 0;color:#8b93a7;font-size:11.5px;text-align:center}
+#hal-giveaway .ga-new-guard{margin-top:11px;padding:10px 7px;border:1px solid #262c3d;border-radius:99px;color:#c8cdd8;font-size:11px;text-align:center;white-space:normal}
+#hal-giveaway .ga-new-error{margin:7px 1px 0;color:#ff8f8f;font-size:12px;line-height:1.4}
+#hal-giveaway .ga-new-error[hidden]{display:none}
+#hal-giveaway .ga-new-message{margin-top:12px;padding:10px 12px;border:1px solid rgba(255,143,143,.35);border-radius:12px;background:rgba(255,143,143,.06);color:#ffb0b0;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+#hal-giveaway .ga-new-message[hidden]{display:none}
+#hal-giveaway .ga-new-submit{width:100%;height:52px;margin-top:14px;border:0;border-radius:14px;background:#dcb45e;color:#090b10;font:850 15px Inter;cursor:pointer}
+#hal-giveaway .ga-new-submit:disabled{opacity:.55;cursor:default}
+@media(max-width:370px){
+ #hal-giveaway .ga-new-card{padding:15px}
+ #hal-giveaway .ga-new-prize-row{grid-template-columns:minmax(0,1.2fr) minmax(78px,.8fr);gap:7px}
+ #hal-giveaway .ga-new-input{padding-inline:10px;font-size:13px}
+ #hal-giveaway .ga-new-provider{font-size:9px}
+ #hal-giveaway .ga-new-guard{font-size:10px}
+}
+
+</style></head><body><div class="wrap">
+
+<div class="halaman aktif" id="hal-channel">
+<header class="home-head">
+<img src="logo.jpg" alt="Pencari Airdrop">
+<div><h1>Pencari Airdrop <svg class="centang" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#17d6c2"/><path d="m8 12.5 2.5 2.5L16 9.5" fill="none" stroke="#04201c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><p>@Pencariairdrop6</p></div>
+<span class="home-live"><i></i>LIVE</span>
+</header>
+<p class="home-tag">Airdrop gratis • Testnet • Garapan instan</p>
+
+<section class="panel strip" id="home-ticker" aria-label="Harga live">
+<button data-go="market"><small>BTC</small><b>—</b><span>—</span></button>
+<button data-go="market"><small>ETH</small><b>—</b><span>—</span></button>
+<button data-go="market"><small>BNB</small><b>—</b><span>—</span></button>
+</section>
+
+<a class="home-cta" href="https://t.me/Pencariairdrop6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Masuk Channel</a>
+
+<div class="cepat">
+<a href="https://t.me/Pencariairdrop6"><span class="bulat w-biru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Channel</a>
+<a href="https://t.me/EARNOBROLAN"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Grup</a>
+<button data-go="market"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Market</button>
+<button data-go="panduan"><span class="bulat w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Panduan</button>
+<button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
+<button data-go="undang"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>Undang</button>
+<button data-go="aktif"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>Teraktif</button>
+</div>
+
+
+
+<div class="label">Resmi</div>
+<section class="panel daftar">
+<a class="baris" href="https://t.me/Pencariairdrop6"><span class="kotak w-biru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><div><b>Channel Airdrop</b><small>@Pencariairdrop6</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://t.me/EARNOBROLAN"><span class="kotak w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>EARN OBROLAN</b><small>Grup diskusi</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://t.me/Ohsit1"><span class="kotak w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><div><b>Admin</b><small>@Ohsit1</small></div><span class="panah">›</span></a>
+</section>
+
+<section class="panel fg" id="home-fg"><div><small>FEAR &amp; GREED</small><b>—</b></div><div class="gauge"><i style="left:50%"></i></div></section>
+
+<section class="panel bitget">
+<div class="bitget-atas"><img class="bitget-logo" src="bitget.png" alt="Bitget"><div><b>Daftar Bitget Affiliate</b><p>Kode referral</p></div><a class="buka" href="https://partner.bitgetapps.com/bg/VNKRTH">Buka ›</a></div>
+<div class="code"><span>VNKRTH</span><button id="salin">Salin</button></div>
+</section>
+
+</div>
+<div class="halaman" id="hal-market"><h2>🌍 MARKET TERKINI <small id="waktu" style="color:#72849c;font-family:Inter;letter-spacing:0"></small></h2>
+<div class="mkt" id="global"><div class="box">Mengambil data market…</div></div>
+<h2>📊 MARKET</h2>
+<section class="ex">
+<div class="ex-top">
+<input class="cari" id="cari-koin" type="search" placeholder="🔎  Cari koin…  contoh: BTC" autocomplete="off">
+<div class="ex-tabs">
+<button class="aktif" data-mode="top">🏆 Top 20</button>
+<button data-mode="gainers">📈 Gainers</button>
+<button data-mode="losers">📉 Losers</button>
+</div></div>
+<div class="ex-head"><span>#</span><span>Koin</span><span>Harga</span><span>24j</span></div>
+<div id="harga"><div class="ex-kosong">Mengambil harga…</div></div>
+</section>
+
+</div>
+<div class="halaman" id="hal-panduan">
+<header class="p-judul"><h1>Panduan</h1><p>Mulai dari nol, bahasa sederhana.</p></header>
+<input class="p-cari" id="cari-panduan" type="search" placeholder="Cari panduan…  contoh: EVM" autocomplete="off">
+<section class="p-cat"><div class="label">Mulai dari Nol<span>3 topik</span></div><div class="panel p-panel">
+<details><summary>🪂 Airdrop itu apa?</summary><div class="p-isi"><p>Hadiah token gratis dari proyek crypto buat user awal. Biasanya kamu kerjakan tugas dulu, tokennya dibagikan belakangan.</p><p><b>Tidak ada yang pasti cair.</b> Ada yang cair besar, kecil, lama, atau tidak cair sama sekali. Jangan keluar modal karena janji manis.</p></div></details>
+<details><summary>✅ Cara garap, step by step</summary><div class="p-isi"><ol><li>Buat <b>wallet khusus airdrop</b>, pisah dari wallet utama.</li><li>Simpan seed phrase di kertas, jangan di-screenshot.</li><li>Baca syarat di channel: gratis atau berbayar, deadline, jaringan, tugasnya.</li><li>Buka link resmi saja. Connect wallet.</li><li>Kerjakan tugasnya sampai centang / sukses.</li><li>Catat nama proyek + wallet yang dipakai.</li><li>Tunggu pengumuman claim. Cek lagi link resminya sebelum claim.</li></ol></div></details>
+<details><summary>🎯 Jenis-jenis garapan</summary><div class="p-isi"><ul><li><b>Testnet</b> — coba jaringan percobaan, koinnya gratis dari faucet.</li><li><b>Quest / Galxe</b> — follow, like, repost, join Discord, jawab kuis.</li><li><b>FCFS</b> — siapa cepat dia dapat, kuota terbatas.</li><li><b>Mint NFT</b> — cetak NFT, kadang gratis, kadang bayar gas.</li><li><b>Retroactive</b> — hadiah buat yang sudah pakai produknya duluan, syaratnya baru diumumkan belakangan.</li><li><b>Node</b> — jalanin program di HP/PC/server buat bantu jaringan.</li><li><b>Game / mini app</b> — main dan kumpulkan poin.</li></ul></div></details>
+</div></section>
+<section class="p-cat"><div class="label">Wallet<span>4 topik</span></div><div class="panel p-panel">
+<details><summary>🔷 EVM itu apa? Walletnya apa?</summary><div class="p-isi"><p>EVM itu keluarga jaringan yang cara kerjanya sama kayak Ethereum. Alamatnya selalu mulai <b>0x…</b></p><p><b>Alamat 0x kamu SAMA</b> di Ethereum, BSC (BNB Chain), Base, Arbitrum, Polygon, Optimism, Avalanche, dan EVM lain. Yang beda cuma jaringannya — saldo tiap jaringan pisah.</p><p>Wallet EVM: <b>MetaMask, Bitget Wallet, OKX Wallet, Rabby, Trust Wallet</b>.</p><p>⚠️ Kirim koin harus ke jaringan yang benar. Alamat sama, tapi salah jaringan = koin bisa nyangkut.</p></div></details>
+<details><summary>🟣 Solana wallet</summary><div class="p-isi"><p>Solana bukan EVM. Alamatnya <b>bukan 0x</b>, huruf-angka panjang, contohnya mulai huruf besar/kecil campur.</p><p>Wallet: <b>Phantom, Solflare, Backpack</b>. Koin gasnya <b>SOL</b>.</p><p>Alamat Solana tidak bisa dipakai di EVM, begitu juga sebaliknya.</p></div></details>
+<details><summary>✈️ TON wallet</summary><div class="p-isi"><p>TON itu jaringan Telegram. Banyak game dan mini app Telegram pakai ini.</p><p>Wallet: <b>Tonkeeper, MyTonWallet</b>, atau Wallet bawaan Telegram. Koin gasnya <b>TON</b>. Alamatnya biasanya mulai <b>UQ… / EQ…</b></p></div></details>
+<details><summary>🏦 Wallet vs exchange</summary><div class="p-isi"><p><b>Wallet</b> (MetaMask, Phantom) = kunci di tangan kamu. Ini yang dipakai garap airdrop.</p><p><b>Exchange / CEX</b> (Bitget, Binance) = titip di perusahaan. Enak buat jual-beli, tapi alamat deposit exchange <b>jangan</b> dipakai connect / garap airdrop.</p></div></details>
+</div></section>
+<section class="p-cat"><div class="label">Garap Airdrop<span>6 topik</span></div><div class="panel p-panel">
+<details><summary>⛽ Gas fee itu apa?</summary><div class="p-isi"><p>Biaya kecil buat jalanin transaksi di blockchain. Mint, swap, claim, kirim — semua butuh gas.</p><ul><li>Ethereum, Base, Arbitrum, Optimism → <b>ETH</b></li><li>BSC / BNB Chain → <b>BNB</b></li><li>Polygon → <b>POL</b></li><li>Avalanche → <b>AVAX</b></li><li>Solana → <b>SOL</b> • TON → <b>TON</b></li></ul><p>Gas dibayar di jaringan tempat transaksi jalan. Punya ETH di Ethereum tidak bisa buat gas di Base.</p></div></details>
+<details><summary>🧪 Testnet vs mainnet + faucet</summary><div class="p-isi"><p><b>Mainnet</b> = jaringan asli, koinnya uang beneran.</p><p><b>Testnet</b> = jaringan latihan. Koinnya tidak ada harganya, jadi aman buat belajar dan sering gratis.</p><p><b>Faucet</b> = situs yang bagi koin testnet gratis. Tempel alamat wallet, tunggu koin masuk, baru kerjakan tugasnya.</p></div></details>
+<details><summary>🔌 Connect, sign, approve — bedanya?</summary><div class="p-isi"><ul><li><b>Connect</b> — situs cuma lihat alamat kamu. Relatif aman.</li><li><b>Sign / tanda tangan</b> — bukti wallet itu punya kamu. Baca dulu isinya, jangan asal OK.</li><li><b>Approve</b> — kasih izin kontrak mengambil token kamu. <b>Ini yang bahaya.</b></li></ul><p>⚠️ <b>Approve unlimited</b> = izin ambil token itu tanpa batas, kapan pun. Kalau kontraknya scam, token bisa dikuras belakangan. Pilih jumlah pas kalau bisa, dan revoke izin yang sudah tidak dipakai (revoke.cash).</p><p>Transaksi yang tidak kamu paham = tolak.</p></div></details>
+<details><summary>🎁 Claim dan jual hasil airdrop</summary><div class="p-isi"><ol><li>Tunggu pengumuman resmi, cek link dari akun resmi proyek.</li><li>Connect wallet yang dulu dipakai garap.</li><li>Claim. Biasanya bayar gas kecil.</li><li>Jual di <b>DEX</b> (swap langsung dari wallet) atau kirim ke <b>CEX</b> kalau tokennya sudah listing.</li></ol><p><b>DEX</b> = Uniswap, PancakeSwap, Jupiter. Cepat, tapi cek alamat kontrak tokennya, banyak token palsu.</p><p><b>CEX</b> = Bitget, Binance. Harga biasanya lebih rapi, tapi harus deposit dulu dan jaringan harus benar.</p><p>Harga bisa turun cepat pas semua orang claim. Keputusan jual/tahan di kamu, bukan janji cuan.</p></div></details>
+<details><summary>🪪 KYC itu apa?</summary><div class="p-isi"><p>Verifikasi identitas pakai KTP + selfie. Biasanya di exchange, kadang di airdrop.</p><p>KYC cuma di aplikasi/situs resmi yang jelas perusahaannya. Proyek tidak jelas minta KTP = skip. Data KTP bisa disalahgunakan.</p></div></details>
+<details><summary>👥 Multi akun &amp; sybil</summary><div class="p-isi"><p><b>Sybil</b> = satu orang pakai banyak wallet/akun buat ambil jatah lebih.</p><p>Banyak proyek melarang dan mengeceknya. Ketahuan = <b>semua akun didiskualifikasi</b>, termasuk yang utama. Ikuti aturan tiap proyek; satu orang satu akun itu paling aman.</p></div></details>
+</div></section>
+<section class="p-cat"><div class="label">Keamanan<span>3 topik</span></div><div class="panel p-panel">
+<details class="details-awas"><summary>🔐 Seed phrase &amp; private key</summary><div class="p-isi"><p>Seed phrase itu 12/24 kata kunci wallet kamu. Private key sama bahayanya.</p><p><b>Siapa pun yang punya itu, punya semua isi wallet kamu.</b></p><ul><li>Jangan pernah dikasih ke admin, CS, situs, bot, atau teman.</li><li>Admin asli tidak akan pernah minta.</li><li>Jangan screenshot, jangan simpan di chat/notes/cloud.</li><li>Tulis di kertas, simpan aman.</li><li>Situs yang minta seed phrase = <b>scam, tutup</b>.</li></ul></div></details>
+<details class="details-awas"><summary>🚨 Tanda-tanda scam</summary><div class="p-isi"><ul><li>Minta seed phrase, private key, password, OTP.</li><li>“Claim sekarang, sisa 5 menit!” — diburu-buru biar tidak mikir.</li><li>Disuruh deposit / kirim koin dulu biar hadiah cair.</li><li>Admin/CS chat duluan, username mirip tapi beda huruf.</li><li>Link mirip situs resmi, beda satu huruf.</li><li>Token/NFT tiba-tiba masuk wallet, disuruh buka situsnya.</li><li>Janji hasil pasti, modal balik berkali lipat.</li><li>Aplikasi APK dari luar Play Store.</li></ul></div></details>
+<details><summary>✅ Biar aman</summary><div class="p-isi"><ul><li>Wallet airdrop pisah, isinya seminimal mungkin.</li><li>Cek link dari channel/akun resmi, bukan dari DM.</li><li>Baca popup wallet sebelum OK: jaringan, jumlah, izin apa.</li><li>Revoke approve yang tidak dipakai.</li><li>Jangan klik link dari token/NFT misterius.</li><li>Ragu = tanya di EARN OBROLAN dulu, jangan connect dulu.</li></ul><p>Admin Pencari Airdrop cuma <b>@Ohsit1</b>, tidak pernah minta seed phrase, OTP, atau deposit.</p></div></details>
+</div></section>
+<section class="p-cat"><div class="label">Kamus<span>2 topik</span></div><div class="panel p-panel">
+<details class="istilah"><summary>📖 Kamus singkat</summary><div class="p-isi"><ul>
+<li><b>DYOR</b> — riset sendiri, jangan telan mentah-mentah.</li>
+<li><b>FCFS</b> — siapa cepat dia dapat.</li>
+<li><b>Snapshot</b> — foto data wallet di waktu tertentu buat tentukan yang berhak.</li>
+<li><b>TGE</b> — hari token resmi diluncurkan.</li>
+<li><b>Vesting</b> — token cair bertahap, tidak sekaligus.</li>
+<li><b>Whitelist / WL</b> — daftar yang boleh ikut duluan.</li>
+<li><b>Mint</b> — cetak NFT/token dari kontrak.</li>
+<li><b>Bridge</b> — pindahkan koin antar jaringan.</li>
+<li><b>Swap</b> — tukar koin di DEX.</li>
+<li><b>Staking</b> — kunci koin buat dapat reward.</li>
+<li><b>LP</b> — kasih likuiditas sepasang koin ke DEX.</li>
+<li><b>Faucet</b> — pembagi koin testnet gratis.</li>
+<li><b>RPC</b> — alamat server jaringan yang diisi di wallet.</li>
+<li><b>Gas</b> — biaya transaksi.</li>
+<li><b>Claim</b> — ambil hadiah yang sudah jadi hak kamu.</li>
+<li><b>Eligible</b> — berhak dapat. <b>Not eligible</b> — tidak berhak.</li>
+<li><b>FOMO</b> — takut ketinggalan, lalu asal ikut.</li>
+<li><b>Mainnet / testnet</b> — jaringan asli / latihan.</li>
+<li><b>DEX / CEX</b> — exchange di blockchain / perusahaan.</li>
+<li><b>Revoke</b> — cabut izin approve.</li>
+</ul></div></details>
+<details><summary>❓ Masih bingung?</summary><div class="p-isi"><p>Tanya di grup EARN OBROLAN atau hubungi admin @Ohsit1. Info di sini edukasi, bukan saran finansial, dan tidak ada janji hasil.</p></div></details>
+</div></section>
+<div class="p-kosong" id="panduan-kosong">Nggak ketemu. Coba kata lain.</div>
+</div>
+<div class="halaman" id="hal-fee">
+<header class="p-judul"><h1>Fee Gratis</h1><p id="fee-sub">Belum dibuka</p></header>
+
+<section class="panel fee-kuota">
+<div><small>SISA SLOT</small><b id="fee-sisa">–</b></div>
+<div class="fee-bar"><i id="fee-bar" style="width:0%"></i></div>
+<div style="text-align:right"><small>PER ORANG</small><b id="fee-jumlah" style="font-size:15px">–</b></div>
+</section>
+
+<div class="label">Tugas</div>
+<section class="panel daftar fee-tugas">
+<a class="baris" href="https://t.me/Pencariairdrop6"><span class="cek" id="fee-cek-channel">1</span><div><b>Join channel</b><small>@Pencariairdrop6</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://t.me/EARNOBROLAN"><span class="cek" id="fee-cek-group">2</span><div><b>Join grup</b><small>EARN OBROLAN</small></div><span class="panah">›</span></a>
+</section>
+
+<input class="fee-input" id="fee-wallet" placeholder="Alamat wallet BSC kamu (0x…)" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button class="home-cta" id="fee-klaim" disabled>Belum dibuka</button>
+<div class="fee-pesan" id="fee-pesan"></div>
+<div class="fee-catatan">BSC • 1 akun • 1 wallet • FCFS<br><button id="fee-cek-lagi" type="button" style="margin-top:8px;border:1px solid rgba(180,195,220,.2);background:transparent;color:#17d6c2;border-radius:99px;padding:7px 16px;font:800 12px Inter;cursor:pointer">↻ Cek tugas lagi</button></div>
+</div>
+<div class="halaman" id="hal-giveaway">
+<button class="ga-kembali" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
+<header class="p-judul"><h1>Giveaway</h1><p>Selesaikan syarat join, lalu ikut. 1 akun, 1 tiket.</p></header>
+<div id="ga-isi"><div class="panel ga-kosong"><div><b>Mengambil giveaway…</b></div></div></div>
+<div class="fee-pesan" id="ga-pesan"></div>
+<div id="ga-admin"></div>
+</div>
+<div class="halaman" id="hal-aktif">
+<button class="ga-kembali" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
+<header class="p-judul"><h1>Member Teraktif</h1><p>Chat grup EARN OBROLAN, bulan ini.</p></header>
+<div class="lb-atas"><span class="lb-bulan" id="lb-bulan">Bulan ini</span><span class="lb-live mati" id="lb-live"><i></i>LIVE</span></div>
+<div id="lb-isi"></div>
+<p class="fee-catatan">Cuma chat di grup EARN OBROLAN. Spam, ulangan, dan perintah nggak masuk. Reset tiap tanggal 1, tercatat sejak 12 Des 2026 pukul 11.35 WIB.</p>
+</div>
+<div class="halaman" id="hal-undang">
+<button class="ga-kembali" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
+<header class="p-judul"><h1>Undang Teman</h1><p>Reward dan aktivitas sudah berakhir.</p></header>
+<div class="tk-awas"><b>END</b> — Reward dan aktivitas referral sudah berakhir.</div>
+<div id="ud-isi"></div>
+<p class="fee-catatan">Link undangan dan redeem sudah tidak aktif.</p>
+</div>
+<div class="halaman" id="hal-admin">
+<header class="home-head">
+<img src="logo.jpg" alt="Pencari Airdrop">
+<div><h1>Bantuan <svg class="centang" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#17d6c2"/><path d="m8 12.5 2.5 2.5L16 9.5" fill="none" stroke="#04201c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><p>Admin @Ohsit1</p></div>
+</header>
+
+<a class="home-cta" href="https://t.me/Ohsit1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Chat Admin</a>
+
+<div class="label">Kontak</div>
+<section class="panel daftar">
+<a class="baris" href="https://t.me/Ohsit1"><span class="kotak w-biru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><div><b>Telegram</b><small>@Ohsit1</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://t.me/Pencariairdrop6"><span class="kotak w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><div><b>Channel</b><small>@Pencariairdrop6</small></div><span class="panah">›</span></a>
+<a class="baris" href="https://t.me/EARNOBROLAN"><span class="kotak w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Grup</b><small>EARN OBROLAN</small></div><span class="panah">›</span></a>
+</section>
+
+<div class="label">Admin asli</div>
+<section class="panel daftar aman">
+<div class="baris"><span class="kotak w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Cuma @Ohsit1</b></div></div>
+<div class="baris"><span class="kotak w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg></span><div><b>Nggak pernah minta seed phrase / OTP</b></div></div>
+<div class="baris"><span class="kotak w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13"/></svg></span><div><b>Nggak pernah minta deposit</b></div></div>
+</section>
+</div>
+<div class="foot">PENCARI AIRDROP • Admin @Ohsit1<br>DYOR — info ini bukan saran finansial.</div>
+</div>
+<nav class="nav">
+<button class="aktif" data-hal="channel"><i>🪂</i>Channel</button>
+<button data-hal="market"><i>📊</i>Market</button>
+<button data-hal="fee"><i>⛽</i>Fee</button>
+<button data-hal="panduan"><i>🛡️</i>Panduan</button>
+<button data-hal="admin"><i>🎧</i>Bantuan</button></nav>
+<script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
+document.getElementById("salin").onclick=async e=>{try{await navigator.clipboard.writeText("VNKRTH");e.target.textContent="✓ Disalin"}catch(_){e.target.textContent="VNKRTH"}};
+const uang=v=>v>=1e12?"$"+(v/1e12).toFixed(2)+" T":v>=1e9?"$"+(v/1e9).toFixed(1)+" M":"$"+(v/1e6).toFixed(0)+" jt";
+const hargaFmt=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:v<1?4:2,maximumFractionDigits:v<1?4:2});
+function spark(a,naik){if(!a||a.length<2)return "";const w=56,h=15,mn=Math.min(...a),mx=Math.max(...a),d=a.filter((_,i)=>i%6==0).map((v,i,arr)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/((mx-mn)||1)*h).toFixed(1)}`).join(" ");
+ return `<svg class="spark" width="${w}" height="${h}"><polyline points="${d}" fill="none" stroke="${naik?"#34d399":"#fb7185"}" stroke-width="2"/></svg>`}
+
+let koinData=[],modeMarket="top",liveHarga={},fgData=null,liveJalan=false;
+/* Harga live Binance (detik ini); CoinGecko cuma market cap/logo/sparkline/global. */
+const PAIR_LIVE=new Set("BTC ETH USDC BNB XRP SOL TRX HYPE ZEC DOGE USDS LINK ADA USDE XLM BCH NEAR LTC XAUT RLUSD AVAX SUI UNI GRAM USD1 HBAR SHIB TAO U QNT PAXG PEPE DOT POL ICP FIL APT ARB OP INJ ATOM ETC VET STX IMX RENDER FET WLD BONK FLOKI SEI JUP PYTH ENA ONDO TRUMP ASTER WLFI MON".split(" "));
+const jamWIB=()=>new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+function terapkanLive(){koinData.forEach(x=>{const l=liveHarga[x.symbol.toUpperCase()];
+ /* Beda >25% dari CoinGecko = kemungkinan simbol beda koin, jangan dipakai. */
+ if(l&&(!x.cg_harga||Math.abs(l.current_price-x.cg_harga)/x.cg_harga<.25)){x.current_price=l.current_price;x.price_change_percentage_24h=l.price_change_percentage_24h;}});}
+async function muatLive(){
+ if(liveJalan||document.hidden)return; liveJalan=true;
+ try{
+  const pairs=[...new Set(["BTC","ETH","BNB",...koinData.map(x=>x.symbol.toUpperCase())])].filter(x=>PAIR_LIVE.has(x)).map(x=>x+"USDT");
+  const r=await fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbols="+encodeURIComponent(JSON.stringify(pairs)));
+  if(!r.ok)throw 0; const d=await r.json(); if(!Array.isArray(d)||!d.length)throw 0;
+  d.forEach(t=>{const harga=+t.lastPrice;
+   if(harga>0&&Date.now()-t.closeTime<900000)liveHarga[t.symbol.slice(0,-4)]={current_price:harga,price_change_percentage_24h:+t.priceChangePercent};});
+  terapkanLive();
+  if(document.getElementById("hal-market").classList.contains("aktif")&&koinData.length)tampilMarket();
+  tampilHome(fgData);
+  document.getElementById("waktu").textContent="● LIVE "+jamWIB()+" WIB";
+ }catch(e){ if(koinData.length)document.getElementById("waktu").textContent="CoinGecko "+jamWIB().slice(0,5)+" WIB"; }
+ liveJalan=false;
+}
+function tampilMarket(){
+ const q=document.getElementById("cari-koin").value.trim().toLowerCase();
+ let a=[...koinData];
+ if(q) a=a.filter(x=>x.symbol.toLowerCase().includes(q)||x.name.toLowerCase().includes(q));
+ else if(modeMarket==="gainers") a.sort((x,y)=>(y.price_change_percentage_24h||0)-(x.price_change_percentage_24h||0));
+ else if(modeMarket==="losers") a.sort((x,y)=>(x.price_change_percentage_24h||0)-(y.price_change_percentage_24h||0));
+ a=a.slice(0,20);
+ document.getElementById("harga").innerHTML=a.length?a.map((x,i)=>{const p=x.price_change_percentage_24h||0;
+  return `<div class="ex-row"><span class="ex-no">${q||modeMarket==="top"?x.market_cap_rank:i+1}</span>
+  <div class="ex-koin"><img src="${x.image}" alt="" loading="lazy"><div><b>${x.symbol.toUpperCase()}</b><small>${x.name} • ${uang(x.market_cap)}</small></div></div>
+  <div class="ex-harga">${hargaFmt(x.current_price)}${spark(x.sparkline_in_7d?.price,p>=0)}</div>
+  <span class="pill ${p>=0?"naik":"turun"}">${p>=0?"+":""}${p.toFixed(2)}%</span></div>`}).join("")
+  :'<div class="ex-kosong">Koin nggak ketemu.</div>';
+}
+document.querySelectorAll(".ex-tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".ex-tabs button").forEach(x=>x.classList.remove("aktif"));
+ b.classList.add("aktif");modeMarket=b.dataset.mode;tampilMarket();});
+document.getElementById("cari-koin").oninput=tampilMarket;
+async function muat(){
+ try{
+  const [g,f,c]=await Promise.all([
+   fetch("https://api.coingecko.com/api/v3/global").then(r=>r.json()),
+   fetch("https://api.alternative.me/fng/?limit=1").then(r=>r.json()).catch(()=>null),
+   fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=24h").then(r=>r.json())]);
+  const d=g.data,p=d.market_cap_change_percentage_24h_usd,fg=f?.data?.[0];
+  document.getElementById("global").innerHTML=`
+   <div class="mcard"><small>💰 TOTAL MARKET CAP</small><b>${uang(d.total_market_cap.usd)}</b><small class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}% 24 jam</small></div>
+   <div class="mcard"><small>🔄 VOLUME 24 JAM</small><b>${uang(d.total_volume.usd)}</b><small>${d.markets.toLocaleString()} market</small></div>
+   <div class="mcard"><small>₿ DOMINASI BTC</small><b>${d.market_cap_percentage.btc.toFixed(1)}%</b><small>ETH ${d.market_cap_percentage.eth.toFixed(1)}%</small></div>
+   <div class="mcard"><small>😱 FEAR & GREED</small><b>${fg?fg.value+" / 100":"-"}</b><small>${fg?fg.value_classification:""}</small><div class="gauge"><i style="left:${fg?fg.value:50}%"></i></div></div>`;
+  fgData=fg||fgData;
+  if(Array.isArray(c)&&c.length){c.forEach(x=>x.cg_harga=x.current_price);koinData=c;terapkanLive();tampilMarket();tampilHome(fgData);}
+  muatLive();
+ }catch(e){document.getElementById("harga").innerHTML='<div class="box">Data market lagi nggak bisa diambil, coba lagi sebentar.</div>'}
+}
+
+function tampilHome(fg){
+ const singkat=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:v>=1000?0:2,maximumFractionDigits:v>=1000?0:2});
+ document.getElementById("home-ticker").innerHTML=["btc","eth","bnb"].map(sym=>{
+  const x=koinData.find(k=>k.symbol===sym)||liveHarga[sym.toUpperCase()]; if(!x) return "";
+  const p=x.price_change_percentage_24h||0;
+  return `<button data-go="market"><small>${sym.toUpperCase()}</small><b>${singkat(x.current_price)}</b><span class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}%</span></button>`}).join("");
+ if(fg) document.getElementById("home-fg").innerHTML=
+  `<div><small>FEAR & GREED</small><b>${fg.value} · ${fg.value_classification}</b></div><div class="gauge"><i style="left:${fg.value}%"></i></div>`;
+ pasangGo();
+}
+document.getElementById("cari-panduan").oninput=e=>{
+ const q=e.target.value.trim().toLowerCase(); let ada=false;
+ document.querySelectorAll(".p-cat").forEach(cat=>{
+  let tampil=0;
+  cat.querySelectorAll("details").forEach(d=>{
+   const cocok=!q||d.textContent.toLowerCase().includes(q);
+   d.style.display=cocok?"":"none"; if(cocok)tampil++;
+   if(q&&cocok)d.open=true; else if(!q)d.open=false;});
+  cat.style.display=tampil?"":"none"; if(tampil)ada=true;});
+ document.getElementById("panduan-kosong").style.display=ada?"none":"block";
+};
+function bukaTab(nama){
+ document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
+ /* Giveaway bukan tab bawah: dibuka dari ikon di home, jadi Channel yang menyala. */
+ const tabBawah=["giveaway","aktif","undang"].includes(nama)?"channel":nama;
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal===tabBawah));
+ document.getElementById("hal-"+nama).classList.add("aktif");
+ if(tg?.BackButton){if(["giveaway","aktif","undang"].includes(nama))tg.BackButton.show();else tg.BackButton.hide();}
+ window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat(); if(nama==="giveaway") gaMuat(); if(nama==="aktif") lbMuat(); if(nama==="undang") udMuat();
+}
+tg?.BackButton?.onClick(()=>bukaTab("channel"));
+function pasangGo(){document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>bukaTab(b.dataset.go));}
+pasangGo();
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>bukaTab(b.dataset.hal));
+muat(); muatLive(); setInterval(muat,120000); setInterval(muatLive,8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)muatLive();});
+
+/* Fee Gratis: status live dari Worker; klaim hanya jalan kalau server membuka. */
+const FEE_API="https://pencari-fee-gratis.aldinnnn396.workers.dev";
+const feeEl=id=>document.getElementById(id);
+let feeTugasBeres=false,feeKirim=false,feeMuatJalan=false;
+/* initData cadangan dari hash: kalau telegram-web-app.js gagal dimuat
+   (jaringan lambat), Telegram.WebApp kosong padahal datanya ada di URL. */
+const tgInitData=()=>window.Telegram?.WebApp?.initData||
+ new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||"";
+const feeHeaders=()=>({"content-type":"application/json","x-telegram-init-data":tgInitData()});
+function feeTampilKlaim(c){
+ const btn=feeEl("fee-klaim"),pesan=feeEl("fee-pesan");
+ btn.disabled=c.status==="confirmed";
+ btn.textContent=c.status==="confirmed"?"✓ Sudah masuk":c.status==="failed"?"Coba klaim lagi":"Cek / kirim ulang";
+ pesan.className="fee-pesan"; pesan.textContent=(c.status==="failed"?"Pengiriman tadi gagal, slot kamu aman. Tap lagi ya. ":"")+`Slot ${c.slot} • ${c.amountBnb} BNB ke ${c.wallet.slice(0,6)}…${c.wallet.slice(-4)}`;
+ if(c.txUrl){const a=document.createElement("a");a.href=c.txUrl;a.textContent="Lihat bukti di BscScan ›";pesan.append(document.createElement("br"),a);}
+}
+async function feeMuat(){
+ if(feeMuatJalan||feeKirim)return; feeMuatJalan=true;
+ let s;
+ try{const r=await fetch(FEE_API+"/status",{headers:feeHeaders(),cache:"no-store"}); if(!r.ok) throw 0; s=await r.json();}
+ catch(_){feeEl("fee-pesan").textContent="Server lagi tidak bisa dihubungi.";feeMuatJalan=false;return;}
+ feeEl("fee-sisa").textContent=`${s.remaining}/${s.slots}`;
+ feeEl("fee-jumlah").textContent=s.amountBnb+" BNB";
+ feeEl("fee-bar").style.width=(s.slots?s.remaining/s.slots*100:0)+"%";
+ feeEl("fee-sub").textContent=s.enabled&&(!s.testMode||s.claimAllowed===true)?"FCFS, kuota terbatas":"Belum dibuka";
+ [["channel","1"],["group","2"]].forEach(([k,n])=>{const el=feeEl("fee-cek-"+k),done=!!s.tasks?.[k];el.classList.toggle("ok",done);el.textContent=done?"✓":n;});
+ feeTugasBeres=!!(s.tasks?.channel&&s.tasks?.group)||!!s.myClaim||!s.enabled||s.remaining<1; /* tutup/habis: jangan polling terus */
+ if(s.myClaim){feeEl("fee-wallet").value=s.myClaim.wallet;feeTampilKlaim(s.myClaim);feeMuatJalan=false;return;}
+ const btn=feeEl("fee-klaim"),tugas=!!(s.tasks?.channel&&s.tasks?.group);
+ btn.disabled=!(s.enabled&&(!s.testMode||s.claimAllowed===true)&&s.remaining>0&&tugas);
+ btn.textContent=!s.enabled||(s.testMode&&s.claimAllowed!==true)?"Belum dibuka":s.remaining<1?"Kuota habis":!s.tasks?"Buka dari bot Telegram":!tugas?"Selesaikan tugas dulu":"Klaim Fee Gratis";
+ feeMuatJalan=false;
+}
+feeEl("fee-klaim").onclick=async()=>{
+ const btn=feeEl("fee-klaim"),wallet=feeEl("fee-wallet").value.trim(),pesan=feeEl("fee-pesan");
+ if(!/^0x[0-9a-fA-F]{40}$/.test(wallet)){pesan.className="fee-pesan gagal";pesan.textContent="Alamat wallet BSC tidak valid.";return;}
+ btn.disabled=true;btn.textContent="Mengirim…";feeKirim=true;
+ try{
+  const r=await fetch(FEE_API+"/claim",{method:"POST",headers:feeHeaders(),body:JSON.stringify({wallet})});
+  const d=await r.json().catch(()=>({}));
+  if(d.myClaim) feeTampilKlaim(d.myClaim);
+  if(d.error){pesan.className="fee-pesan gagal";pesan.textContent=d.error;}
+ }catch(_){pesan.className="fee-pesan gagal";pesan.textContent="Gagal terhubung. Coba lagi, tidak akan terkirim dua kali.";}
+ feeKirim=false;feeMuat();
+};
+feeEl("fee-cek-lagi").onclick=()=>feeMuat();
+/* 10 dtk, bukan 4: tiap cek = 2 panggilan Telegram; 500 orang bareng di 4 dtk = 250/dtk, kena limit Telegram. Tombol cek manual tetap ada. */
+setInterval(()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();},10000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&feeEl("hal-fee").classList.contains("aktif"))feeMuat();});
+window.addEventListener("focus",()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();});
+
+/* Giveaway: member usul, @Ohsit1 setujui dulu baru tayang. 1 akun + 1 tujuan. */
+const gaJenis={evm:["Alamat wallet EVM kamu","0x…","text"],
+ solana:["Alamat wallet Solana kamu","Alamat Solana…","text"],
+ ton:["Alamat wallet TON kamu","EQ… / UQ…","text"],
+ ewallet:["Nomor HP e-wallet kamu","08…","tel"],
+ bitget:["UID Bitget kamu","Contoh: 1234567890","numeric"],
+ binance:["UID Binance kamu","Contoh: 123456789","numeric"]};
+const gaDest=e=>(e.destinationDetail?e.destinationDetail+" • ":"")+(e.destination||e.wallet||"");
+const gaEl=id=>document.getElementById(id);
+const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks!=null)e.textContent=teks;return e;};
+const gaWaktu=ms=>new Date(ms).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB";
+let gaJalan=false,gaTimer=null,gaPesan="",gaPesanOk="",gaLagi=false,gaPilih=null,gaTerakhir=null,gaGenerasi=0;
+const gaSvgP={hadiah:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+ cek:'<path d="M20 6 9 17l-5-5"/>',
+ piala:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'};
+const gaIkon=(nama,cls)=>{const e=buat("span",cls||"ga-ikon");
+ e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+gaSvgP[nama]+"</svg>";return e;};
+async function gaKirim(path,body){
+ let r,d={};
+ try{r=await fetch(FEE_API+path,{method:"POST",headers:feeHeaders(),body:JSON.stringify(body||{})});
+  d=await r.json().catch(()=>({}));}
+ catch(_){gaPesan="Jaringan lagi putus. Data aman di server, coba lagi ya.";return {};}
+ /* Pesan ke pengguna selalu bahasa Indonesia, tidak pernah error mentah. */
+ if(d.error)gaPesan=/[A-Z]/.test(d.error)?d.error:
+  "Lagi ada pembaruan. Tutup lalu buka lagi botnya ya.";
+ else if(!r.ok)gaPesan="Server lagi bermasalah. Coba lagi sebentar ya.";
+ return d;
+}
+function gaTombol(teks,fn,cls){const b=buat("button",cls||"home-cta ga-btn",teks);b.onclick=async()=>{b.disabled=true;await fn();gaMuat();};return b;}
+/* Hapus cuma admin Bram (server juga menolak siapa pun selain admin),
+   selalu konfirmasi dulu supaya tidak ke-tap tidak sengaja. */
+function gaHapus(g,teks,cls){
+ return gaTombol(teks,async()=>{
+  const pesan="Hapus “"+g.title+"” dari daftar? Peserta dan pemenangnya tidak akan tampil lagi.";
+  const ya=tg?.showConfirm?await new Promise(r=>tg.showConfirm(pesan,r)):window.confirm(pesan);
+  if(!ya)return;
+  await gaKirim("/giveaway/remove",{id:g.id});gaPilih=null;
+ },cls);
+}
+/* Fetch dengan batas waktu keras: jaringan HP yang nyangkut tidak boleh
+   bikin halaman loading selamanya (member 2026-12-12 09:55). */
+async function gaAmbil(jalur){
+ const c=new AbortController(),batas=setTimeout(()=>c.abort(),6000);
+ try{const r=await fetch(FEE_API+(jalur||"/giveaway?cepat=1"),
+   {headers:feeHeaders(),cache:"no-store",signal:c.signal});
+  if(!r.ok)throw 0;return await r.json();}
+ finally{clearTimeout(batas);}
+}
+/* Cache tampilan di HP: buka berikutnya langsung tampil (0 ms jaringan),
+   data segar menyusul di belakang. HANYA data publik per akun - tujuan
+   hadiah/peserta/antrean tidak pernah disimpan. Join/undi tetap dicek
+   segar di server, cache ini tidak bisa meloloskan siapa pun. */
+const gaAkun=()=>{try{return JSON.parse(new URLSearchParams(tgInitData()).get("user")||"{}").id||"anon";}catch(_){return "anon";}};
+const gaKunci=()=>"ga-cache-v2:"+gaAkun();
+let gaTugasCache=null; /* {t,tasks} tampilan saja */
+function gaSimpan(s){try{
+ if(!s||!s.giveaways)return;
+ const bersih={...s,giveaway:null,pending:[],myPending:null,tasksPending:false,
+  giveaways:s.giveaways.map(g=>({...g,entries:undefined,canManage:false,_syarat:undefined,_syaratJalan:undefined,_syaratGagal:undefined,
+   winners:(g.winners||[]).map(w=>({rank:w.rank,username:w.username,firstName:w.firstName}))}))};
+ localStorage.setItem(gaKunci(),JSON.stringify({t:Date.now(),s:bersih}));
+}catch(_){}}
+function gaDariCache(){try{
+ const d=JSON.parse(localStorage.getItem(gaKunci())||"null");
+ if(!d||Date.now()-d.t>43200000)return null;
+ if(d.s.tasks)gaTugasCache={t:d.t,tasks:d.s.tasks};
+ return d.s;}catch(_){return null;}}
+/* Cek join Telegram itu kaki paling lambat (~0,3-1 dtk/cek, bisa 4):
+   dijalankan PARALEL dengan daftar sejak halaman dibuka, hasilnya
+   dipakai ulang 5 menit untuk tampilan. Generasi mencegah hasil lama
+   menimpa yang baru; isian yang lagi diketik tidak hilang. */
+async function gaTugas(s,segar,janji){
+ const gen=++gaGenerasi;
+ try{const d=await (janji||gaAmbil("/giveaway/tasks"+(segar?"?segar=1":"")));
+  if(gen!==gaGenerasi||gaTerakhir!==s||!d.tasks)return;
+  gaTugasCache={t:Date.now(),tasks:d.tasks};
+  const inp=gaEl("ga-tujuan"),prov=gaEl("ga-provider");
+  const isi=inp?inp.value:null,pv=prov?prov.value:null;
+  s.tasks=d.tasks;s.tasksPending=false;gaRender(s);gaSimpan(s);
+  if(isi&&gaEl("ga-tujuan"))gaEl("ga-tujuan").value=isi;
+  if(pv&&gaEl("ga-provider"))gaEl("ga-provider").value=pv;
+ }catch(_){if(gen===gaGenerasi&&gaTerakhir===s&&!s.tasks){s.tasksPending=false;gaRender(s);}}
+}
+function gaTampil(s){
+ gaTerakhir=s;clearInterval(gaTimer);
+ const p=gaEl("ga-pesan");p.className="fee-pesan"+(gaPesan?" gagal":"");
+ p.textContent=gaPesan||gaPesanOk;gaPesan="";gaPesanOk="";
+ gaRender(s);
+}
+async function gaMuat(){
+ if(gaJalan){gaLagi=true;return;} gaJalan=true;
+ if(!gaTerakhir){const c=gaDariCache(); if(c)gaTampil(c);} /* instan dari HP */
+ if(!gaTerakhir){
+  const muatBox=buat("div","panel ga-kosong"),muatD=buat("div");
+  muatD.append(buat("b",null,"Mengambil giveaway…"),buat("p",null,"Sebentar ya."));
+  muatBox.append(gaIkon("hadiah"),muatD);
+  gaEl("ga-isi").replaceChildren(muatBox); gaEl("ga-admin").replaceChildren();}
+ /* Tugas jalan bareng daftar, tidak antre di belakangnya. Cache tugas
+    positif <5 menit dipakai apa adanya (tampilan; join tetap segar). */
+ const awal=window.__gaAwal; window.__gaAwal=null;
+ const tugasSegar=gaTugasCache&&gaTugasCache.tasks.channel&&gaTugasCache.tasks.group
+   &&Date.now()-gaTugasCache.t<300000;
+ const janjiTugas=tugasSegar?null:(awal?.tugas||(tgInitData()?gaAmbil("/giveaway/tasks"):null));
+ if(janjiTugas)janjiTugas.catch(()=>{});
+ let s=null,gagal=0,pertama=awal?.daftar||null;
+ for(let coba=0;coba<4;coba++){
+  try{s=pertama?await pertama:await gaAmbil();pertama=null;}
+  catch(_){pertama=null;if(++gagal>=2)break;continue;}
+  if(s.tasksPending&&gaTugasCache){s.tasks=gaTugasCache.tasks;s.tasksPending=false;}
+  gaTampil(s);gaSimpan(s);
+  if(s.authed){if(janjiTugas)gaTugas(s,false,janjiTugas);break;}
+  /* initData ada tapi ditolak server = mengulang tidak akan berubah.
+     Cuma tunggu kalau initData-nya memang belum datang. */
+  if(tgInitData())break;
+  await new Promise(r=>setTimeout(r,250));
+ }
+ if(!s){
+  if(gaTerakhir){gaPesan="Jaringan lagi lambat, ini data terakhir. Tap Coba lagi ya.";gaTampil(gaTerakhir);}
+  else{const k=buat("div","panel ga-kosong"),d=buat("div");
+   d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),buat("p",null,"Data giveaway aman di server. Coba lagi ya."));
+   k.append(gaIkon("hadiah"),d);gaEl("ga-isi").replaceChildren(k);}
+  const ulang=buat("div","fee-catatan"),ub=buat("button","ga-kecil","↻ Coba lagi");
+  ub.onclick=gaMuat;ulang.append(ub);gaEl("ga-isi").append(ulang);}
+ gaJalan=false; if(gaLagi){gaLagi=false;gaMuat();}
+}
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&gaEl("hal-giveaway").classList.contains("aktif"))gaMuat();});
+window.addEventListener("pageshow",()=>{
+ if(gaEl("hal-giveaway").classList.contains("aktif"))gaMuat();});
+
+const gaPembuat=g=>g.creator?.isAdmin?"Admin @Ohsit1":
+  (g.creator?.username?"@"+g.creator.username:"member");
+const gaSyaratBawaan=[{username:"Pencariairdrop6",title:"Pencari Airdrop",type:"channel",base:"channel"},
+ {username:"EARNOBROLAN",title:"EARN OBROLAN",type:"supergroup",base:"group"}];
+const gaSyarat=g=>Array.isArray(g.requiredChats)&&g.requiredChats.length?g.requiredChats:gaSyaratBawaan;
+function gaSyaratRingkas(g){
+ const d=buat("div","ga-syarat");
+ d.append(buat("b",null,"Syarat join: "),
+  document.createTextNode(gaSyarat(g).map(c=>"@"+c.username).join(", ")));
+ return d;
+}
+async function gaCekSyarat(s,g){
+ if(g._syaratJalan)return; g._syaratJalan=true;
+ try{
+  const d=await gaAmbil("/giveaway/tasks?id="+encodeURIComponent(g.id));
+  if(gaTerakhir!==s)return;
+  g._syarat=d.requirements||null;
+ }catch(_){ if(gaTerakhir===s)g._syaratGagal=true; }
+ g._syaratJalan=false;
+ if(gaTerakhir===s){
+  const inp=gaEl("ga-tujuan"),prov=gaEl("ga-provider");
+  const isi=inp?inp.value:null,pv=prov?prov.value:null;
+  gaRender(s);
+  if(isi&&gaEl("ga-tujuan"))gaEl("ga-tujuan").value=isi;
+  if(pv&&gaEl("ga-provider"))gaEl("ga-provider").value=pv;
+ }
+}
+function gaStatus(g){
+ const e=buat("span","ga-status"+(g.status==="open"?"":" mati"));
+ e.append(buat("i"),document.createTextNode(g.status==="open"?"LIVE":
+  g.status==="drawn"?"SELESAI":g.status==="pending"?"MENUNGGU":"DITUTUP"));return e;}
+function gaHero(g,hitung){
+ const k=buat("section","ga-hero");
+ const atas=buat("div","ga-atas"),judul=buat("div","ga-judul");
+ judul.append(buat("small",null,"DARI "+gaPembuat(g).toUpperCase()),buat("h3",null,g.title));
+ atas.append(gaIkon("hadiah"),judul,gaStatus(g));
+ const hadiah=buat("div","ga-hadiah-isi");
+ hadiah.append(buat("small",null,"TOTAL HADIAH"),buat("p","ga-hadiah",g.prize));
+ const ke=buat("span","ga-ke");ke.append(buat("i"),
+  document.createTextNode("Dikirim ke "+(g.rewardLabel||"Wallet EVM")));hadiah.append(ke);
+ k.append(atas,hadiah);
+ if(hitung&&g.status==="open"){
+  const kotak=buat("div","ga-itung"),angka=[];
+  ["HARI","JAM","MENIT","DETIK"].forEach(l=>{const d=buat("div"),b=buat("b",null,"00");
+    angka.push(b);d.append(b,buat("small",null,l));kotak.append(d);});
+  k.append(kotak,buat("div","ga-tutup","Ditutup "+gaWaktu(g.endsAt)));
+  const tick=()=>{let sisa=Math.max(0,g.endsAt-Date.now());
+    if(!sisa){clearInterval(gaTimer);gaMuat();return;}
+    const v=[Math.floor(sisa/86400000),Math.floor(sisa/3600000)%24,Math.floor(sisa/60000)%60,Math.floor(sisa/1000)%60];
+    v.forEach((n,i)=>angka[i].textContent=String(n).padStart(2,"0"));};
+  tick(); gaTimer=setInterval(tick,1000);
+ }
+ const stat=buat("div","ga-stat");
+ [["PEMENANG",g.winnersCount,"orang"],["PESERTA",g.participants,"terdaftar"],["ATURAN","1 : 1","akun / tiket"]]
+  .forEach(([l,v,sub])=>{const d=buat("div");
+    d.append(buat("small",null,l),buat("b",null,String(v)),buat("span",null,sub));stat.append(d);});
+ k.append(stat); return k;
+}
+function gaRender(s){
+ const isi=gaEl("ga-isi"); isi.replaceChildren(); gaEl("ga-admin").replaceChildren();
+ const daftar=s.giveaways||(s.giveaway?[s.giveaway]:[]);
+ const g=daftar.find(x=>x.id===gaPilih)||null;
+ if(gaPilih&&!g)gaPilih=null;
+ if(g)gaDetail(s,g,isi); else {
+  if(s.isAdmin&&(s.pending||[]).length){
+   isi.append(buat("div","label","Menunggu persetujuan • "+s.pending.length));
+   s.pending.forEach(p=>{
+    isi.append(gaHero(p,false),gaSyaratRingkas(p));
+    const baris=buat("div","ga-aksi2");
+    baris.append(gaTombol("Setujui",()=>gaKirim("/giveaway/approve",{id:p.id})),
+     gaTombol("Tolak",()=>gaKirim("/giveaway/reject",{id:p.id}),"ga-tolak"));
+    isi.append(baris,buat("div","fee-catatan","Selesai "+gaWaktu(p.endsAt)));
+   });
+  }
+  if(s.myPending){
+   const t=buat("div","panel ga-tiket"),d=buat("div");
+   d.append(buat("b",null,"Giveaway kamu menunggu persetujuan"),
+    buat("p",null,"“"+s.myPending.title+"” — tayang setelah admin @Ohsit1 menyetujui."));
+   t.append(gaIkon("hadiah"),d); isi.append(t,gaSyaratRingkas(s.myPending));
+  }
+  if(!daftar.length){
+   const k=buat("div","panel ga-kosong"),d=buat("div");
+   d.append(buat("b",null,"Belum ada giveaway"),buat("p",null,"Tunggu pengumuman di channel, atau buat punya kamu di bawah."));
+   k.append(gaIkon("hadiah"),d);isi.append(k);
+  }else{
+   isi.append(buat("div","label","Giveaway • "+daftar.length));
+   daftar.forEach(x=>{
+    const kartu=gaHero(x,false); kartu.classList.add("ga-bisa");
+    kartu.onclick=()=>{gaPilih=x.id;gaRender(s);window.scrollTo({top:0});};
+    isi.append(kartu);
+    const catatan=buat("div","fee-catatan",(x.joined?"✓ Kamu terdaftar • ":"")+
+     (x.status==="open"?"Ditutup "+gaWaktu(x.endsAt)+" • tap buat ikut":"Tap buat lihat"));
+    if(s.isAdmin){
+     const baris=buat("div","ga-hapus-baris");
+     baris.append(catatan,gaHapus(x,"Hapus","ga-kecil merah"));isi.append(baris);
+    }else isi.append(catatan);
+   });
+  }
+  gaForm(s,daftar,isi);
+ }
+ if(s.authed===false){
+  isi.append(buat("div","fee-catatan","Akun Telegram belum kebaca. Tutup, lalu buka lagi dari tombol di bot @PencariAirdropInfoBot ya."));
+  const ulang=buat("div","fee-catatan"),ub=buat("button","ga-kecil","↻ Cek akun lagi");
+  ub.onclick=gaMuat;ulang.append(ub);isi.append(ulang);
+ }else if(!s.isAdmin)isi.append(buat("div","fee-catatan",
+  "Masuk sebagai "+(s.me?.username?"@"+s.me.username:(s.me?.firstName||"akun ini"))+
+  " • Persetujuan giveaway cuma di akun @Ohsit1."));
+}
+function gaDetail(s,g,isi){
+ const kembali=buat("button","ga-kembali","‹ Semua giveaway");
+ kembali.onclick=()=>{gaPilih=null;clearInterval(gaTimer);gaMuat();};
+ isi.append(kembali,gaHero(g,true));
+ if(g.status==="open"&&!g.joined){
+  if(s.authed&&!g._syarat&&!g._syaratJalan&&!g._syaratGagal)gaCekSyarat(s,g);
+  isi.append(buat("div","label","Tugas"));
+  const panelSyarat=buat("section","panel daftar fee-tugas");
+  (g._syarat||gaSyarat(g)).forEach((c,i)=>{
+    const a=buat("a","baris");a.href="https://t.me/"+encodeURIComponent(c.username);
+    const cek=buat("span","cek"+(c.joined?" ok":""),c.joined?"✓":String(i+1));
+    const d=buat("div");
+    d.append(buat("b",null,"Join "+(c.type==="channel"?"channel":"grup")+" @"+c.username),
+      buat("small",null,c.verified===false?"Belum bisa dicek, coba lagi":(c.title||"@"+c.username)));
+    a.append(cek,d,buat("span","ga-kecil","Join"));panelSyarat.append(a);});
+  isi.append(panelSyarat);
+  const [labTujuan,ph,mode]=gaJenis[g.rewardType]||
+    [(g.rewardLabel||"Tujuan hadiah")+" kamu",(g.rewardLabel||"Tujuan hadiah")+"…","text"];
+  const kolomT=buat("div","ga-field");kolomT.append(buat("label",null,labTujuan));
+  const inp=buat("input","fee-input");inp.id="ga-tujuan";inp.placeholder=ph;inp.inputMode=mode;
+  inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;
+  let provider=null;
+  if(g.rewardType==="ewallet"){
+   provider=buat("select","fee-input");provider.id="ga-provider";
+   ["DANA","OVO","GoPay","ShopeePay"].forEach(x=>{const o=buat("option",null,x);o.value=x;provider.append(o);});
+   const barisEw=buat("div","ga-baris-ew");barisEw.append(provider,inp);kolomT.append(barisEw);
+  }else kolomT.append(inp);
+  isi.append(kolomT);
+  const tugas=Array.isArray(g._syarat)&&g._syarat.length&&g._syarat.every(c=>c.joined&&c.verified!==false);
+  const b=gaTombol(!s.authed?"Buka dari bot Telegram":!g._syarat?"Mengecek tugas…":tugas?"Ikut Giveaway":"Selesaikan tugas dulu",
+    ()=>gaKirim("/giveaway/join",{id:g.id,destination:inp.value.trim(),
+      ...(provider?{destinationDetail:provider.value}:{})}));
+  b.disabled=!tugas; isi.append(b);
+  const cek=buat("div","fee-catatan");
+  const cb=buat("button","ga-kecil","↻ Cek tugas lagi");cb.onclick=()=>{g._syarat=null;g._syaratGagal=false;gaRender(s);gaCekSyarat(s,g);};cek.append(cb);isi.append(cek);
+ }
+ if(g.joined&&g.status!=="drawn"){
+  const t=buat("div","panel ga-tiket"),d=buat("div");
+  d.append(buat("b",null,"Kamu terdaftar"),
+   buat("p",null,"Tiket sah selama tetap join "+gaSyarat(g).map(c=>"@"+c.username).join(", ")+". Semoga beruntung!"));
+  t.append(gaIkon("cek","ga-centang"),d); isi.append(t);
+ }
+ if(g.winners&&g.winners.length){
+  isi.append(buat("div","label","Pemenang"));
+  const nama=w=>w.username?"@"+w.username:(w.firstName||"Peserta");
+  const panel=buat("section","panel daftar ga-menang");
+  g.winners.forEach(w=>{
+    const r=buat("div","baris"+(w.rank===1?" satu":"")),d=buat("div");
+    d.append(buat("b",null,nama(w)));
+    if(w.wallet)d.append(buat("small","ga-wallet",gaDest(w)));
+    else d.append(buat("small",null,"Juara "+w.rank));
+    r.append(buat("span","ga-rank"+(w.rank<=3?" r"+w.rank:""),String(w.rank)),d);
+    if(w.rank===1)r.append(gaIkon("piala","piala"));
+    panel.append(r);});
+  isi.append(panel,buat("div","fee-catatan","Hadiah dikirim manual oleh "+gaPembuat(g)+"."));
+ }
+ if(g.canManage)gaKelola(s,g,isi);
+}
+function gaKelola(s,g,box){
+ box.append(buat("div","label",s.isAdmin?"Admin":"Giveaway kamu"));
+ if(g.entries&&g.entries.length){
+  const panel=buat("section","panel daftar");
+  g.entries.forEach(e=>{
+   const nama=e.username?"@"+e.username:(e.firstName||e.telegramId);
+   const r=buat("div","baris"),d=buat("div",e.disqualified?"coret":null);
+   const barisNama=buat("div","ga-nama");barisNama.append(buat("b",null,nama));
+   if(e.winnerRank)barisNama.append(buat("span","ga-tag","JUARA "+e.winnerRank));
+   if(e.disqualified)barisNama.append(buat("span","ga-tag merah","DICORET"));
+   if(e.sameIp)barisNama.append(buat("span","ga-tag ip","IP SAMA ×"+e.sameIp));
+   d.append(barisNama,buat("small","ga-wallet",gaDest(e)));
+   r.append(buat("span","ga-ava",(e.username||e.firstName||"?").slice(0,1)),d);
+   if(g.status!=="drawn")r.append(gaTombol(e.disqualified?"Balikin":"Coret",
+     ()=>gaKirim("/giveaway/disqualify",{id:g.id,telegramId:e.telegramId,disqualified:!e.disqualified}),
+     "ga-kecil"+(e.disqualified?"":" merah")));
+   panel.append(r);});
+  box.append(panel);
+ }
+ if(g.status==="open")box.append(gaTombol("Tutup giveaway",()=>gaKirim("/giveaway/close",{id:g.id})));
+ if((g.status==="closed"||g.status==="ended")&&g.participants>0)
+  box.append(gaTombol("Undi pemenang sekarang",async()=>{
+   /* Peserta banyak = undian bertahap di server; ulangi sampai selesai. */
+   for(let i=0;i<200;i++){const d=await gaKirim("/giveaway/draw",{id:g.id});if(!d.drawing)break;}}));
+ if(s.isAdmin)box.append(gaHapus(g,"Hapus giveaway ini","ga-hapus"));
+}
+function gaForm(s,daftar,box){
+ if(!s.authed)return;
+ const jalan=daftar.some(g=>g.mine&&["open","ended","closed"].includes(g.status));
+ if(!s.isAdmin&&(s.myPending||jalan))return; /* 1 pending/aktif per member */
+ if(s.tasksPending)return; /* form menyusul begitu cek Telegram selesai */
+
+ const f=buat("section","panel ga-kartu ga-new-card");
+ const eyebrow=buat("div","ga-new-eyebrow","PENCARI AIRDROP");
+ f.append(eyebrow,buat("h3","ga-new-heading","Buat Giveaway"),
+  buat("div","ga-new-rule"));
+ if(!s.isAdmin)f.append(buat("p","ga-sub ga-new-sub","Dicek admin @Ohsit1 dulu, baru tayang. Hadiah kamu kirim manual ke pemenang."));
+
+ const kolom=(label,inp,id)=>{const d=buat("div","ga-new-field");const l=buat("label",null,label);if(id)l.htmlFor=id;d.append(l,inp);return d;};
+ const input=(id,placeholder)=>{const x=buat("input","ga-new-input");x.id=id;x.placeholder=placeholder;x.autocomplete="off";return x;};
+ const judul=input("ga-new-title","Nama giveaway");judul.maxLength=80;
+ const jumlah=input("ga-new-amount","1");jumlah.value="1";jumlah.inputMode="decimal";
+ const satuan=buat("div","ga-new-unit","USDT");
+ const customUnit=input("ga-new-custom-unit","Tujuan hadiah (2–40 karakter)");customUnit.maxLength=40;customUnit.hidden=true;
+ const prizeRow=buat("div","ga-new-prize-row");prizeRow.append(jumlah,satuan,customUnit);
+ const preview=buat("p","ga-new-preview");preview.append(document.createTextNode("Tampil: "));
+ const previewValue=buat("strong",null,"1 USDT per pemenang");preview.append(previewValue);
+ const prizeError=buat("p","ga-new-error");prizeError.hidden=true;
+ const hadiah=buat("div","ga-new-field");hadiah.append(buat("label",null,"HADIAH PER PEMENANG"),prizeRow,preview,prizeError);
+
+ const destinations=[
+  {id:"usdt-chain-bnb",label:"USDT CHAIN BNB",unit:"USDT",type:"evm",reward:"USDT CHAIN BNB"},
+  {id:"bnb",label:"BNB",unit:"BNB",type:"evm",reward:"BNB"},
+  {id:"eth",label:"ETH",unit:"ETH",type:"evm",reward:"ETH"},
+  {id:"solana",label:"SOLANA",unit:"SOL",type:"solana",reward:"Wallet Solana"},
+  {id:"ton",label:"TON",unit:"TON",type:"ton",reward:"Wallet TON"},
+  {id:"ewallet",label:"E-WALLET",unit:"Rp",type:"ewallet",reward:"E-Wallet"},
+  {id:"bitget",label:"UID BITGET",unit:"USDT",type:"bitget",reward:"UID Bitget"},
+  {id:"binance",label:"UID BINANCE",unit:"USDT",type:"binance",reward:"UID Binance"},
+  {id:"custom",label:"LAINNYA",unit:"",type:"custom",reward:""}
+ ];
+ const providers=[
+  {id:"semua",label:"SEMUA",reward:"E-Wallet"},
+  {id:"dana",label:"DANA",reward:"E-Wallet DANA"},
+  {id:"ovo",label:"OVO",reward:"E-Wallet OVO"},
+  {id:"gopay",label:"GOPAY",reward:"E-Wallet GoPay"},
+  {id:"shopeepay",label:"SHOPEEPAY",reward:"E-Wallet ShopeePay"}
+ ];
+ let selectedDestination="usdt-chain-bnb",selectedProvider="semua",extras=[],submitting=false;
+ const tujuanBox=buat("div","ga-new-field");
+ tujuanBox.append(buat("label",null,"DIKIRIM KE"));
+ const destination=buat("div","ga-new-destination");
+ const destToggle=buat("button","ga-new-dest-toggle","USDT CHAIN BNB");destToggle.type="button";destToggle.setAttribute("aria-expanded","false");
+ const arrow=buat("span","ga-new-arrow","⌄");destToggle.append(arrow);
+ const destPanel=buat("div","ga-new-dest-panel");destPanel.hidden=true;
+ destination.append(destToggle,destPanel);tujuanBox.append(destination);
+ const providerWrap=buat("div","ga-new-providers");providerWrap.hidden=true;
+ const providerButtons=new Map();
+ providers.forEach(p=>{
+  const b=buat("button","ga-new-provider",p.label);b.type="button";b.setAttribute("aria-pressed",String(p.id==="semua"));
+  b.onclick=()=>{selectedProvider=p.id;renderProviders();updatePreview();};providerButtons.set(p.id,b);providerWrap.append(b);
+ });
+ tujuanBox.append(providerWrap);
+ const errorTujuan=buat("p","ga-new-error");errorTujuan.hidden=true;tujuanBox.append(errorTujuan);
+
+ function currentDestination(){return destinations.find(x=>x.id===selectedDestination);}
+ function renderProviders(){
+  providerButtons.forEach((b,id)=>{const on=id===selectedProvider;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
+  providerWrap.hidden=selectedDestination!=="ewallet";
+ }
+ function renderDestinations(){
+  const item=currentDestination();destToggle.firstChild.textContent=item.label;
+  destPanel.replaceChildren();
+  destinations.filter(x=>x.id!==selectedDestination).forEach(x=>{
+   const b=buat("button","ga-new-dest-option",x.label);b.type="button";
+   b.onclick=()=>{selectedDestination=x.id;destPanel.hidden=true;destination.classList.remove("open");destToggle.setAttribute("aria-expanded","false");renderDestinations();renderProviders();updatePreview();clearPrizeError();};
+   destPanel.append(b);
+  });
+  satuan.hidden=item.id==="custom";customUnit.hidden=item.id!=="custom";
+  satuan.textContent=item.unit;
+  renderProviders();
+ }
+ destToggle.onclick=()=>{const open=destPanel.hidden;destPanel.hidden=!open;destination.classList.toggle("open",open);destToggle.setAttribute("aria-expanded",String(open));};
+
+ function normalizeAmount(raw){
+  const v=String(raw??"").trim();
+  if(selectedDestination==="ewallet"){
+   let digits=null;
+   if(/^\d+$/.test(v))digits=v;
+   else if(/^\d{1,3}(?:\.\d{3})+$/.test(v))digits=v.replaceAll(".","");
+   else if(/^\d{1,3}(?:,\d{3})+$/.test(v))digits=v.replaceAll(",","");
+   else if(/^\d+[.,]0+$/.test(v))digits=v.split(/[.,]/)[0];
+   if(!digits||!/[1-9]/.test(digits))return null;
+   return digits.replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  }
+  if(!/^\d+(?:[.,]\d+)?$/.test(v))return null;
+  const parts=v.replace(",",".").split(".");
+  if(!/[1-9]/.test(parts.join("")))return null;
+  return parts[0].replace(/^0+(?=\d)/,"")+(parts.length>1?"."+parts[1]:"");
+ }
+ function prizeValue(){
+  const n=normalizeAmount(jumlah.value);if(!n)return null;
+  if(selectedDestination==="ewallet")return "Rp"+n+" per pemenang";
+  if(selectedDestination==="custom"){
+   const unit=customUnit.value.trim().replace(/\s+/g," ");
+   if(unit.length<2||unit.length>40)return null;
+   return n+" "+unit+" per pemenang";
+  }
+  return n+" "+currentDestination().unit+" per pemenang";
+ }
+ function updatePreview(){
+  const v=prizeValue();previewValue.textContent=v||"—";
+ }
+ function clearPrizeError(){prizeError.textContent="";prizeError.hidden=true;}
+ jumlah.addEventListener("input",()=>{updatePreview();clearPrizeError();});
+ customUnit.addEventListener("input",()=>{updatePreview();clearPrizeError();});
+ renderDestinations();updatePreview();
+
+ const pemenang=input("ga-new-winners","3");pemenang.type="number";pemenang.min="1";pemenang.max="50";pemenang.step="1";pemenang.value="3";pemenang.inputMode="numeric";
+ const selesai=input("ga-new-ends","");selesai.type="datetime-local";
+ const besok=new Date(Date.now()+86400000);besok.setMinutes(besok.getMinutes()-besok.getTimezoneOffset());selesai.value=besok.toISOString().slice(0,16);
+ const dua=buat("div","ga-new-two");dua.append(kolom("PEMENANG",pemenang),kolom("SELESAI",selesai));
+ const scheduleError=buat("p","ga-new-error");scheduleError.hidden=true;
+
+ const divider=buat("div","ga-new-divider");
+ const setting=buat("section","ga-new-settings");
+ setting.append(buat("h4",null,"Pengaturan"));
+ const baseChats=buat("div","ga-new-base");
+ const baseState=[true,true];
+ ["@Pencariairdrop6","@EARNOBROLAN"].forEach((name,index)=>{
+  const row=buat("div","ga-new-chat"+(baseState[index]?" on":""));
+  const check=buat("span","ga-new-check","✓");
+  const label=buat("span","ga-new-chat-name",name);
+  const stateLabel=buat("span","ga-new-state",baseState[index]?"ON":"OFF");
+  const toggle=buat("button","ga-new-switch");toggle.type="button";toggle.setAttribute("role","switch");toggle.setAttribute("aria-checked","true");toggle.setAttribute("aria-label","Wajib join "+name);
+  toggle.onclick=()=>{baseState[index]=!baseState[index];row.classList.toggle("on",baseState[index]);stateLabel.textContent=baseState[index]?"ON":"OFF";toggle.setAttribute("aria-checked",String(baseState[index]));};
+  row.append(check,label,stateLabel,toggle);baseChats.append(row);
+ });
+ setting.append(baseChats);
+ const extraWrap=buat("div","ga-new-extras");
+ const add=buat("button","ga-new-add","+ Tambah channel/grup lain");add.type="button";
+ function renderExtras(focusLast=false){
+  extraWrap.replaceChildren();
+  extras.forEach((value,index)=>{
+   const row=buat("div","ga-new-extra-row");
+   const inp=input("ga-new-extra-"+(index+1),"@usernamechannel");inp.value=value;inp.autocapitalize="none";inp.spellcheck=false;
+   inp.addEventListener("input",()=>{extras[index]=inp.value;});
+   const remove=buat("button","ga-new-remove","×");remove.type="button";remove.setAttribute("aria-label","Hapus channel/grup tambahan "+(index+1));
+   remove.onclick=()=>{extras.splice(index,1);renderExtras();};
+   row.append(inp,remove);extraWrap.append(row);
+  });
+  add.hidden=extras.length>=3;
+  if(focusLast)extraWrap.querySelector("input:last-of-type")?.focus();
+ }
+ add.onclick=()=>{if(extras.length>=3)return;extras.push("");renderExtras(true);};
+ setting.append(extraWrap,add,
+  buat("p","ga-new-note","Publik saja · bot harus admin dulu"));
+ const settingsError=buat("p","ga-new-error");settingsError.hidden=true;
+ const guard=buat("div","ga-new-guard","1 akun · 1 tujuan · 1 IP · username wajib");
+ setting.append(settingsError,guard);
+
+ const message=buat("div","ga-new-message");message.hidden=true;
+ const submit=buat("button","ga-new-submit",s.isAdmin?"Buat Giveaway":"Kirim buat disetujui");submit.type="button";
+ submit.onclick=async()=>{
+  if(submitting)return;
+  message.hidden=true;message.textContent="";
+  [prizeError,errorTujuan,scheduleError,settingsError].forEach(e=>{e.hidden=true;e.textContent="";});
+  const title=judul.value.trim().replace(/\s+/g," ");
+  if(!title){message.textContent="Isi judul giveaway.";message.hidden=false;judul.focus();return;}
+  if(title.length>80){message.textContent="Judul maksimal 80 karakter.";message.hidden=false;judul.focus();return;}
+  const prize=prizeValue();
+  if(!prize){prizeError.textContent=selectedDestination==="custom"?"Tujuan hadiah harus 2–40 karakter.":"Isi jumlah hadiah yang valid, lebih dari 0.";prizeError.hidden=false;return;}
+  const winnerCount=Number(pemenang.value);
+  if(!Number.isInteger(winnerCount)||winnerCount<1||winnerCount>50){scheduleError.textContent="Pemenang harus 1–50 orang.";scheduleError.hidden=false;return;}
+  const endDate=selesai.value?new Date(selesai.value):null;
+  if(!endDate||Number.isNaN(endDate.getTime())||endDate.getTime()<=Date.now()||endDate.getTime()-Date.now()>90*86400000){
+   scheduleError.textContent="Pilih waktu selesai setelah sekarang, maksimal 90 hari.";scheduleError.hidden=false;return;
+  }
+  const chats=[];
+  const normalizeChat=raw=>{
+   let v=String(raw??"").trim().replace(/^https?:\/\/(?:www\.)?t\.me\//i,"").replace(/^t\.me\//i,"").replace(/\/$/,"").replace(/^@/,"");
+   return /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v)?"@"+v:null;
+  };
+  for(const [i,on] of baseState.entries())if(on)chats.push(["@Pencariairdrop6","@EARNOBROLAN"][i]);
+  for(const raw of extras){
+   if(!raw.trim()){settingsError.textContent="Isi atau hapus channel/grup tambahan.";settingsError.hidden=false;return;}
+   const chat=normalizeChat(raw);if(!chat){settingsError.textContent="Username channel/grup tidak valid.";settingsError.hidden=false;return;}chats.push(chat);
+  }
+  const seen=new Set();
+  for(const chat of chats){const key=chat.toLowerCase();if(seen.has(key)){settingsError.textContent="Channel/grup tidak boleh dobel.";settingsError.hidden=false;return;}seen.add(key);}
+  if(!chats.length){settingsError.textContent="Pilih setidaknya satu channel atau grup.";settingsError.hidden=false;return;}
+  const d=currentDestination();
+  let rewardType=d.type,rewardLabel=d.reward;
+  if(d.id==="ewallet")rewardLabel=providers.find(x=>x.id===selectedProvider).reward;
+  if(d.id==="custom"){rewardLabel=customUnit.value.trim().replace(/\s+/g," ");if(rewardLabel.length<2||rewardLabel.length>40){prizeError.textContent="Tujuan hadiah harus 2–40 karakter.";prizeError.hidden=false;return;}}
+  const payload={
+   title,prize,winnersCount:winnerCount,endsAt:endDate.getTime(),
+   rewardType,rewardLabel,
+   requirements:{baseChannel:baseState[0],baseGroup:baseState[1],extraChats:extras.map(x=>normalizeChat(x)).filter(Boolean)}
+  };
+  submitting=true;submit.disabled=true;submit.textContent="Mengirim…";
+  try{
+   const response=await fetch(FEE_API+"/giveaway/create",{method:"POST",headers:feeHeaders(),body:JSON.stringify(payload)});
+   const raw=await response.text();let result={};
+   try{result=raw?JSON.parse(raw):{};}catch(_){result={};}
+   if(!response.ok||result.error||!result.giveaway){
+    const serverMessage=typeof result.error==="string"?result.error:
+     typeof result.message==="string"?result.message:
+     raw.trim()||("Server merespons HTTP "+response.status+".");
+    message.textContent=serverMessage;message.hidden=false;
+    submitting=false;submit.disabled=false;submit.textContent=s.isAdmin?"Buat Giveaway":"Kirim buat disetujui";return;
+   }
+   if(result.pending)gaPesanOk="Terkirim. Nunggu persetujuan admin @Ohsit1 ya.";
+   else gaPilih=result.giveaway.id;
+   gaMuat();
+  }catch(_){
+   message.textContent="Jaringan lagi putus. Coba lagi ya.";message.hidden=false;
+   submitting=false;submit.disabled=false;submit.textContent=s.isAdmin?"Buat Giveaway":"Kirim buat disetujui";
+  }
+ };
+
+ f.append(kolom("JUDUL",judul,"ga-new-title"),hadiah,tujuanBox,dua,scheduleError,
+  divider,setting,message,submit);
+ box.append(buat("div","label","Punya kamu"),f);
+}
+/* Deep link dari pengumuman: ?ga=<id> (tombol bot) atau start_param Telegram. */
+{const mentah=new URLSearchParams(location.search).get("ga")||
+  tg?.initDataUnsafe?.start_param||
+  new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam")||"";
+ const m=String(mentah).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+ if(m){gaPilih=m[0];bukaTab("giveaway");}}
+/* Data sudah diambil dari <head>; render sekarang juga. */
+gaMuat(); /* fetch-nya sudah jalan dari <head> */
+/* Member Teraktif: ikon saja di home, podium + top 20 di halamannya
+   sendiri. Cuma chat grup bulan berjalan. Nama member selalu lewat
+   textContent, tidak pernah innerHTML. */
+let lbData=null,lbJalan=false,lbTimer=null,lbSeq=0,lbPakai=0,lbAwal=false,lbIsi="";
+const lbNama=r=>r.username?"@"+r.username:(r.firstName||"Member");
+function lbBaris(r){
+ const row=buat("div","baris"+(r.me?" aku":""));
+ const d=buat("div","lb-nama"),nm=buat("b",null,lbNama(r));
+ d.append(nm);
+ if(r.rank===1)d.append(buat("small","lb-juara","JUARA BULAN INI"));
+ else d.append(buat("small",null,r.hariAktif+" hari aktif"+(r.me?" · kamu":"")));
+ const poin=buat("div","lb-poin");
+ poin.append(buat("b",null,String(r.chat)),buat("small",null,"CHAT"));
+ row.append(buat("span","ga-rank"+(r.rank<=3?" r"+r.rank:""),String(r.rank)),
+  buat("span","lb-ava",(r.firstName||r.username||"M").trim().charAt(0).toUpperCase()||"M"),
+  d,poin);
+ return row;
+}
+function lbRender(){
+ if(!lbData)return;
+ gaEl("lb-bulan").textContent=lbData.periode||"Bulan ini";
+ const p=lbData.bulan,isi=gaEl("lb-isi");isi.replaceChildren();
+ if(!p.top.length){const d=buat("div");
+  d.append(buat("b",null,"Belum ada chat tercatat bulan ini"),
+   buat("p",null,"Mulai dari ngobrol di EARN OBROLAN ya."));
+  const box=buat("div","panel ga-kosong");box.append(gaIkon("piala"),d);isi.append(box);return;}
+ const panel=buat("section","panel lb-panel");
+ p.top.forEach(r=>panel.append(lbBaris(r)));
+ if(p.me&&p.me.rank>20)panel.append(lbBaris(p.me));
+ if(p.me){const saya=buat("div","lb-saya");
+  saya.append(document.createTextNode("Posisi kamu "),buat("b",null,"#"+p.me.rank),
+   buat("span",null,p.me.chat+" chat"));panel.append(saya);}
+ isi.append(panel);
+}
+/* LIVE tiap 1 detik (Bram 2026-12-12), hanya saat halaman ini terbuka
+   dan kelihatan. Tanpa cache HP sama sekali: angka yang tampil selalu
+   jawaban server terakhir. Request tidak pernah tumpang tindih, dan
+   jawaban yang lebih tua tidak boleh menimpa yang lebih baru. */
+const lbTerbuka=()=>!document.hidden&&gaEl("hal-aktif").classList.contains("aktif");
+async function lbAmbil(){
+ if(lbJalan||!lbTerbuka())return;
+ lbJalan=true;const seq=++lbSeq;
+ try{const d=await gaAmbil("/leaderboard"+(lbAwal?"?live=1":""));
+  if(d&&d.bulan&&seq>lbPakai&&(!lbData||!d.serverTs||!lbData.serverTs||d.serverTs>=lbData.serverTs)){
+   lbPakai=seq;lbAwal=true;
+   const isi=JSON.stringify([d.periode,d.bulan]);
+   lbData=d; if(isi!==lbIsi){lbIsi=isi;lbRender();}
+   const live=gaEl("lb-live");live.classList.remove("mati");
+   live.replaceChildren(document.createElement("i"),document.createTextNode(
+    "LIVE "+new Date(d.serverTs||Date.now()).toLocaleTimeString("id-ID",
+     {hour12:false,timeZone:"Asia/Jakarta"})+" WIB"));}}
+ catch(_){gaEl("lb-live").classList.add("mati");}
+ lbJalan=false;
+}
+function lbMuat(){
+ lbAmbil();
+ if(!lbTimer)lbTimer=setInterval(()=>{if(lbTerbuka())lbAmbil();},1000);
+}
+document.addEventListener("visibilitychange",()=>{if(lbTerbuka())lbAmbil();});
+
+/* Undang Teman: link pribadi + poin/kupon dari server. Semua teks
+   pengguna lewat textContent. Poin bukan saldo uang. */
+let udJalan=false;
+async function udMuat(){
+ if(udJalan)return; udJalan=true;
+ const isi=gaEl("ud-isi");
+ if(!isi.children.length){const d=buat("div");
+  d.append(buat("b",null,"Mengambil data undangan…"),buat("p",null,"Sebentar ya."));
+  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","+"),d);
+  isi.replaceChildren(box);}
+ let s=null;
+ try{s=await gaAmbil("/invite");}catch(_){}
+ udJalan=false;
+ if(!s){const d=buat("div");
+  d.append(buat("b",null,"Lagi nggak bisa diambil"),buat("p",null,"Data aman di server. Coba lagi sebentar ya."));
+  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","↻"),d);
+  const b=buat("button","home-cta ga-btn","Coba lagi");b.onclick=udMuat;
+  isi.replaceChildren(box,b);return;}
+ const bagian=[];
+ if(!s.loggedIn){
+  const d=buat("div");d.append(buat("b",null,"Buka dari bot Telegram"),
+   buat("p",null,"Link undangan pribadi kamu muncul di sini."));
+  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","+"),d);
+  bagian.push(box);
+ }else{
+  const kartu=buat("section","panel tk-kartu");
+  const reward=buat("div","tk-reward");
+  reward.append(buat("small",null,"POIN KAMU"),buat("b",null,s.points.toLocaleString("id-ID")+" poin"));
+  kartu.append(reward);
+  const meta=buat("div","tk-meta");
+  [[s.valid,"TEMAN VALID"],[s.pending,"BELUM JOIN CHANNEL"],
+   ["Rp"+(Math.floor(s.points/1000)*5000).toLocaleString("id-ID"),"BISA DIREDEEM"],
+   [s.points%1000?1000-s.points%1000:(s.points?0:1000),"POIN LAGI KE 1.000"]].forEach(([v,l])=>{
+   const d=buat("div");d.append(buat("small",null,l),buat("b",null,String(v)));meta.append(d);});
+  kartu.append(meta,buat("span","tk-link",s.link));
+  const aksi=buat("div","tk-aksi");
+  const salin=buat("button","home-cta ga-btn","Salin link");
+  salin.onclick=async()=>{try{await navigator.clipboard.writeText(s.link);
+    salin.textContent="✓ Tersalin";}catch(_){salin.textContent="Tekan lama linknya";}};
+  const bagi=buat("a","tk-selesai","Bagikan");
+  bagi.href="https://t.me/share/url?url="+encodeURIComponent(s.link)+
+   "&text="+encodeURIComponent("Join Pencari Airdrop, ada Fee Gratis dan giveaway.");
+  bagi.style.display="grid";bagi.style.placeItems="center";bagi.style.textDecoration="none";
+  aksi.append(salin,bagi);kartu.append(aksi);bagian.push(kartu);
+ }
+
+  if(s.loggedIn){
+  /* Redeem: nominal kelipatan 1.000 poin, tujuan bebas, admin kirim manual. */
+  bagian.push(buat("div","label","Redeem poin"));
+  const rf=buat("section","panel tk-kartu");
+  {
+   const kuota=s.budgetRemaining??50000;
+   rf.append(buat("p","tk-isi-teks","Reward dan aktivitas referral sudah berakhir."));
+   const nominal=buat("select","fee-input");
+   for(let n=1000;n<=Math.max(1000,s.points);n+=1000){const o=buat("option",null,
+     n.toLocaleString("id-ID")+" poin = Rp"+(n/1000*5000).toLocaleString("id-ID"));o.value=n;nominal.append(o);}
+   const cara=buat("select","fee-input");
+   ["DANA","OVO","GoPay","ShopeePay","BNB (BSC)","USDT (BSC)","UID Bitget","UID Binance"]
+    .forEach(c=>{const o=buat("option",null,c);o.value=c;cara.append(o);});
+   const tujuan=buat("input","fee-input");
+   tujuan.placeholder="Nomor e-wallet / alamat wallet / UID kamu";
+   tujuan.autocomplete="off";
+   const pesan=buat("div","fee-pesan");
+   const kirim=buat("button","home-cta ga-btn",kuota<5000?"Redeem ditutup":s.points>=1000?"Redeem sekarang":"Poin belum cukup");
+   kirim.disabled=s.points<1000||kuota<5000;
+   kirim.onclick=async()=>{kirim.disabled=true;pesan.textContent="";
+    try{const r=await fetch(FEE_API+"/invite/redeem",{method:"POST",headers:feeHeaders(),
+      body:JSON.stringify({points:Number(nominal.value),method:cara.value,destination:tujuan.value})});
+     const d=await r.json().catch(()=>({}));
+     if(d.ok){pesan.textContent="✓ Terkirim ke admin. Tunggu dikirim manual ya.";setTimeout(udMuat,1200);}
+     else{pesan.textContent=d.error||"Lagi bermasalah, coba lagi.";kirim.disabled=false;}
+    }catch(_){pesan.textContent="Jaringan putus, coba lagi.";kirim.disabled=false;}};
+   const dua=buat("div","ud-dua");dua.append(nominal,cara);rf.append(dua,tujuan,kirim,pesan);
+  }
+  (s.redemptions||[]).forEach(r=>{
+   const d=buat("div","tk-meta");
+   const a=buat("div");a.append(buat("small",null,(r.username?"@"+r.username:"REDEEM")+" · "+r.status.toUpperCase()),
+     buat("b",null,"Rp"+r.amountRp.toLocaleString("id-ID")+" · "+r.method));
+   const b=buat("div");b.append(buat("small",null,"TUJUAN"),buat("b",null,r.destination));
+   d.append(a,b);rf.append(d);
+   if(s.isAdmin&&r.status==="pending"){
+    const aksi=buat("div","tk-aksi");
+    [["Sudah dikirim","done"],["Tolak","rejected"]].forEach(([teks,action])=>{
+     const t=buat("button",action==="done"?"home-cta ga-btn":"tk-selesai",teks);
+     t.onclick=async()=>{t.disabled=true;
+      await fetch(FEE_API+"/invite/redeem-action",{method:"POST",headers:feeHeaders(),
+       body:JSON.stringify({id:r.id,action})}).catch(()=>{});udMuat();};
+     aksi.append(t);});
+    rf.append(aksi);}
+  });
+
+  if(s.isAdmin){
+   const um=buat("button","home-cta ga-btn","📢 Umumkan referral ke semua pengguna bot");
+   um.onclick=async()=>{const ya=tg?.showConfirm?await new Promise(r=>tg.showConfirm("Kirim pengumuman referral ke semua yang pernah buka bot?",r)):window.confirm("Kirim pengumuman?");
+    if(!ya)return; um.disabled=true; um.textContent="Mengirim…";
+    try{const r=await fetch(FEE_API+"/invite/announce",{method:"POST",headers:feeHeaders()});
+     const d=await r.json().catch(()=>({}));
+     um.textContent=d.ok?(d.sent?"✓ Terkirim ke "+d.sent+" pengguna":"0 terkirim: "+(Object.keys(d.gagal||{})[0]||"tidak diketahui")):(d.error||"Gagal, coba lagi"); if(d.ok&&!d.sent)um.disabled=false;
+    }catch(_){um.textContent="Jaringan putus";um.disabled=false;}};
+   rf.append(um);}
+  bagian.push(rf);}
+ bagian.push(buat("div","label","Pengundang teratas · "+(s.periode||"bulan ini")));
+ if(!s.ranking?.length){
+  const d=buat("div");d.append(buat("b",null,"Belum ada teman valid bulan ini"),
+   buat("p",null,"Yang pertama bisa jadi kamu."));
+  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","1"),d);
+  bagian.push(box);
+ }else{
+  const panel=buat("section","panel lb-panel");
+  s.ranking.forEach(r=>{
+   const baris=buat("div","baris");
+   baris.append(buat("span","ga-rank"+(r.rank<=3?" r"+r.rank:""),String(r.rank)));
+   const nama=buat("div","lb-nama");
+   nama.append(buat("b",null,r.username?"@"+r.username:(r.firstName||"member")));
+   const poin=buat("div","lb-poin");
+   poin.append(buat("b",null,String(r.points)),buat("small",null,"POIN"));
+   baris.append(nama,poin);panel.append(baris);});
+  bagian.push(panel);
+ }
+ isi.replaceChildren(...bagian);
+}
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&gaEl("hal-undang").classList.contains("aktif"))udMuat();});
+
+</script></body></html>
