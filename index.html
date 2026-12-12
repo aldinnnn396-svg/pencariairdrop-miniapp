@@ -588,7 +588,8 @@ feeEl("fee-klaim").onclick=async()=>{
  feeKirim=false;feeMuat();
 };
 feeEl("fee-cek-lagi").onclick=()=>feeMuat();
-setInterval(()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();},4000);
+/* 10 dtk, bukan 4: tiap cek = 2 panggilan Telegram; 500 orang bareng di 4 dtk = 250/dtk, kena limit Telegram. Tombol cek manual tetap ada. */
+setInterval(()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();},10000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&feeEl("hal-fee").classList.contains("aktif"))feeMuat();});
 window.addEventListener("focus",()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();});
 
