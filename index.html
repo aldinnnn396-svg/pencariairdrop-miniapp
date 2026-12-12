@@ -348,6 +348,19 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 .tk-baris2{display:grid;grid-template-columns:1fr 96px;gap:9px}
 .tk-baris2 .fee-input{min-width:0}
 input[type=datetime-local].fee-input{color-scheme:dark}
+#hal-undang .tk-kartu{margin-top:9px;padding:12px 13px}
+#hal-undang .tk-reward{margin:0}
+#hal-undang .tk-reward b{font-size:17px;margin-top:1px}
+#hal-undang .tk-meta{gap:5px 10px;margin-top:9px;padding-top:8px}
+#hal-undang .tk-link{margin-top:7px;font-size:10px}
+#hal-undang .tk-aksi{gap:7px;margin-top:9px}
+#hal-undang .tk-aksi .home-cta,#hal-undang .tk-selesai{height:40px;font-size:12.5px;border-radius:12px}
+#hal-undang .fee-input{margin-top:7px;padding:9px 11px;font-size:12px;border-radius:11px}
+#hal-undang .home-cta.ga-btn{height:40px;font-size:12.5px;margin-top:8px}
+#hal-undang .tk-isi-teks{margin:0 0 2px;font-size:11.5px}
+#hal-undang .label{margin-top:14px}
+.ud-dua{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ud-dua .fee-input{min-width:0}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -1163,7 +1176,7 @@ async function udMuat(){
      if(d.ok){pesan.textContent="✓ Terkirim ke admin. Tunggu dikirim manual ya.";setTimeout(udMuat,1200);}
      else{pesan.textContent=d.error||"Lagi bermasalah, coba lagi.";kirim.disabled=false;}
     }catch(_){pesan.textContent="Jaringan putus, coba lagi.";kirim.disabled=false;}};
-   rf.append(nominal,cara,tujuan,kirim,pesan);
+   const dua=buat("div","ud-dua");dua.append(nominal,cara);rf.append(dua,tujuan,kirim,pesan);
   }
   (s.redemptions||[]).forEach(r=>{
    const d=buat("div","tk-meta");
