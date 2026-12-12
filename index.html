@@ -863,4 +863,10 @@ function gaForm(s,daftar,box){
     else if(d.giveaway)gaPilih=d.giveaway.id;}));
  box.append(buat("div","label","Punya kamu"),f);
 }
+/* Deep link dari pengumuman: ?ga=<id> (tombol bot) atau start_param Telegram. */
+{const mentah=new URLSearchParams(location.search).get("ga")||
+  tg?.initDataUnsafe?.start_param||
+  new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam")||"";
+ const m=String(mentah).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+ if(m){gaPilih=m[0];bukaTab("giveaway");}}
 </script></body></html>
