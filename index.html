@@ -504,7 +504,11 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)muatLive()
 const FEE_API="https://pencari-fee-gratis.aldinnnn396.workers.dev";
 const feeEl=id=>document.getElementById(id);
 let feeTugasBeres=false,feeKirim=false,feeMuatJalan=false;
-const feeHeaders=()=>({"content-type":"application/json","x-telegram-init-data":window.Telegram?.WebApp?.initData||""});
+/* initData cadangan dari hash: kalau telegram-web-app.js gagal dimuat
+   (jaringan lambat), Telegram.WebApp kosong padahal datanya ada di URL. */
+const tgInitData=()=>window.Telegram?.WebApp?.initData||
+ new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||"";
+const feeHeaders=()=>({"content-type":"application/json","x-telegram-init-data":tgInitData()});
 function feeTampilKlaim(c){
  const btn=feeEl("fee-klaim"),pesan=feeEl("fee-pesan");
  btn.disabled=c.status==="confirmed";
@@ -515,7 +519,7 @@ function feeTampilKlaim(c){
 async function feeMuat(){
  if(feeMuatJalan||feeKirim)return; feeMuatJalan=true;
  let s;
- try{const r=await fetch(FEE_API+"/status",{headers:feeHeaders()}); if(!r.ok) throw 0; s=await r.json();}
+ try{const r=await fetch(FEE_API+"/status",{headers:feeHeaders(),cache:"no-store"}); if(!r.ok) throw 0; s=await r.json();}
  catch(_){feeEl("fee-pesan").textContent="Server lagi tidak bisa dihubungi.";feeMuatJalan=false;return;}
  feeEl("fee-sisa").textContent=`${s.remaining}/${s.slots}`;
  feeEl("fee-jumlah").textContent=s.amountBnb+" BNB";
@@ -561,7 +565,7 @@ function gaTombol(teks,fn,cls){const b=buat("button",cls||"home-cta ga-btn",teks
 async function gaMuat(){
  if(gaJalan)return; gaJalan=true;
  let s;
- try{const r=await fetch(FEE_API+"/giveaway",{headers:feeHeaders()});if(!r.ok)throw 0;s=await r.json();}
+ try{const r=await fetch(FEE_API+"/giveaway",{headers:feeHeaders(),cache:"no-store"});if(!r.ok)throw 0;s=await r.json();}
  catch(_){gaEl("ga-isi").replaceChildren(buat("div","panel ga-kosong","Server lagi tidak bisa dihubungi."));gaJalan=false;return;}
  gaJalan=false;
  const isi=gaEl("ga-isi"),g=s.giveaway; isi.replaceChildren(); gaEl("ga-pesan").textContent="";
@@ -640,6 +644,7 @@ async function gaMuat(){
    isi.append(buat("div","fee-catatan","Hadiah dikirim manual oleh admin @Ohsit1."));
   }
  }
+ if(s.authed===false)isi.append(buat("div","fee-catatan","Akun Telegram belum kebaca. Tutup, lalu buka lagi dari tombol di bot @PencariAirdropInfoBot ya."));
  gaAdmin(s);
 }
 function gaAdmin(s){
