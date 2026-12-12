@@ -271,6 +271,10 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 .ga-aksi2 .home-cta{margin-top:0}
 .ga-tolak{width:100%;height:52px;border-radius:14px;border:1px solid rgba(246,70,93,.35);background:rgba(246,70,93,.08);color:#f6465d;font:800 14px Inter;cursor:pointer}
 .ga-tolak:disabled{opacity:.45}
+.ga-hapus-baris{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.ga-hapus-baris .fee-catatan{margin-top:0;text-align:left}
+.ga-hapus{width:100%;height:48px;margin-top:12px;border-radius:14px;border:1px solid rgba(246,70,93,.4);background:rgba(246,70,93,.08);color:#f6465d;font:800 13.5px Inter;cursor:pointer}
+.ga-hapus:disabled{opacity:.45}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -622,6 +626,16 @@ async function gaKirim(path,body){
  return d;
 }
 function gaTombol(teks,fn,cls){const b=buat("button",cls||"home-cta ga-btn",teks);b.onclick=async()=>{b.disabled=true;await fn();gaMuat();};return b;}
+/* Hapus cuma admin Bram (server juga menolak siapa pun selain admin),
+   selalu konfirmasi dulu supaya tidak ke-tap tidak sengaja. */
+function gaHapus(g,teks,cls){
+ return gaTombol(teks,async()=>{
+  const pesan="Hapus “"+g.title+"” dari daftar? Peserta dan pemenangnya tidak akan tampil lagi.";
+  const ya=tg?.showConfirm?await new Promise(r=>tg.showConfirm(pesan,r)):window.confirm(pesan);
+  if(!ya)return;
+  await gaKirim("/giveaway/remove",{id:g.id});gaPilih=null;
+ },cls);
+}
 async function gaMuat(){
  /* Selalu ambil ulang tiap halaman dibuka. Kalau pengambilan lama masih
     jalan, antrekan satu pengambilan baru — hasil lama tidak boleh menang. */
@@ -723,8 +737,12 @@ function gaRender(s){
     const kartu=gaHero(x,false); kartu.classList.add("ga-bisa");
     kartu.onclick=()=>{gaPilih=x.id;gaRender(s);window.scrollTo({top:0});};
     isi.append(kartu);
-    isi.append(buat("div","fee-catatan",(x.joined?"✓ Kamu terdaftar • ":"")+
-     (x.status==="open"?"Ditutup "+gaWaktu(x.endsAt)+" • tap buat ikut":"Tap buat lihat")));
+    const catatan=buat("div","fee-catatan",(x.joined?"✓ Kamu terdaftar • ":"")+
+     (x.status==="open"?"Ditutup "+gaWaktu(x.endsAt)+" • tap buat ikut":"Tap buat lihat"));
+    if(s.isAdmin){
+     const baris=buat("div","ga-hapus-baris");
+     baris.append(catatan,gaHapus(x,"Hapus","ga-kecil merah"));isi.append(baris);
+    }else isi.append(catatan);
    });
   }
   gaForm(s,daftar,isi);
@@ -819,11 +837,7 @@ function gaKelola(s,g,box){
   box.append(gaTombol("Undi pemenang sekarang",async()=>{
    /* Peserta banyak = undian bertahap di server; ulangi sampai selesai. */
    for(let i=0;i<200;i++){const d=await gaKirim("/giveaway/draw",{id:g.id});if(!d.drawing)break;}}));
- if(s.isAdmin){
-  const h=buat("div","fee-catatan");
-  h.append(gaTombol("Hapus giveaway ini",async()=>{await gaKirim("/giveaway/remove",{id:g.id});gaPilih=null;},"ga-kecil merah"));
-  box.append(h);
- }
+ if(s.isAdmin)box.append(gaHapus(g,"Hapus giveaway ini","ga-hapus"));
 }
 function gaForm(s,daftar,box){
  if(!s.authed)return;
