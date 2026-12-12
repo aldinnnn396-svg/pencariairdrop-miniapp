@@ -1201,7 +1201,7 @@ async function udMuat(){
     if(!ya)return; um.disabled=true; um.textContent="Mengirim…";
     try{const r=await fetch(FEE_API+"/invite/announce",{method:"POST",headers:feeHeaders()});
      const d=await r.json().catch(()=>({}));
-     um.textContent=d.ok?"✓ Terkirim ke "+d.sent+" pengguna":(d.error||"Gagal, coba lagi");
+     um.textContent=d.ok?(d.sent?"✓ Terkirim ke "+d.sent+" pengguna":"0 terkirim: "+(Object.keys(d.gagal||{})[0]||"tidak diketahui")):(d.error||"Gagal, coba lagi"); if(d.ok&&!d.sent)um.disabled=false;
     }catch(_){um.textContent="Jaringan putus";um.disabled=false;}};
    rf.append(um);}
   bagian.push(rf);}
