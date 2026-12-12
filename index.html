@@ -1194,6 +1194,16 @@ async function udMuat(){
      aksi.append(t);});
     rf.append(aksi);}
   });
+
+  if(s.isAdmin){
+   const um=buat("button","home-cta ga-btn","📢 Umumkan referral ke semua pengguna bot");
+   um.onclick=async()=>{const ya=tg?.showConfirm?await new Promise(r=>tg.showConfirm("Kirim pengumuman referral ke semua yang pernah buka bot?",r)):window.confirm("Kirim pengumuman?");
+    if(!ya)return; um.disabled=true; um.textContent="Mengirim…";
+    try{const r=await fetch(FEE_API+"/invite/announce",{method:"POST",headers:feeHeaders()});
+     const d=await r.json().catch(()=>({}));
+     um.textContent=d.ok?"✓ Terkirim ke "+d.sent+" pengguna":(d.error||"Gagal, coba lagi");
+    }catch(_){um.textContent="Jaringan putus";um.disabled=false;}};
+   rf.append(um);}
   bagian.push(rf);}
  bagian.push(buat("div","label","Pengundang teratas · "+(s.periode||"bulan ini")));
  if(!s.ranking?.length){
