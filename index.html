@@ -290,6 +290,28 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 .ga-hapus-baris .fee-catatan{margin-top:0;text-align:left}
 .ga-hapus{width:100%;height:48px;margin-top:12px;border-radius:14px;border:1px solid rgba(246,70,93,.4);background:rgba(246,70,93,.08);color:#f6465d;font:800 13.5px Inter;cursor:pointer}
 .ga-hapus:disabled{opacity:.45}
+/* Member Teraktif — section utama di home + detail */
+.lb-label{display:flex;align-items:baseline;justify-content:space-between}
+.lb-label button{background:none;border:0;padding:0;color:var(--teal);font:800 12px Inter;letter-spacing:0;text-transform:none;cursor:pointer}
+.lb-home{overflow:hidden;cursor:pointer;border-color:rgba(245,196,81,.28)}
+.lb-home:active{transform:scale(.995)}
+.lb-poin{flex:none;text-align:right}
+.lb-poin b{display:block;font-size:15px;color:#ffe29a;font-variant-numeric:tabular-nums}
+.lb-poin small{display:block;color:#718096;font-size:9px;font-weight:800;letter-spacing:1px}
+.lb-saya{display:flex;align-items:center;gap:10px;padding:11px 15px;border-top:1px solid rgba(23,214,194,.18);background:rgba(23,214,194,.06);font-size:12.5px;color:#aeb9ca}
+.lb-saya b{color:var(--teal)}
+.lb-saya span{margin-left:auto;font-weight:800;color:#ffe29a;font-variant-numeric:tabular-nums}
+#hal-aktif{padding-top:6px}
+.lb-tabs{display:flex;gap:6px;margin-top:16px;padding:5px;border-radius:13px;background:rgba(11,15,24,.94);border:1px solid rgba(180,195,220,.15)}
+.lb-tabs button{flex:1;border:0;cursor:pointer;padding:10px 2px;border-radius:9px;background:transparent;color:#8e9bb0;font:800 12.5px Inter}
+.lb-tabs button.aktif{background:linear-gradient(90deg,#f5c451,#ffe29a);color:#171006}
+.lb-daftar{margin-top:12px;overflow:hidden}
+.lb-daftar .satu{background:linear-gradient(90deg,rgba(245,196,81,.13),rgba(245,196,81,.02) 70%)}
+.lb-daftar .aku{background:rgba(23,214,194,.07)}
+.lb-cara{margin-top:12px;padding:6px 16px}
+.lb-cara div{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:13px;color:#aeb9ca}
+.lb-cara div+div{border-top:1px solid rgba(255,255,255,.06)}
+.lb-cara b{margin-left:auto;color:#ffe29a;font-size:13px;white-space:nowrap}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -315,6 +337,12 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 <button data-go="panduan"><span class="bulat w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Panduan</button>
 <button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
 </div>
+
+
+<div class="label lb-label">Member Teraktif<button data-go="aktif">Lihat semua ›</button></div>
+<section class="panel lb-home" id="lb-home" data-go="aktif" aria-label="Member teraktif">
+<div class="baris"><div><b>Memuat peringkat…</b><small>Chat grup • Giveaway • Fee Gratis</small></div></div>
+</section>
 
 <div class="label">Resmi</div>
 <section class="panel daftar">
@@ -427,6 +455,15 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 <div id="ga-isi"><div class="panel ga-kosong"><div><b>Mengambil giveaway…</b></div></div></div>
 <div class="fee-pesan" id="ga-pesan"></div>
 <div id="ga-admin"></div>
+</div>
+<div class="halaman" id="hal-aktif">
+<button class="ga-kembali" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
+<header class="p-judul"><h1>Member Teraktif</h1><p>Yang paling hidup di grup dan bot. Spam nggak dihitung.</p></header>
+<div class="lb-tabs"><button class="aktif" data-lb="minggu">Minggu ini</button><button data-lb="semua">Semua waktu</button></div>
+<div id="lb-isi"></div>
+<div class="label">Cara dapat poin</div>
+<section class="panel lb-cara" id="lb-cara"></section>
+<p class="fee-catatan">Chat grup dihitung mulai 12 Des 2026. Giveaway dan Fee Gratis dari sebelumnya ikut kehitung.</p>
 </div>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
@@ -548,11 +585,11 @@ document.getElementById("cari-panduan").oninput=e=>{
 function bukaTab(nama){
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  /* Giveaway bukan tab bawah: dibuka dari ikon di home, jadi Channel yang menyala. */
- const tabBawah=nama==="giveaway"?"channel":nama;
+ const tabBawah=["giveaway","aktif"].includes(nama)?"channel":nama;
  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal===tabBawah));
  document.getElementById("hal-"+nama).classList.add("aktif");
- if(tg?.BackButton){if(nama==="giveaway")tg.BackButton.show();else tg.BackButton.hide();}
- window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat(); if(nama==="giveaway") gaMuat();
+ if(tg?.BackButton){if(["giveaway","aktif"].includes(nama))tg.BackButton.show();else tg.BackButton.hide();}
+ window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat(); if(nama==="giveaway") gaMuat(); if(nama==="aktif") lbMuat();
 }
 tg?.BackButton?.onClick(()=>bukaTab("channel"));
 function pasangGo(){document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>bukaTab(b.dataset.go));}
@@ -957,4 +994,75 @@ function gaForm(s,daftar,box){
  if(m){gaPilih=m[0];bukaTab("giveaway");}}
 /* Data sudah diambil dari <head>; render sekarang juga. */
 gaMuat(); /* fetch-nya sudah jalan dari <head> */
+/* Member Teraktif: section utama di home (top 3), detail top 20.
+   Diambil SETELAH giveaway (jeda kecil) biar tidak berebut jaringan;
+   cache HP bikin buka berikutnya langsung tampil. Nama member selalu
+   lewat textContent, tidak pernah innerHTML. */
+let lbData=null,lbPeriode="minggu",lbJalan=false;
+const lbKunci=()=>"lb-cache-v1:"+gaAkun();
+const lbNama=r=>r.username?"@"+r.username:(r.firstName||"Member");
+function lbRingkas(r){
+ const a=[];
+ if(r.chat)a.push(r.chat+" chat");
+ if(r.giveaway)a.push(r.giveaway+" giveaway");
+ if(r.fee)a.push(r.fee+"× fee");
+ if(r.creator)a.push(r.creator+" giveaway dibuat");
+ if(!a.length&&r.openDays)a.push("aktif "+r.openDays+" hari");
+ return a.join(" • ")||"member aktif";
+}
+function lbBaris(r){
+ const row=buat("div","baris"+(r.rank===1?" satu":"")+(r.me?" aku":""));
+ const d=buat("div"),nm=buat("div","ga-nama");
+ nm.append(buat("b",null,lbNama(r)));
+ if(r.me)nm.append(buat("span","ga-tag","KAMU"));
+ d.append(nm,buat("small",null,lbRingkas(r)));
+ const poin=buat("div","lb-poin");
+ poin.append(buat("b",null,String(r.points)),buat("small",null,"POIN"));
+ row.append(buat("span","ga-rank"+(r.rank<=3?" r"+r.rank:""),String(r.rank)),d,poin);
+ return row;
+}
+function lbRender(){
+ if(!lbData)return;
+ const minggu=lbData.minggu.top.length?lbData.minggu:lbData.semua;
+ const home=gaEl("lb-home");home.replaceChildren();
+ if(minggu.top.length)minggu.top.slice(0,3).forEach(r=>home.append(lbBaris(r)));
+ else{const d=buat("div");d.append(buat("b",null,"Belum ada peringkat"),
+   buat("small",null,"Chat di grup, ikut giveaway, klaim fee — poinmu masuk sini."));
+  const r=buat("div","baris");r.append(d);home.append(r);}
+ if(minggu.me){const saya=buat("div","lb-saya");
+  saya.append(document.createTextNode("Posisi kamu "),buat("b",null,"#"+minggu.me.rank),
+   buat("span",null,minggu.me.points+" poin"));home.append(saya);}
+ const p=lbData[lbPeriode],isi=gaEl("lb-isi");isi.replaceChildren();
+ if(p.top.length){const panel=buat("section","panel lb-daftar");
+  p.top.forEach(r=>panel.append(lbBaris(r)));isi.append(panel);
+  if(p.me&&p.me.rank>20){const panel2=buat("section","panel lb-daftar");
+   panel2.append(lbBaris(p.me));isi.append(panel2);}}
+ else{const d=buat("div");d.append(buat("b",null,"Belum ada yang dapat poin"),
+   buat("p",null,"Mulai dari chat di EARN OBROLAN ya."));
+  const box=buat("div","panel ga-kosong");box.append(gaIkon("piala"),d);isi.append(box);}
+ const q=lbData.points||{chat:1,chatMaksHari:15,giveaway:10,fee:10,creator:50,open:2};
+ const cara=gaEl("lb-cara");cara.replaceChildren();
+ [["Chat di grup EARN OBROLAN",q.chat+" poin · maks "+q.chatMaksHari+"/hari"],
+  ["Ikut giveaway",q.giveaway+" poin"],
+  ["Klaim Fee Gratis",q.fee+" poin"],
+  ["Giveaway kamu disetujui & tayang",q.creator+" poin"],
+  ["Buka Mini App",q.open+" poin · 1×/hari"]].forEach(([a,b])=>{
+   const r=buat("div");r.append(document.createTextNode(a),buat("b",null,b));cara.append(r);});
+}
+document.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{
+ lbPeriode=b.dataset.lb;
+ document.querySelectorAll("[data-lb]").forEach(x=>x.classList.toggle("aktif",x===b));
+ lbRender();});
+async function lbMuat(){
+ if(lbJalan)return; lbJalan=true;
+ if(!lbData){try{const c=JSON.parse(localStorage.getItem(lbKunci())||"null");
+   if(c&&Date.now()-c.t<43200000){lbData=c.d;lbRender();}}catch(_){}}
+ try{const d=await gaAmbil("/leaderboard");
+  if(d&&d.minggu&&d.semua){lbData=d;lbRender();
+   try{localStorage.setItem(lbKunci(),JSON.stringify({t:Date.now(),d}));}catch(_){}}}
+ catch(_){/* cache tetap tampil; home tidak boleh rusak gara-gara ini */}
+ lbJalan=false;
+}
+setTimeout(lbMuat,900);
+
 </script></body></html>
