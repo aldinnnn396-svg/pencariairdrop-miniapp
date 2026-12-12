@@ -499,9 +499,9 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 </div>
 <div class="halaman" id="hal-undang">
 <button class="ga-kembali" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
-<header class="p-judul"><h1>Undang Teman</h1><p>2 teman valid = 1 kupon slot Fee Gratis.</p></header>
+<header class="p-judul"><h1>Undang Teman</h1><p>1 teman 100 poin · 1.000 poin = Rp5.000.</p></header>
 <div id="ud-isi"></div>
-<p class="fee-catatan">Teman valid kalau akunnya baru di bot ini, join channel + grup, dan masih member setelah 3 hari. 1 teman = 10 poin. Poin bukan uang dan tidak bisa ditarik atau dipindah.</p>
+<p class="fee-catatan">Teman valid kalau akunnya baru di bot ini dan join channel. Redeem minimal 1.000 poin, dikirim admin manual. Akun palsu/nuyul bisa ditolak admin.</p>
 </div>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
@@ -1119,11 +1119,12 @@ async function udMuat(){
  }else{
   const kartu=buat("section","panel tk-kartu");
   const reward=buat("div","tk-reward");
-  reward.append(buat("small",null,"POIN KAMU"),buat("b",null,s.points+" poin · "+s.coupons+" kupon"));
+  reward.append(buat("small",null,"POIN KAMU"),buat("b",null,s.points.toLocaleString("id-ID")+" poin"));
   kartu.append(reward);
   const meta=buat("div","tk-meta");
-  [[s.valid,"TEMAN VALID"],[s.pending,"MENUNGGU 3 HARI"],[s.belumJoin,"BELUM JOIN LENGKAP"],
-   [s.sisaTeman+" lagi","BUAT KUPON BERIKUTNYA"]].forEach(([v,l])=>{
+  [[s.valid,"TEMAN VALID"],[s.pending,"BELUM JOIN CHANNEL"],
+   ["Rp"+(Math.floor(s.points/1000)*5000).toLocaleString("id-ID"),"BISA DIREDEEM"],
+   [Math.max(0,1000-s.points%1000)%1000||0,"POIN LAGI KE 1.000"]].forEach(([v,l])=>{
    const d=buat("div");d.append(buat("small",null,l),buat("b",null,String(v)));meta.append(d);});
   kartu.append(meta,buat("span","tk-link",s.link));
   const aksi=buat("div","tk-aksi");
@@ -1136,6 +1137,51 @@ async function udMuat(){
   bagi.style.display="grid";bagi.style.placeItems="center";bagi.style.textDecoration="none";
   aksi.append(salin,bagi);kartu.append(aksi);bagian.push(kartu);
  }
+
+  if(s.loggedIn){
+  /* Redeem: nominal kelipatan 1.000 poin, tujuan bebas, admin kirim manual. */
+  bagian.push(buat("div","label","Redeem poin"));
+  const rf=buat("section","panel tk-kartu");
+  if(s.points<1000&&!s.isAdmin){
+   rf.append(buat("p","tk-isi-teks","Kumpulin sampai 1.000 poin dulu ya. 10 teman valid = Rp5.000."));
+  }else if(s.points>=1000){
+   const nominal=buat("select","fee-input");
+   for(let n=1000;n<=s.points;n+=1000){const o=buat("option",null,
+     n.toLocaleString("id-ID")+" poin = Rp"+(n/1000*5000).toLocaleString("id-ID"));o.value=n;nominal.append(o);}
+   const cara=buat("select","fee-input");
+   ["DANA","OVO","GoPay","ShopeePay","BNB (BSC)","USDT (BSC)","UID Bitget","UID Binance"]
+    .forEach(c=>{const o=buat("option",null,c);o.value=c;cara.append(o);});
+   const tujuan=buat("input","fee-input");
+   tujuan.placeholder="Nomor e-wallet / alamat wallet / UID kamu";
+   tujuan.autocomplete="off";
+   const pesan=buat("div","fee-pesan");
+   const kirim=buat("button","home-cta ga-btn","Redeem sekarang");
+   kirim.onclick=async()=>{kirim.disabled=true;pesan.textContent="";
+    try{const r=await fetch(FEE_API+"/invite/redeem",{method:"POST",headers:feeHeaders(),
+      body:JSON.stringify({points:Number(nominal.value),method:cara.value,destination:tujuan.value})});
+     const d=await r.json().catch(()=>({}));
+     if(d.ok){pesan.textContent="✓ Terkirim ke admin. Tunggu dikirim manual ya.";setTimeout(udMuat,1200);}
+     else{pesan.textContent=d.error||"Lagi bermasalah, coba lagi.";kirim.disabled=false;}
+    }catch(_){pesan.textContent="Jaringan putus, coba lagi.";kirim.disabled=false;}};
+   rf.append(nominal,cara,tujuan,kirim,pesan);
+  }
+  (s.redemptions||[]).forEach(r=>{
+   const d=buat("div","tk-meta");
+   const a=buat("div");a.append(buat("small",null,(r.username?"@"+r.username:"REDEEM")+" · "+r.status.toUpperCase()),
+     buat("b",null,"Rp"+r.amountRp.toLocaleString("id-ID")+" · "+r.method));
+   const b=buat("div");b.append(buat("small",null,"TUJUAN"),buat("b",null,r.destination));
+   d.append(a,b);rf.append(d);
+   if(s.isAdmin&&r.status==="pending"){
+    const aksi=buat("div","tk-aksi");
+    [["Sudah dikirim","done"],["Tolak","rejected"]].forEach(([teks,action])=>{
+     const t=buat("button",action==="done"?"home-cta ga-btn":"tk-selesai",teks);
+     t.onclick=async()=>{t.disabled=true;
+      await fetch(FEE_API+"/invite/redeem-action",{method:"POST",headers:feeHeaders(),
+       body:JSON.stringify({id:r.id,action})}).catch(()=>{});udMuat();};
+     aksi.append(t);});
+    rf.append(aksi);}
+  });
+  bagian.push(rf);}
  bagian.push(buat("div","label","Pengundang teratas · "+(s.periode||"bulan ini")));
  if(!s.ranking?.length){
   const d=buat("div");d.append(buat("b",null,"Belum ada teman valid bulan ini"),
