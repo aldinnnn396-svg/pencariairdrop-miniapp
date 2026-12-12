@@ -318,7 +318,7 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 #hal-aktif .fee-catatan{margin-top:12px;line-height:1.6}
 /* Task referral — compact seperti Giveaway: panel gelap garis tipis,
    emas cuma aksen reward. Tanpa uang pengguna di bot sama sekali. */
-#hal-task{padding-top:6px;padding-bottom:26px}
+#hal-undang{padding-top:6px;padding-bottom:26px}
 .tk-awas{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(11,15,24,.92);border:1px solid rgba(245,196,81,.25);color:#aeb9ca;font-size:12px;line-height:1.6}
 .tk-awas b{color:#ffe29a}
 .tk-kartu{margin-top:12px;padding:15px 16px}
@@ -344,7 +344,7 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 .tk-selesai:disabled{opacity:.55;cursor:default}
 .tk-kelola{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07)}
 .tk-link{display:block;margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#718096;word-break:break-all;line-height:1.5}
-#hal-task textarea.fee-input{resize:vertical;min-height:74px;font-family:Inter;line-height:1.55}
+#hal-undang textarea.fee-input{resize:vertical;min-height:74px;font-family:Inter;line-height:1.55}
 .tk-baris2{display:grid;grid-template-columns:1fr 96px;gap:9px}
 .tk-baris2 .fee-input{min-width:0}
 input[type=datetime-local].fee-input{color-scheme:dark}
@@ -372,7 +372,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 <button data-go="market"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Market</button>
 <button data-go="panduan"><span class="bulat w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Panduan</button>
 <button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
-<button data-go="task"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>Task</button>
+<button data-go="undang"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>Undang</button>
 <button data-go="aktif"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>Teraktif</button>
 </div>
 
@@ -497,13 +497,11 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 <div id="lb-isi"></div>
 <p class="fee-catatan">Cuma chat di grup EARN OBROLAN. Spam, ulangan, dan perintah nggak masuk. Reset tiap tanggal 1, tercatat sejak 12 Des 2026 pukul 11.35 WIB.</p>
 </div>
-<div class="halaman" id="hal-task">
+<div class="halaman" id="hal-undang">
 <button class="ga-kembali" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
-<header class="p-judul"><h1>Task</h1><p>Garapan referral dari admin dan member.</p></header>
-<div class="tk-awas"><b>Link referral.</b> Reward dari proyeknya sendiri, bukan jaminan bot ini. Jangan pernah kasih seed phrase, dan jangan kirim uang buat buka reward. “Selesai” cuma laporan kamu sendiri.</div>
-<div id="tk-isi"></div>
-<div class="fee-pesan" id="tk-pesan"></div>
-<div id="tk-form"></div>
+<header class="p-judul"><h1>Undang Teman</h1><p>2 teman valid = 1 kupon slot Fee Gratis.</p></header>
+<div id="ud-isi"></div>
+<p class="fee-catatan">Teman valid kalau akunnya baru di bot ini, join channel + grup, dan masih member setelah 3 hari. 1 teman = 10 poin. Poin bukan uang dan tidak bisa ditarik atau dipindah.</p>
 </div>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
@@ -625,11 +623,11 @@ document.getElementById("cari-panduan").oninput=e=>{
 function bukaTab(nama){
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  /* Giveaway bukan tab bawah: dibuka dari ikon di home, jadi Channel yang menyala. */
- const tabBawah=["giveaway","aktif","task"].includes(nama)?"channel":nama;
+ const tabBawah=["giveaway","aktif","undang"].includes(nama)?"channel":nama;
  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal===tabBawah));
  document.getElementById("hal-"+nama).classList.add("aktif");
- if(tg?.BackButton){if(["giveaway","aktif","task"].includes(nama))tg.BackButton.show();else tg.BackButton.hide();}
- window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat(); if(nama==="giveaway") gaMuat(); if(nama==="aktif") lbMuat(); if(nama==="task") tkMuat();
+ if(tg?.BackButton){if(["giveaway","aktif","undang"].includes(nama))tg.BackButton.show();else tg.BackButton.hide();}
+ window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat(); if(nama==="giveaway") gaMuat(); if(nama==="aktif") lbMuat(); if(nama==="undang") udMuat();
 }
 tg?.BackButton?.onClick(()=>bukaTab("channel"));
 function pasangGo(){document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>bukaTab(b.dataset.go));}
@@ -1094,223 +1092,71 @@ function lbMuat(){
 }
 document.addEventListener("visibilitychange",()=>{if(lbTerbuka())lbAmbil();});
 
-/* Task referral: cuma daftar link referral + laporan selesai sendiri.
-   Tidak ada uang pengguna di bot ini: reward urusan proyeknya, member
-   mengajukan lalu admin setujui dulu baru tayang. Semua teks pengguna
-   lewat textContent, link cuma https yang boleh dibuka. Diambil saat
-   halamannya dibuka saja, jadi home/Giveaway tidak pernah nunggu ini. */
-let tkData=null,tkJalan=false,tkLagi=false,tkPesan="",tkPesanOk="",
- tkEdit=null,tkFormKunci="",tkUlang=false;
-const tkUrl=t=>{try{const u=new URL(String(t.url||""));
- return u.protocol==="https:"?u:null;}catch(_){return null;}};
-const tkDari=t=>t.creator?.isAdmin?"Admin @Ohsit1":
- (t.creator?.username?"@"+t.creator.username:"member");
-async function tkKirim(path,body){
- const c=new AbortController(),batas=setTimeout(()=>c.abort(),10000);
- let r,d={};
- try{r=await fetch(FEE_API+path,{method:"POST",headers:feeHeaders(),
-   body:JSON.stringify(body||{}),signal:c.signal});
-  d=await r.json().catch(()=>({}));}
- catch(_){tkPesan="Jaringan lagi putus. Data aman di server, coba lagi ya.";return {};}
- finally{clearTimeout(batas);}
- if(d.error)tkPesan=/[A-Z]/.test(d.error)?d.error:
-  "Lagi ada pembaruan. Tutup lalu buka lagi botnya ya.";
- else if(!r.ok)tkPesan="Server lagi bermasalah. Coba lagi sebentar ya.";
- return d;
-}
-function tkTombol(teks,fn,cls){const b=buat("button",cls||"home-cta ga-btn",teks);
- b.onclick=async()=>{b.disabled=true;await fn();tkMuat();};return b;}
-async function tkMuat(){
- if(tkJalan){tkLagi=true;return;} tkJalan=true;
- if(!tkData){const d=buat("div");
-  d.append(buat("b",null,"Mengambil task…"),buat("p",null,"Sebentar ya."));
-  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","✓"),d);
-  gaEl("tk-isi").replaceChildren(box);}
+/* Undang Teman: link pribadi + poin/kupon dari server. Semua teks
+   pengguna lewat textContent. Poin bukan saldo uang. */
+let udJalan=false;
+async function udMuat(){
+ if(udJalan)return; udJalan=true;
+ const isi=gaEl("ud-isi");
+ if(!isi.children.length){const d=buat("div");
+  d.append(buat("b",null,"Mengambil data undangan…"),buat("p",null,"Sebentar ya."));
+  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","+"),d);
+  isi.replaceChildren(box);}
  let s=null;
- for(let coba=0;coba<2&&!s;coba++){ /* batas waktu keras + 1 ulangan */
-  try{s=await gaAmbil("/tasks");}catch(_){s=null;}}
- tkUlang=!s;
- if(s)tkData=s; /* gagal: data lama tetap tampil, tidak loading selamanya */
- else if(tkData&&!tkPesan)tkPesan="Jaringan lagi lambat, ini data terakhir.";
- tkRender();
- tkJalan=false; if(tkLagi){tkLagi=false;tkMuat();}
-}
-function tkSisa(ms){
- const beda=ms-Date.now();
- if(beda<=0)return "sudah lewat";
- if(beda<3600000)return "sisa "+Math.max(1,Math.round(beda/60000))+" menit";
- if(beda<172800000)return "sisa "+Math.round(beda/3600000)+" jam";
- return "sisa "+Math.round(beda/86400000)+" hari";
-}
-function tkKartu(s,t,antre){
- const u=tkUrl(t),penuh=t.slots!=null&&(t.completedCount||0)>=t.slots,
-  lewat=t.deadline!=null&&t.deadline<=Date.now(),
-  mati=t.status!=="open"||penuh||lewat||!u;
- const k=buat("section","panel tk-kartu");
- const atas=buat("div","tk-atas"),judul=buat("div","tk-judul");
- judul.append(buat("h3",null,t.title||"Task"));
- const chips=buat("div","tk-chips");
- chips.append(buat("span","tk-chip",t.category||"Lainnya"),
-  buat("span","tk-chip ref","REFERRAL"));
- if(t.status==="pending")chips.append(buat("span","tk-chip","MENUNGGU ADMIN"));
- else if(t.status==="closed")chips.append(buat("span","tk-chip mati","DITUTUP"));
- else if(penuh)chips.append(buat("span","tk-chip mati","PENUH"));
- else if(lewat)chips.append(buat("span","tk-chip mati","BERAKHIR"));
- judul.append(chips);
- atas.append(buat("span","tk-logo",
-  (t.title||"T").trim().charAt(0).toUpperCase()||"T"),judul);
- k.append(atas);
- if(t.reward){const r=buat("div","tk-reward");
-  r.append(buat("small",null,"REWARD DARI PROYEKNYA"),buat("b",null,t.reward));
-  k.append(r);}
- if(t.description)k.append(buat("p","tk-isi-teks",t.description));
- const meta=buat("div","tk-meta");
- const sel=(label,isi)=>{const d=buat("div");
-  d.append(buat("small",null,label),buat("b",null,isi));return d;};
- meta.append(
-  sel("SITUS",t.domain||(u?u.hostname:"—")),
-  sel("DARI",tkDari(t)),
-  sel("DEADLINE",t.deadline?gaWaktu(t.deadline)+" · "+tkSisa(t.deadline):"Tanpa deadline"),
-  sel("SUDAH GARAP",(t.completedCount||0)+(t.slots!=null?
-   "/"+t.slots+" · sisa "+Math.max(0,t.slots-(t.completedCount||0))+" slot":" orang")));
- k.append(meta);
- if(antre&&u)k.append(buat("span","tk-link",u.href)); /* admin cek dulu */
- if(antre&&s.isAdmin){
-  const aksi=buat("div","ga-aksi2");
-  const buka=buat("button","tk-selesai","Buka link");buka.disabled=!u;
-  buka.onclick=()=>{if(tg?.openLink)tg.openLink(u.href);
-   else window.open(u.href,"_blank","noopener");};
-  aksi.append(buka,tkTombol("Setujui",
-   ()=>tkKirim("/tasks/action",{id:t.id,action:"approve"})));
-  k.append(aksi,tkTombol("Tolak",
-   ()=>tkKirim("/tasks/action",{id:t.id,action:"reject"}),"ga-hapus"));
-  return k;
- }
- if(t.status==="pending"){
-  k.append(buat("div","fee-catatan","Menunggu persetujuan admin @Ohsit1."));
-  return k;
- }
- const aksi=buat("div","tk-aksi");
- const garap=buat("button","home-cta ga-btn",
-  t.status==="closed"?"Ditutup":penuh?"Penuh":lewat?"Berakhir":"Garap ›");
- garap.disabled=mati;
- garap.onclick=()=>{if(tg?.openLink)tg.openLink(u.href);
-  else window.open(u.href,"_blank","noopener");};
- aksi.append(garap);
- if(t.completed){const b=buat("button","tk-selesai","Selesai ✓");
-  b.disabled=true;aksi.append(b);}
- else{const b=tkTombol("Tandai selesai",
-   ()=>tkKirim("/tasks/complete",{id:t.id}),"tk-selesai");
-  b.disabled=mati||!s.authed;aksi.append(b);}
- k.append(aksi);
- if(!s.authed)k.append(buat("div","fee-catatan",
-  "Buka dari bot Telegram buat tandai selesai."));
- /* Admin: edit/tutup/hapus. Pembuat: tutup punyanya saja. */
- const kelola=buat("div","tk-kelola");
- if(s.isAdmin){const e=buat("button","ga-kecil","Edit");
-  e.onclick=()=>{tkEdit=t;tkFormKunci="";tkRender();
-   gaEl("tk-form").scrollIntoView({behavior:"smooth"});};
-  kelola.append(e);}
- if((s.isAdmin||t.mine||t.canManage)&&t.status==="open")
-  kelola.append(tkTombol("Tutup",
-   ()=>tkKirim("/tasks/action",{id:t.id,action:"close"}),"ga-kecil"));
- if(s.isAdmin)kelola.append(tkTombol("Hapus",async()=>{
-   const pesan="Hapus “"+(t.title||"task ini")+"” dari daftar?";
-   const ya=tg?.showConfirm?await new Promise(r=>tg.showConfirm(pesan,r))
-    :window.confirm(pesan);
-   if(ya)await tkKirim("/tasks/action",{id:t.id,action:"delete"});
-  },"ga-kecil merah"));
- if(kelola.children.length)k.append(kelola);
- return k;
-}
-function tkRender(){
- const p=gaEl("tk-pesan");p.className="fee-pesan"+(tkPesan?" gagal":"");
- p.textContent=tkPesan||tkPesanOk;tkPesan="";tkPesanOk="";
- const isi=gaEl("tk-isi");isi.replaceChildren();
- if(!tkData){const d=buat("div");
-  d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),
-   buat("p",null,"Data task aman di server. Coba lagi ya."));
-  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","✓"),d);
-  isi.append(box);
+ try{s=await gaAmbil("/invite");}catch(_){}
+ udJalan=false;
+ if(!s){const d=buat("div");
+  d.append(buat("b",null,"Lagi nggak bisa diambil"),buat("p",null,"Data aman di server. Coba lagi sebentar ya."));
+  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","↻"),d);
+  const b=buat("button","home-cta ga-btn","Coba lagi");b.onclick=udMuat;
+  isi.replaceChildren(box,b);return;}
+ const bagian=[];
+ if(!s.loggedIn){
+  const d=buat("div");d.append(buat("b",null,"Buka dari bot Telegram"),
+   buat("p",null,"Link undangan pribadi kamu muncul di sini."));
+  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","+"),d);
+  bagian.push(box);
  }else{
-  const s=tkData,antre=s.pending||[],items=s.items||[];
-  if(antre.length){
-   isi.append(buat("div","label",
-    s.isAdmin?"Menunggu persetujuan":"Pengajuan kamu"));
-   antre.forEach(t=>isi.append(tkKartu(s,t,true)));}
-  if(!items.length){const d=buat("div");
-   d.append(buat("b",null,"Belum ada task"),
-    buat("p",null,"Garapan referral yang sudah disetujui admin muncul di sini."));
-   const box=buat("div","panel ga-kosong");
-   box.append(buat("span","tk-logo","✓"),d);isi.append(box);}
-  else{isi.append(buat("div","label","Garapan"));
-   items.forEach(t=>isi.append(tkKartu(s,t,false)));}
+  const kartu=buat("section","panel tk-kartu");
+  const reward=buat("div","tk-reward");
+  reward.append(buat("small",null,"POIN KAMU"),buat("b",null,s.points+" poin · "+s.coupons+" kupon"));
+  kartu.append(reward);
+  const meta=buat("div","tk-meta");
+  [[s.valid,"TEMAN VALID"],[s.pending,"MENUNGGU 3 HARI"],[s.belumJoin,"BELUM JOIN LENGKAP"],
+   [s.sisaTeman+" lagi","BUAT KUPON BERIKUTNYA"]].forEach(([v,l])=>{
+   const d=buat("div");d.append(buat("small",null,l),buat("b",null,String(v)));meta.append(d);});
+  kartu.append(meta,buat("span","tk-link",s.link));
+  const aksi=buat("div","tk-aksi");
+  const salin=buat("button","home-cta ga-btn","Salin link");
+  salin.onclick=async()=>{try{await navigator.clipboard.writeText(s.link);
+    salin.textContent="✓ Tersalin";}catch(_){salin.textContent="Tekan lama linknya";}};
+  const bagi=buat("a","tk-selesai","Bagikan");
+  bagi.href="https://t.me/share/url?url="+encodeURIComponent(s.link)+
+   "&text="+encodeURIComponent("Join Pencari Airdrop, ada Fee Gratis dan giveaway.");
+  bagi.style.display="grid";bagi.style.placeItems="center";bagi.style.textDecoration="none";
+  aksi.append(salin,bagi);kartu.append(aksi);bagian.push(kartu);
  }
- if(tkUlang){const ulang=buat("div","fee-catatan"),
-  ub=buat("button","ga-kecil","↻ Coba lagi");
-  ub.onclick=tkMuat;ulang.append(ub);isi.append(ulang);}
- if(tkData)tkForm(tkData);
-}
-function tkForm(s){
- /* Form tidak dibangun ulang saat daftar di-refresh: isian yang lagi
-    diketik tidak hilang. Cuma berubah kalau akun/mode edit berubah. */
- const kunci=[!!s.authed,!!s.isAdmin,tkEdit?.id||""].join(":");
- if(kunci===tkFormKunci)return; tkFormKunci=kunci;
- const box=gaEl("tk-form");box.replaceChildren();
- if(!s.authed){box.append(buat("div","fee-catatan",
-  "Buka dari bot Telegram buat pasang task."));return;}
- const t=tkEdit,f=buat("section","panel ga-kartu");
- f.append(buat("h3",null,t?"Edit task":s.isAdmin?"Pasang task":"Ajukan task"));
- if(!s.isAdmin)f.append(buat("p","ga-sub",
-  "Dicek admin @Ohsit1 dulu, baru tayang. Link referral kamu boleh, reward urusan proyeknya."));
- const kolom=(label,inp)=>{const d=buat("div","ga-field");
-  d.append(buat("label",null,label),inp);return d;};
- const nama=buat("input","fee-input");nama.placeholder="Contoh: Airdrop XYZ";
- const link=buat("input","fee-input");link.type="url";
- link.placeholder="https://…";link.autocapitalize="none";link.spellcheck=false;
- const reward=buat("input","fee-input");
- reward.placeholder="Contoh: 500 poin + bonus referral";
- const kategori=buat("select","fee-input");
- ["Airdrop","Exchange","Game","Lainnya"].forEach(v=>{
-  const o=buat("option",null,v);o.value=v;kategori.append(o);});
- const isi=buat("textarea","fee-input");
- isi.placeholder="Langkahnya singkat saja. Contoh: daftar, verifikasi email, klaim poin harian.";
- const deadline=buat("input","fee-input");deadline.type="datetime-local";
- const slot=buat("input","fee-input");slot.type="number";
- slot.min=1;slot.placeholder="Bebas";
- if(t){nama.value=t.title||"";link.value=t.url||"";reward.value=t.reward||"";
-  kategori.value=["Airdrop","Exchange","Game"].includes(t.category)?t.category:"Lainnya";
-  isi.value=t.description||"";slot.value=t.slots??"";
-  if(t.deadline){const d=new Date(t.deadline);
-   d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-   deadline.value=d.toISOString().slice(0,16);}}
- const baris=buat("div","tk-baris2");
- baris.append(kolom("Deadline (opsional)",deadline),kolom("Slot",slot));
- f.append(kolom("Nama proyek",nama),kolom("Link referral",link),
-  kolom("Reward",reward),kolom("Kategori",kategori),
-  kolom("Deskripsi / langkah",isi),baris,
-  tkTombol(t?"Simpan perubahan":s.isAdmin?"Tayangkan task":"Kirim buat disetujui",
-   async()=>{
-    let u=null;try{u=new URL(link.value.trim());}catch(_){}
-    if(!nama.value.trim()||!reward.value.trim()){
-     tkPesan="Nama proyek dan reward diisi dulu ya.";return;}
-    if(!u||u.protocol!=="https:"){
-     tkPesan="Link harus https:// yang valid.";return;}
-    const data={title:nama.value.trim(),url:u.href,reward:reward.value.trim(),
-     description:isi.value.trim(),category:kategori.value,
-     deadline:deadline.value?new Date(deadline.value).getTime():null,
-     slots:slot.value?Math.max(1,parseInt(slot.value,10)||1):null};
-    const d=t?await tkKirim("/tasks/action",{id:t.id,action:"edit",...data})
-             :await tkKirim("/tasks/create",data);
-    if(d.task||d.ok||d.pending){tkEdit=null;tkFormKunci="";
-     tkPesanOk=d.pending?"Terkirim. Menunggu persetujuan admin @Ohsit1 ya."
-      :t?"Task diperbarui.":"Task tayang.";}
-   }));
- if(t){const batal=buat("button","ga-hapus","Batal edit");
-  batal.onclick=()=>{tkEdit=null;tkFormKunci="";tkRender();};f.append(batal);}
- box.append(buat("div","label",t?"Edit":"Punya kamu"),f);
+ bagian.push(buat("div","label","Pengundang teratas · "+(s.periode||"bulan ini")));
+ if(!s.ranking?.length){
+  const d=buat("div");d.append(buat("b",null,"Belum ada teman valid bulan ini"),
+   buat("p",null,"Yang pertama bisa jadi kamu."));
+  const box=buat("div","panel ga-kosong");box.append(buat("span","tk-logo","1"),d);
+  bagian.push(box);
+ }else{
+  const panel=buat("section","panel lb-panel");
+  s.ranking.forEach(r=>{
+   const baris=buat("div","baris");
+   baris.append(buat("span","ga-rank"+(r.rank<=3?" r"+r.rank:""),String(r.rank)));
+   const nama=buat("div","lb-nama");
+   nama.append(buat("b",null,r.username?"@"+r.username:(r.firstName||"member")));
+   const poin=buat("div","lb-poin");
+   poin.append(buat("b",null,String(r.points)),buat("small",null,"POIN"));
+   baris.append(nama,poin);panel.append(baris);});
+  bagian.push(panel);
+ }
+ isi.replaceChildren(...bagian);
 }
 document.addEventListener("visibilitychange",()=>{
- if(!document.hidden&&gaEl("hal-task").classList.contains("aktif"))tkMuat();});
+ if(!document.hidden&&gaEl("hal-undang").classList.contains("aktif"))udMuat();});
 
 </script></body></html>
