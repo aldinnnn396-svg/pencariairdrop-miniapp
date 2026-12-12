@@ -119,10 +119,11 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 .home-cta{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;margin-top:14px;border-radius:15px;text-decoration:none;color:#171006;font-weight:800;font-size:15px;background:linear-gradient(90deg,#d9a62e,#f5c451 48%,#ffe29a);box-shadow:0 10px 26px rgba(245,196,81,.22)}
 .home-cta svg{width:18px;height:18px}
 .home-cta:active,.cepat a:active,.cepat button:active{transform:scale(.98)}
-.cepat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 4px}
-.cepat a,.cepat button{background:none;border:0;padding:0;cursor:pointer;text-decoration:none;color:#cbd5e1;font:700 11.5px Inter;display:flex;flex-direction:column;align-items:center;gap:8px}
-.cepat .bulat{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(17,24,39,.94);border:1px solid rgba(180,195,220,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.28)}
+.cepat{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:20px 0 4px}
+.cepat a,.cepat button{background:none;border:0;padding:0;cursor:pointer;text-decoration:none;color:#cbd5e1;font:700 11px Inter;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.cepat .bulat{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(17,24,39,.94);border:1px solid rgba(180,195,220,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.28)}
 .cepat svg{width:21px;height:21px}
+.cepat .bulat.ga-cepat{color:var(--gold);background:rgba(245,196,81,.1);border-color:rgba(245,196,81,.38)}
 .w-biru{color:#4db8e8}.w-teal{color:var(--teal)}.w-gold{color:var(--gold)}.w-silver{color:var(--silver)}
 .label{margin:24px 3px 9px;color:#718096;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
 .daftar{overflow:hidden}
@@ -191,49 +192,69 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 .fee-pesan a{color:#17d6c2;font-weight:800}
 .fee-pesan.gagal{color:#f6465d}
 .fee-catatan{margin-top:14px;text-align:center;color:#66758c;font-size:11.5px}
-/* Giveaway */
+/* Giveaway — ringkas premium, ikut gaya home (panel, daftar, strip) */
 #hal-giveaway{padding-top:6px}
-.ga-kartu{margin-top:16px;padding:18px}
-.ga-kartu h3{margin:0;font-size:18px}
-.ga-hero{position:relative;overflow:hidden;margin-top:16px;padding:22px 18px 18px;text-align:center;border-radius:24px;background:linear-gradient(155deg,rgba(58,42,5,.92),rgba(11,15,24,.96) 48%,rgba(6,59,54,.9));border:1px solid rgba(245,196,81,.55);box-shadow:0 20px 46px rgba(0,0,0,.5),0 0 34px rgba(245,196,81,.13),inset 0 1px 0 rgba(255,255,255,.16)}
-.ga-hero:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;left:50%;top:-180px;transform:translateX(-50%);background:radial-gradient(circle,rgba(245,196,81,.55),transparent 68%);filter:blur(6px)}
+.ga-kartu{margin-top:12px;padding:16px}
+.ga-kartu h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+.ga-hero{position:relative;overflow:hidden;margin-top:16px;padding:18px 16px 6px;border-radius:18px;background:rgba(11,15,24,.94);backdrop-filter:blur(12px);border:1px solid rgba(245,196,81,.3);box-shadow:0 14px 32px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07)}
+.ga-hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-110px;top:-140px;background:radial-gradient(circle,rgba(245,196,81,.22),transparent 68%)}
 .ga-hero>*{position:relative}
-.ga-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:1.6px;color:#171006;background:linear-gradient(90deg,#f5c451,#ffe29a)}
-.ga-badge i{width:7px;height:7px;border-radius:50%;background:#0a7a5c;animation:gaDenyut 1.4s ease-in-out infinite}
-.ga-badge.mati{color:#cbd5e1;background:rgba(255,255,255,.1)}.ga-badge.mati i{background:#718096;animation:none}
-@keyframes gaDenyut{50%{opacity:.25;transform:scale(.75)}}
-.ga-ikon{width:72px;height:72px;margin:16px auto 4px;display:grid;place-items:center;font-size:36px;border-radius:50%;background:linear-gradient(145deg,rgba(255,226,154,.25),rgba(23,214,194,.12));border:1.5px solid rgba(245,196,81,.65);box-shadow:0 0 28px rgba(245,196,81,.3);animation:naik 3.5s ease-in-out infinite}
-.ga-hero h3{margin:12px 0 0;font-size:17px;color:#d6deeb}
-.ga-hadiah{margin:7px 0 0;font-family:Orbitron,sans-serif;font-size:23px;line-height:1.25;font-weight:900;background:linear-gradient(180deg,#fff3d0,#f5c451 58%,#c99322);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
-.ga-itung{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
-.ga-itung div{padding:10px 2px 8px;border-radius:14px;background:rgba(3,5,9,.55);border:1px solid rgba(245,196,81,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.ga-itung b{display:block;font-family:Orbitron,sans-serif;font-size:19px;color:#ffe29a;font-variant-numeric:tabular-nums}
-.ga-itung small{display:block;margin-top:3px;color:#8e9bb0;font-size:9px;font-weight:800;letter-spacing:1.2px}
-.ga-tutup{margin-top:10px;color:#8e9bb0;font-size:11.5px}
-.ga-chip{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.ga-chip span{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(180,195,220,.18);color:#cbd5e1;font-size:12px;font-weight:800}
-.ga-tiket{position:relative;margin-top:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;border-radius:18px;background:linear-gradient(100deg,rgba(6,59,54,.95),rgba(11,15,24,.96) 62%);border:1.5px dashed rgba(23,214,194,.65)}
-.ga-tiket:before,.ga-tiket:after{content:"";position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#05070b;transform:translateY(-50%)}
-.ga-tiket:before{left:-11px}.ga-tiket:after{right:-11px}
-.ga-tiket .no{font-family:Orbitron,sans-serif;font-size:22px;color:var(--teal)}
-.ga-tiket small{display:block;color:#718096;font-size:9.5px;font-weight:900;letter-spacing:1.6px}
-.ga-tiket b{display:block;margin-top:3px;font-size:14.5px}
-.ga-tiket p{margin:2px 0 0;color:#8e9bb0;font-size:12px}
-.ga-podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px;align-items:end;margin-top:6px}
-.ga-juara{text-align:center;padding:14px 6px 12px;border-radius:18px;background:rgba(11,15,24,.94);border:1px solid rgba(180,195,220,.18);min-width:0}
-.ga-juara .medali{font-size:28px}
-.ga-juara b{display:block;margin-top:6px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ga-juara small{display:block;margin-top:3px;color:#718096;font-size:10px;font-weight:900;letter-spacing:1px}
-.ga-juara.satu{padding:20px 6px 16px;border-color:rgba(245,196,81,.75);background:linear-gradient(165deg,rgba(58,42,5,.95),rgba(11,15,24,.97) 65%);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 26px rgba(245,196,81,.18)}
-.ga-juara.satu .medali{font-size:40px}.ga-juara.satu b{color:#ffe29a;font-size:14px}
-.ga-kosong{margin-top:16px;padding:34px 18px;text-align:center;color:var(--mut);font-size:13.5px;line-height:1.7}
+.ga-atas{display:flex;align-items:center;gap:12px}
+.ga-ikon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;color:var(--gold);background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.32)}
+.ga-ikon svg{width:20px;height:20px}
+.ga-judul{flex:1;min-width:0}
+.ga-judul small{display:block;color:#718096;font-size:9.5px;font-weight:800;letter-spacing:1.2px}
+.ga-judul h3{margin:3px 0 0;font-size:15.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
+.ga-status{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:1px;color:#0ecb81;background:rgba(14,203,129,.12);border:1px solid rgba(14,203,129,.3)}
+.ga-status i{width:6px;height:6px;border-radius:50%;background:#0ecb81;box-shadow:0 0 8px #0ecb81;animation:gaDenyut 1.6s ease-in-out infinite}
+.ga-status.mati{color:#8e9bb0;background:rgba(255,255,255,.05);border-color:rgba(180,195,220,.16)}
+.ga-status.mati i{background:#55657c;box-shadow:none;animation:none}
+@keyframes gaDenyut{50%{opacity:.3}}
+.ga-hadiah-isi{margin-top:18px}
+.ga-hadiah-isi small{display:block;color:#718096;font-size:9.5px;font-weight:800;letter-spacing:1.2px}
+.ga-hadiah{margin:5px 0 0;font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.5px;color:#ffe29a;overflow-wrap:anywhere}
+.ga-itung{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px}
+.ga-itung div{padding:10px 2px 8px;text-align:center;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(180,195,220,.12)}
+.ga-itung b{display:block;font-size:19px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.ga-itung small{display:block;margin-top:2px;color:#718096;font-size:8.5px;font-weight:800;letter-spacing:1.1px}
+.ga-tutup{margin-top:9px;color:#718096;font-size:11.5px;text-align:center}
+.ga-stat{display:grid;grid-template-columns:repeat(3,1fr);margin:16px -16px 0;border-top:1px solid rgba(255,255,255,.07)}
+.ga-stat div{padding:12px 14px 13px;min-width:0}
+.ga-stat div+div{border-left:1px solid rgba(255,255,255,.07)}
+.ga-stat small{display:block;color:#718096;font-size:9px;font-weight:800;letter-spacing:1px}
+.ga-stat b{display:block;margin-top:3px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ga-stat span{display:block;margin-top:1px;color:#718096;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ga-kosong{display:flex;align-items:center;gap:13px;margin-top:16px;padding:16px}
+.ga-kosong b{display:block;font-size:14.5px}
+.ga-kosong p{margin:3px 0 0;color:#718096;font-size:12.5px;line-height:1.5}
+.ga-tiket{display:flex;align-items:center;gap:13px;margin-top:12px;padding:14px 16px;border-color:rgba(23,214,194,.3)}
+.ga-centang{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;color:#04201c;background:var(--teal)}
+.ga-centang svg{width:18px;height:18px}
+.ga-tiket b{display:block;font-size:14.5px}
+.ga-tiket p{margin:2px 0 0;color:#718096;font-size:12px;line-height:1.5}
+.ga-menang .baris{padding:13px 15px}
+.ga-menang .satu{background:linear-gradient(90deg,rgba(245,196,81,.13),rgba(245,196,81,.02) 70%)}
+.ga-rank{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;color:#aeb9ca;background:rgba(255,255,255,.055);border:1px solid rgba(180,195,220,.18)}
+.ga-rank.r1{color:#171006;background:linear-gradient(145deg,#ffe29a,#f5c451 60%,#d9a62e);border-color:transparent;box-shadow:0 6px 16px rgba(245,196,81,.25)}
+.ga-rank.r2{color:#e8edf5;border-color:rgba(215,221,232,.45)}
+.ga-rank.r3{color:#e0a375;border-color:rgba(224,163,117,.4)}
+.ga-menang .piala{flex:none;color:var(--gold);display:grid;place-items:center}
+.ga-menang .piala svg{width:19px;height:19px}
+.ga-wallet{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px!important;white-space:normal!important;word-break:break-all;line-height:1.45}
+.ga-ava{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:900;color:var(--teal);background:rgba(23,214,194,.09);border:1px solid rgba(23,214,194,.22);text-transform:uppercase}
+.ga-nama{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ga-tag{padding:2px 7px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:.6px;color:#171006;background:linear-gradient(90deg,#f5c451,#ffe29a)}
+.ga-tag.merah{color:#f6465d;background:rgba(246,70,93,.13)}
 .ga-btn{width:100%;border:0;cursor:pointer;font-family:Inter}
 .ga-btn:disabled{opacity:.45;box-shadow:none;cursor:default}
-.ga-kecil{border:1px solid rgba(180,195,220,.25);background:transparent;color:#17d6c2;border-radius:99px;padding:6px 12px;font:800 11.5px Inter;cursor:pointer;flex:none}
-.ga-kecil.merah{color:#f6465d}
-.ga-form input{margin-top:9px}
-.ga-baris2{display:grid;grid-template-columns:1fr 1.4fr;gap:9px}
-.coret{opacity:.45;text-decoration:line-through}
+.ga-kecil{border:1px solid rgba(180,195,220,.2);background:transparent;color:#17d6c2;border-radius:999px;padding:7px 13px;font:800 11.5px Inter;cursor:pointer;flex:none}
+.ga-kecil.merah{color:#f6465d;border-color:rgba(246,70,93,.3)}
+.ga-kecil:disabled{opacity:.45}
+.ga-field{margin-top:13px}
+.ga-field label{display:block;margin:0 2px 6px;color:#718096;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.ga-field .fee-input{margin-top:0}
+.ga-baris2{display:grid;grid-template-columns:92px 1fr;gap:9px}
+.coret{opacity:.5}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -257,6 +278,7 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <a href="https://t.me/EARNOBROLAN"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Grup</a>
 <button data-go="market"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Market</button>
 <button data-go="panduan"><span class="bulat w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Panduan</button>
+<button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
 </div>
 
 <div class="label">Resmi</div>
@@ -365,8 +387,8 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <div class="fee-catatan">BSC • 1 akun • 1 wallet • FCFS<br><button id="fee-cek-lagi" type="button" style="margin-top:8px;border:1px solid rgba(180,195,220,.2);background:transparent;color:#17d6c2;border-radius:99px;padding:7px 16px;font:800 12px Inter;cursor:pointer">↻ Cek tugas lagi</button></div>
 </div>
 <div class="halaman" id="hal-giveaway">
-<header class="p-judul"><h1>Giveaway 🎁</h1><p>Join channel + grup, lalu ikut. 1 akun, 1 wallet.</p></header>
-<div id="ga-isi"><div class="panel ga-kosong">Mengambil giveaway…</div></div>
+<header class="p-judul"><h1>Giveaway</h1><p>Join channel + grup, lalu ikut. 1 akun, 1 wallet.</p></header>
+<div id="ga-isi"><div class="panel ga-kosong"><div><b>Mengambil giveaway…</b></div></div></div>
 <div class="fee-pesan" id="ga-pesan"></div>
 <div id="ga-admin"></div>
 </div>
@@ -555,6 +577,11 @@ const gaEl=id=>document.getElementById(id);
 const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks!=null)e.textContent=teks;return e;};
 const gaWaktu=ms=>new Date(ms).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB";
 let gaJalan=false,gaTimer=null;
+const gaSvgP={hadiah:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+ cek:'<path d="M20 6 9 17l-5-5"/>',
+ piala:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'};
+const gaIkon=(nama,cls)=>{const e=buat("span",cls||"ga-ikon");
+ e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+gaSvgP[nama]+"</svg>";return e;};
 async function gaKirim(path,body){
  const r=await fetch(FEE_API+path,{method:"POST",headers:feeHeaders(),body:JSON.stringify(body||{})});
  const d=await r.json().catch(()=>({}));
@@ -566,34 +593,41 @@ async function gaMuat(){
  if(gaJalan)return; gaJalan=true;
  let s;
  try{const r=await fetch(FEE_API+"/giveaway",{headers:feeHeaders(),cache:"no-store"});if(!r.ok)throw 0;s=await r.json();}
- catch(_){gaEl("ga-isi").replaceChildren(buat("div","panel ga-kosong","Server lagi tidak bisa dihubungi."));gaJalan=false;return;}
+ catch(_){gaEl("ga-isi").replaceChildren((()=>{const k=buat("div","panel ga-kosong"),d=buat("div");d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),buat("p",null,"Coba buka tab ini lagi sebentar."));k.append(gaIkon("hadiah"),d);return k;})());gaJalan=false;return;}
  gaJalan=false;
  const isi=gaEl("ga-isi"),g=s.giveaway; isi.replaceChildren(); gaEl("ga-pesan").textContent="";
  clearInterval(gaTimer);
  if(!g){
-  const k=buat("div","panel ga-kosong");k.append(buat("div","ga-ikon","🎁"),buat("b",null,"Belum ada giveaway"),
-   buat("p",null,"Tunggu pengumuman di channel ya."));isi.append(k);
+  const k=buat("div","panel ga-kosong"),d=buat("div");
+  d.append(buat("b",null,"Belum ada giveaway"),buat("p",null,"Tunggu pengumuman di channel ya."));
+  k.append(gaIkon("hadiah"),d);isi.append(k);
  }else{
   const k=buat("section","ga-hero");
-  const badge=buat("span","ga-badge"+(g.status==="open"?"":" mati"));
-  badge.append(buat("i"),document.createTextNode(g.status==="open"?"LIVE GIVEAWAY":
-    g.status==="drawn"?"SUDAH DIUNDI":"MENUNGGU UNDIAN"));
-  k.append(badge,buat("div","ga-ikon","🎁"),buat("h3",null,g.title),buat("p","ga-hadiah",g.prize));
+  const atas=buat("div","ga-atas"),judul=buat("div","ga-judul");
+  judul.append(buat("small",null,"GIVEAWAY"),buat("h3",null,g.title));
+  const status=buat("span","ga-status"+(g.status==="open"?"":" mati"));
+  status.append(buat("i"),document.createTextNode(g.status==="open"?"LIVE":
+    g.status==="drawn"?"SELESAI":"DITUTUP"));
+  atas.append(gaIkon("hadiah"),judul,status);
+  const hadiah=buat("div","ga-hadiah-isi");
+  hadiah.append(buat("small",null,"TOTAL HADIAH"),buat("p","ga-hadiah",g.prize));
+  k.append(atas,hadiah);
   if(g.status==="open"){
    const hitung=buat("div","ga-itung"),angka=[];
    ["HARI","JAM","MENIT","DETIK"].forEach(l=>{const d=buat("div"),b=buat("b",null,"00");
      angka.push(b);d.append(b,buat("small",null,l));hitung.append(d);});
-   k.append(hitung,buat("div","ga-tutup","Tutup "+gaWaktu(g.endsAt)));
+   k.append(hitung,buat("div","ga-tutup","Ditutup "+gaWaktu(g.endsAt)));
    const tick=()=>{let sisa=Math.max(0,g.endsAt-Date.now());
      if(!sisa){clearInterval(gaTimer);gaMuat();return;}
      const v=[Math.floor(sisa/86400000),Math.floor(sisa/3600000)%24,Math.floor(sisa/60000)%60,Math.floor(sisa/1000)%60];
      v.forEach((n,i)=>angka[i].textContent=String(n).padStart(2,"0"));};
    tick(); gaTimer=setInterval(tick,1000);
   }
-  const chip=buat("div","ga-chip");
-  chip.append(buat("span",null,`🏆 ${g.winnersCount} pemenang`),buat("span",null,`👥 ${g.participants} peserta`),
-   buat("span",null,"🛡️ 1 akun • 1 wallet"));
-  k.append(chip); isi.append(k);
+  const stat=buat("div","ga-stat");
+  [["PEMENANG",g.winnersCount,"orang"],["PESERTA",g.participants,"terdaftar"],["ATURAN","1 : 1","akun / wallet"]]
+   .forEach(([l,v,sub])=>{const d=buat("div");
+     d.append(buat("small",null,l),buat("b",null,String(v)),buat("span",null,sub));stat.append(d);});
+  k.append(stat); isi.append(k);
   if(g.status==="open"&&!s.joined){
    if(s.tasks){
     const lab=buat("div","label","Tugas");isi.append(lab);
@@ -609,38 +643,31 @@ async function gaMuat(){
    const inp=buat("input","fee-input");inp.placeholder="Alamat wallet BSC kamu (0x…)";
    inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;isi.append(inp);
    const tugas=s.tasks&&s.tasks.channel&&s.tasks.group;
-   const b=gaTombol(!s.tasks?"Buka dari bot Telegram":tugas?"Ikut Giveaway 🎁":"Selesaikan tugas dulu",
+   const b=gaTombol(!s.tasks?"Buka dari bot Telegram":tugas?"Ikut Giveaway":"Selesaikan tugas dulu",
      ()=>gaKirim("/giveaway/join",{wallet:inp.value.trim()}));
    b.disabled=!tugas; isi.append(b);
    const cek=buat("div","fee-catatan");
    const cb=buat("button","ga-kecil","↻ Cek tugas lagi");cb.onclick=gaMuat;cek.append(cb);isi.append(cek);
   }
   if(s.joined&&g.status!=="drawn"){
-   const t=buat("div","ga-tiket"),d=buat("div");
-   d.append(buat("small",null,"TIKET KAMU"),buat("b",null,"✓ Terdaftar"),
+   const t=buat("div","panel ga-tiket"),d=buat("div");
+   d.append(buat("b",null,"Kamu terdaftar"),
     buat("p",null,"Tiket sah selama tetap di channel + grup. Semoga beruntung!"));
-   t.append(buat("span","no","🎟️"),d); isi.append(t);
+   t.append(gaIkon("cek","ga-centang"),d); isi.append(t);
   }
   if(g.winners&&g.winners.length){
    isi.append(buat("div","label","Pemenang"));
    const nama=w=>w.username?"@"+w.username:(w.firstName||"Peserta");
-   const podium=buat("div","ga-podium");
-   [g.winners[1],g.winners[0],g.winners[2]].forEach(w=>{
-     if(!w){podium.append(buat("div"));return;}
-     const c=buat("div","ga-juara"+(w.rank===1?" satu":""));
-     c.append(buat("div","medali",["🏆","🥈","🥉"][w.rank-1]),buat("b",null,nama(w)),
-      buat("small",null,"JUARA "+w.rank));podium.append(c);});
-   isi.append(podium);
-   const sisa=s.isAdmin?g.winners:g.winners.slice(3);
-   if(sisa.length){
-    const panel=buat("section","panel daftar");panel.style.marginTop="10px";
-    sisa.forEach(w=>{
-      const r=buat("div","baris");const d=buat("div");
-      d.append(buat("b",null,`${w.rank}. ${nama(w)}`));
-      if(w.wallet)d.append(buat("small",null,w.wallet));
-      r.append(buat("span","kotak w-gold","🏆"),d);panel.append(r);});
-    isi.append(panel);
-   }
+   const panel=buat("section","panel daftar ga-menang");
+   g.winners.forEach(w=>{
+     const r=buat("div","baris"+(w.rank===1?" satu":"")),d=buat("div");
+     d.append(buat("b",null,nama(w)));
+     if(w.wallet)d.append(buat("small","ga-wallet",w.wallet));
+     else d.append(buat("small",null,"Juara "+w.rank));
+     r.append(buat("span","ga-rank"+(w.rank<=3?" r"+w.rank:""),String(w.rank)),d);
+     if(w.rank===1)r.append(gaIkon("piala","piala"));
+     panel.append(r);});
+   isi.append(panel);
    isi.append(buat("div","fee-catatan","Hadiah dikirim manual oleh admin @Ohsit1."));
   }
  }
@@ -655,11 +682,14 @@ function gaAdmin(s){
  if(g&&g.entries&&g.entries.length){
   const panel=buat("section","panel daftar");
   g.entries.forEach(e=>{
-    const r=buat("div","baris");const d=buat("div",e.disqualified?"coret":null);
-    d.append(buat("b",null,(e.username?"@"+e.username:(e.firstName||e.telegramId))+(e.winnerRank?" 🏆"+e.winnerRank:"")),
-             buat("small",null,e.wallet));
-    r.append(d);
-    if(g.status!=="drawn")r.append(gaTombol(e.disqualified?"Balikin":"Diskualifikasi",
+    const nama=e.username?"@"+e.username:(e.firstName||e.telegramId);
+    const r=buat("div","baris"),d=buat("div",e.disqualified?"coret":null);
+    const barisNama=buat("div","ga-nama");barisNama.append(buat("b",null,nama));
+    if(e.winnerRank)barisNama.append(buat("span","ga-tag","JUARA "+e.winnerRank));
+    if(e.disqualified)barisNama.append(buat("span","ga-tag merah","DICORET"));
+    d.append(barisNama,buat("small","ga-wallet",e.wallet));
+    r.append(buat("span","ga-ava",(e.username||e.firstName||"?").slice(0,1)),d);
+    if(g.status!=="drawn")r.append(gaTombol(e.disqualified?"Balikin":"Coret",
       ()=>gaKirim("/giveaway/admin/disqualify",{telegramId:e.telegramId,disqualified:!e.disqualified}),
       "ga-kecil"+(e.disqualified?"":" merah")));
     panel.append(r);});
@@ -667,19 +697,20 @@ function gaAdmin(s){
  }
  if(g&&g.status==="open")box.append(gaTombol("Tutup giveaway",()=>gaKirim("/giveaway/admin/close")));
  if(g&&(g.status==="closed"||g.status==="ended")&&g.participants>0)
-  box.append(gaTombol("🎲 Undi pemenang sekarang",()=>gaKirim("/giveaway/admin/draw")));
+  box.append(gaTombol("Undi pemenang sekarang",()=>gaKirim("/giveaway/admin/draw")));
  if(!g||g.status==="drawn"||(g.status!=="open"&&g.participants===0)){
-  const f=buat("section","panel ga-kartu ga-form");
+  const f=buat("section","panel ga-kartu");
   f.append(buat("h3",null,"Buat giveaway"));
-  const judul=buat("input","fee-input");judul.placeholder="Judul, contoh: GA Perdana";
-  const hadiah=buat("input","fee-input");hadiah.placeholder="Hadiah, contoh: 0.001 BNB buat 3 orang";
-  const jumlah=buat("input","fee-input");jumlah.type="number";jumlah.min=1;jumlah.max=50;jumlah.value=3;jumlah.placeholder="Pemenang";
+  const kolom=(label,inp)=>{const d=buat("div","ga-field");d.append(buat("label",null,label),inp);return d;};
+  const judul=buat("input","fee-input");judul.placeholder="Contoh: GA Perdana";
+  const hadiah=buat("input","fee-input");hadiah.placeholder="Contoh: 0.001 BNB buat 3 orang";
+  const jumlah=buat("input","fee-input");jumlah.type="number";jumlah.min=1;jumlah.max=50;jumlah.value=3;
   const selesai=buat("input","fee-input");selesai.type="datetime-local";
   const besok=new Date(Date.now()+86400000);besok.setMinutes(besok.getMinutes()-besok.getTimezoneOffset());
   selesai.value=besok.toISOString().slice(0,16);
-  const baris=buat("div","ga-baris2");baris.append(jumlah,selesai);
-  f.append(judul,hadiah,baris,
-   gaTombol("Buka giveaway 🎁",()=>gaKirim("/giveaway/admin/create",
+  const baris=buat("div","ga-baris2");baris.append(kolom("Pemenang",jumlah),kolom("Selesai",selesai));
+  f.append(kolom("Judul",judul),kolom("Hadiah",hadiah),baris,
+   gaTombol("Buka giveaway",()=>gaKirim("/giveaway/admin/create",
      {title:judul.value,prize:hadiah.value,winnersCount:+jumlah.value,endsAt:new Date(selesai.value).getTime()})));
   box.append(f);
  }
