@@ -47,7 +47,7 @@ a.card:active{transform:scale(.97)}
 .code button{border:0;border-radius:12px;padding:0 16px;font-weight:800;background:var(--gold)}
 .box{padding:17px;margin-bottom:10px}.box b{color:#fff}
 details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:pointer}details p{color:var(--mut);font-size:13px;line-height:1.65}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(480px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);padding:8px;border-radius:22px;background:rgba(8,12,20,.9);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 45px rgba(0,0,0,.6)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(480px,calc(100% - 24px));display:grid;grid-template-columns:repeat(6,1fr);padding:8px;border-radius:22px;background:rgba(8,12,20,.9);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 45px rgba(0,0,0,.6)}
 .nav a{color:#cbd5e1;text-decoration:none;text-align:center;font-size:10px;font-weight:700}.nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 .foot{text-align:center;color:#66758c;font-size:12px;margin-top:26px;line-height:1.7}
 
@@ -61,7 +61,7 @@ details{padding:15px 17px;margin-bottom:9px}summary{font-weight:700;cursor:point
 
 .halaman{display:none}.halaman.aktif{display:block;animation:muncul .25s ease}
 @keyframes muncul{from{opacity:0;transform:translateY(8px)}}
-.nav button{background:none;border:0;color:#cbd5e1;font:700 9.5px Inter;min-width:0;cursor:pointer;padding:6px 0;border-radius:14px}
+.nav button{background:none;border:0;color:#cbd5e1;font:700 9px Inter;min-width:0;cursor:pointer;padding:6px 0;border-radius:14px}
 .nav button i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
 .nav button.aktif{color:#171006;background:linear-gradient(90deg,#f5c451,#ffe29a)}
 
@@ -191,6 +191,21 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 .fee-pesan a{color:#17d6c2;font-weight:800}
 .fee-pesan.gagal{color:#f6465d}
 .fee-catatan{margin-top:14px;text-align:center;color:#66758c;font-size:11.5px}
+/* Giveaway */
+#hal-giveaway{padding-top:6px}
+.ga-kartu{margin-top:16px;padding:18px}
+.ga-kartu h3{margin:0;font-size:18px}
+.ga-hadiah{margin:6px 0 0;color:var(--gold);font-weight:800;font-size:16px}
+.ga-info{margin-top:12px;color:#aeb9ca;font-size:13px;line-height:1.8}
+.ga-kosong{margin-top:16px;padding:30px 18px;text-align:center;color:var(--mut);font-size:13.5px;line-height:1.7}
+.ga-kosong div{font-size:36px;margin-bottom:8px}
+.ga-btn{width:100%;border:0;cursor:pointer;font-family:Inter}
+.ga-btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.ga-kecil{border:1px solid rgba(180,195,220,.25);background:transparent;color:#17d6c2;border-radius:99px;padding:6px 12px;font:800 11.5px Inter;cursor:pointer;flex:none}
+.ga-kecil.merah{color:#f6465d}
+.ga-form input{margin-top:9px}
+.ga-baris2{display:grid;grid-template-columns:1fr 1.4fr;gap:9px}
+.coret{opacity:.45;text-decoration:line-through}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -321,6 +336,12 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <div class="fee-pesan" id="fee-pesan"></div>
 <div class="fee-catatan">BSC • 1 akun • 1 wallet • FCFS<br><button id="fee-cek-lagi" type="button" style="margin-top:8px;border:1px solid rgba(180,195,220,.2);background:transparent;color:#17d6c2;border-radius:99px;padding:7px 16px;font:800 12px Inter;cursor:pointer">↻ Cek tugas lagi</button></div>
 </div>
+<div class="halaman" id="hal-giveaway">
+<header class="p-judul"><h1>Giveaway 🎁</h1><p>Join channel + grup, lalu ikut. 1 akun, 1 wallet.</p></header>
+<div id="ga-isi"><div class="panel ga-kosong">Mengambil giveaway…</div></div>
+<div class="fee-pesan" id="ga-pesan"></div>
+<div id="ga-admin"></div>
+</div>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
 <img src="logo.jpg" alt="Pencari Airdrop">
@@ -349,6 +370,7 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 <button class="aktif" data-hal="channel"><i>🪂</i>Channel</button>
 <button data-hal="market"><i>📊</i>Market</button>
 <button data-hal="fee"><i>⛽</i>Fee</button>
+<button data-hal="giveaway"><i>🎁</i>Giveaway</button>
 <button data-hal="panduan"><i>🛡️</i>Panduan</button>
 <button data-hal="admin"><i>🎧</i>Bantuan</button></nav>
 <script>
@@ -442,7 +464,7 @@ function bukaTab(nama){
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal===nama));
  document.getElementById("hal-"+nama).classList.add("aktif");
- window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat();
+ window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat(); if(nama==="giveaway") gaMuat();
 }
 function pasangGo(){document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>bukaTab(b.dataset.go));}
 pasangGo();
@@ -495,4 +517,108 @@ feeEl("fee-cek-lagi").onclick=()=>feeMuat();
 setInterval(()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();},4000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&feeEl("hal-fee").classList.contains("aktif"))feeMuat();});
 window.addEventListener("focus",()=>{if(feeEl("hal-fee").classList.contains("aktif")&&!feeTugasBeres)feeMuat();});
+
+/* Giveaway: 1 akun + 1 wallet, admin @Ohsit1 yang buat/tutup/undi. */
+const gaEl=id=>document.getElementById(id);
+const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks!=null)e.textContent=teks;return e;};
+const gaWaktu=ms=>new Date(ms).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB";
+let gaJalan=false;
+async function gaKirim(path,body){
+ const r=await fetch(FEE_API+path,{method:"POST",headers:feeHeaders(),body:JSON.stringify(body||{})});
+ const d=await r.json().catch(()=>({}));
+ if(d.error){const p=gaEl("ga-pesan");p.className="fee-pesan gagal";p.textContent=d.error;}
+ return d;
+}
+function gaTombol(teks,fn,cls){const b=buat("button",cls||"home-cta ga-btn",teks);b.onclick=async()=>{b.disabled=true;await fn();gaMuat();};return b;}
+async function gaMuat(){
+ if(gaJalan)return; gaJalan=true;
+ let s;
+ try{const r=await fetch(FEE_API+"/giveaway",{headers:feeHeaders()});if(!r.ok)throw 0;s=await r.json();}
+ catch(_){gaEl("ga-isi").replaceChildren(buat("div","panel ga-kosong","Server lagi tidak bisa dihubungi."));gaJalan=false;return;}
+ gaJalan=false;
+ const isi=gaEl("ga-isi"),g=s.giveaway; isi.replaceChildren(); gaEl("ga-pesan").textContent="";
+ if(!g){
+  const k=buat("div","panel ga-kosong");k.append(buat("div",null,"🎁"),buat("b",null,"Belum ada giveaway"),
+   buat("p",null,"Tunggu pengumuman di channel ya."));isi.append(k);
+ }else{
+  const k=buat("section","panel ga-kartu");
+  k.append(buat("h3",null,g.title),buat("p","ga-hadiah","🎁 "+g.prize));
+  const info=buat("div","ga-info");
+  info.append(buat("div",null,`🏆 ${g.winnersCount} pemenang • 👥 ${g.participants} peserta`),
+   buat("div",null,g.status==="open"?"⏰ Tutup "+gaWaktu(g.endsAt):
+     g.status==="drawn"?"✅ Sudah diundi":"🔒 Ditutup, menunggu undian"));
+  k.append(info); isi.append(k);
+  if(g.status==="open"&&!s.joined){
+   if(s.tasks){
+    const lab=buat("div","label","Tugas");isi.append(lab);
+    const panel=buat("section","panel daftar fee-tugas");
+    [["channel","Join channel","@Pencariairdrop6","https://t.me/Pencariairdrop6"],
+     ["group","Join grup","EARN OBROLAN","https://t.me/EARNOBROLAN"]].forEach(([key,judul,sub,url],i)=>{
+      const a=buat("a","baris");a.href=url;
+      const cek=buat("span","cek"+(s.tasks[key]?" ok":""),s.tasks[key]?"✓":String(i+1));
+      const d=buat("div");d.append(buat("b",null,judul),buat("small",null,sub));
+      a.append(cek,d,buat("span","panah","›"));panel.append(a);});
+    isi.append(panel);
+   }
+   const inp=buat("input","fee-input");inp.placeholder="Alamat wallet BSC kamu (0x…)";
+   inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;isi.append(inp);
+   const tugas=s.tasks&&s.tasks.channel&&s.tasks.group;
+   const b=gaTombol(!s.tasks?"Buka dari bot Telegram":tugas?"Ikut Giveaway 🎁":"Selesaikan tugas dulu",
+     ()=>gaKirim("/giveaway/join",{wallet:inp.value.trim()}));
+   b.disabled=!tugas; isi.append(b);
+   const cek=buat("div","fee-catatan");
+   const cb=buat("button","ga-kecil","↻ Cek tugas lagi");cb.onclick=gaMuat;cek.append(cb);isi.append(cek);
+  }
+  if(s.joined&&g.status!=="drawn") isi.append(buat("div","fee-pesan","✓ Kamu sudah ikut. Semoga beruntung!"));
+  if(g.winners&&g.winners.length){
+   isi.append(buat("div","label","Pemenang"));
+   const panel=buat("section","panel daftar");
+   g.winners.forEach(w=>{
+     const r=buat("div","baris");const d=buat("div");
+     d.append(buat("b",null,`${w.rank}. ${w.username?"@"+w.username:(w.firstName||"Peserta")}`));
+     if(w.wallet)d.append(buat("small",null,w.wallet));
+     r.append(buat("span","kotak w-gold","🏆"),d);panel.append(r);});
+   isi.append(panel);
+   isi.append(buat("div","fee-catatan","Hadiah dikirim manual oleh admin @Ohsit1."));
+  }
+ }
+ gaAdmin(s);
+}
+function gaAdmin(s){
+ const box=gaEl("ga-admin"); box.replaceChildren();
+ if(!s.isAdmin)return;
+ const g=s.giveaway;
+ box.append(buat("div","label","Admin"));
+ if(g&&g.entries&&g.entries.length){
+  const panel=buat("section","panel daftar");
+  g.entries.forEach(e=>{
+    const r=buat("div","baris");const d=buat("div",e.disqualified?"coret":null);
+    d.append(buat("b",null,(e.username?"@"+e.username:(e.firstName||e.telegramId))+(e.winnerRank?" 🏆"+e.winnerRank:"")),
+             buat("small",null,e.wallet));
+    r.append(d);
+    if(g.status!=="drawn")r.append(gaTombol(e.disqualified?"Balikin":"Diskualifikasi",
+      ()=>gaKirim("/giveaway/admin/disqualify",{telegramId:e.telegramId,disqualified:!e.disqualified}),
+      "ga-kecil"+(e.disqualified?"":" merah")));
+    panel.append(r);});
+  box.append(panel);
+ }
+ if(g&&g.status==="open")box.append(gaTombol("Tutup giveaway",()=>gaKirim("/giveaway/admin/close")));
+ if(g&&(g.status==="closed"||g.status==="ended")&&g.participants>0)
+  box.append(gaTombol("🎲 Undi pemenang sekarang",()=>gaKirim("/giveaway/admin/draw")));
+ if(!g||g.status==="drawn"||(g.status!=="open"&&g.participants===0)){
+  const f=buat("section","panel ga-kartu ga-form");
+  f.append(buat("h3",null,"Buat giveaway"));
+  const judul=buat("input","fee-input");judul.placeholder="Judul, contoh: GA Perdana";
+  const hadiah=buat("input","fee-input");hadiah.placeholder="Hadiah, contoh: 0.001 BNB buat 3 orang";
+  const jumlah=buat("input","fee-input");jumlah.type="number";jumlah.min=1;jumlah.max=50;jumlah.value=3;jumlah.placeholder="Pemenang";
+  const selesai=buat("input","fee-input");selesai.type="datetime-local";
+  const besok=new Date(Date.now()+86400000);besok.setMinutes(besok.getMinutes()-besok.getTimezoneOffset());
+  selesai.value=besok.toISOString().slice(0,16);
+  const baris=buat("div","ga-baris2");baris.append(jumlah,selesai);
+  f.append(judul,hadiah,baris,
+   gaTombol("Buka giveaway 🎁",()=>gaKirim("/giveaway/admin/create",
+     {title:judul.value,prize:hadiah.value,winnersCount:+jumlah.value,endsAt:new Date(selesai.value).getTime()})));
+  box.append(f);
+ }
+}
 </script></body></html>
