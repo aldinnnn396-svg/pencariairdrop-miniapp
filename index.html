@@ -1157,8 +1157,8 @@ async function udMuat(){
   const rf=buat("section","panel tk-kartu");
   {
    const kuota=s.budgetRemaining??50000;
-   rf.append(buat("p","tk-isi-teks",kuota<5000?"Kuota hadiah sudah habis. Tunggu ronde berikutnya ya.":
-     "Kuota tersisa Rp"+kuota.toLocaleString("id-ID")+". 5 teman valid = Rp5.000."));
+   rf.append(buat("p","tk-isi-teks",kuota<5000?"Redeem lagi ditutup. Tunggu ronde berikutnya ya.":
+     "5 teman valid = Rp5.000."));
    const nominal=buat("select","fee-input");
    for(let n=1000;n<=Math.max(1000,s.points);n+=1000){const o=buat("option",null,
      n.toLocaleString("id-ID")+" poin = Rp"+(n/1000*5000).toLocaleString("id-ID"));o.value=n;nominal.append(o);}
@@ -1169,7 +1169,7 @@ async function udMuat(){
    tujuan.placeholder="Nomor e-wallet / alamat wallet / UID kamu";
    tujuan.autocomplete="off";
    const pesan=buat("div","fee-pesan");
-   const kirim=buat("button","home-cta ga-btn",kuota<5000?"Kuota habis":s.points>=1000?"Redeem sekarang":"Poin belum cukup");
+   const kirim=buat("button","home-cta ga-btn",kuota<5000?"Redeem ditutup":s.points>=1000?"Redeem sekarang":"Poin belum cukup");
    kirim.disabled=s.points<1000||kuota<5000;
    kirim.onclick=async()=>{kirim.disabled=true;pesan.textContent="";
     try{const r=await fetch(FEE_API+"/invite/redeem",{method:"POST",headers:feeHeaders(),
