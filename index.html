@@ -134,9 +134,9 @@ details b{color:#fff}.details-awas{border-color:rgba(246,70,93,.45)}
 .home-cta{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;margin-top:14px;border-radius:15px;text-decoration:none;color:#171006;font-weight:800;font-size:15px;background:linear-gradient(90deg,#d9a62e,#f5c451 48%,#ffe29a);box-shadow:0 10px 26px rgba(245,196,81,.22)}
 .home-cta svg{width:18px;height:18px}
 .home-cta:active,.cepat a:active,.cepat button:active{transform:scale(.98)}
-.cepat{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:20px 0 4px}
-.cepat a,.cepat button{background:none;border:0;padding:0;cursor:pointer;text-decoration:none;color:#cbd5e1;font:700 11px Inter;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
-.cepat .bulat{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(17,24,39,.94);border:1px solid rgba(180,195,220,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.28)}
+.cepat{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:20px 0 4px}
+.cepat a,.cepat button{background:none;border:0;padding:0;cursor:pointer;text-decoration:none;color:#cbd5e1;font:700 10px Inter;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+.cepat .bulat{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:rgba(17,24,39,.94);border:1px solid rgba(180,195,220,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.28)}
 .cepat svg{width:21px;height:21px}
 .cepat .bulat.ga-cepat{color:var(--gold);background:rgba(245,196,81,.1);border-color:rgba(245,196,81,.38)}
 .w-biru{color:#4db8e8}.w-teal{color:var(--teal)}.w-gold{color:var(--gold)}.w-silver{color:var(--silver)}
@@ -290,28 +290,37 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 .ga-hapus-baris .fee-catatan{margin-top:0;text-align:left}
 .ga-hapus{width:100%;height:48px;margin-top:12px;border-radius:14px;border:1px solid rgba(246,70,93,.4);background:rgba(246,70,93,.08);color:#f6465d;font:800 13.5px Inter;cursor:pointer}
 .ga-hapus:disabled{opacity:.45}
-/* Member Teraktif — section utama di home + detail */
-.lb-label{display:flex;align-items:baseline;justify-content:space-between}
-.lb-label button{background:none;border:0;padding:0;color:var(--teal);font:800 12px Inter;letter-spacing:0;text-transform:none;cursor:pointer}
-.lb-home{overflow:hidden;cursor:pointer;border-color:rgba(245,196,81,.28)}
-.lb-home:active{transform:scale(.995)}
+/* Member Teraktif — ikon saja di home, podium di halamannya sendiri */
+.cepat .bulat.lb-cepat{color:#171006;background:linear-gradient(145deg,#ffe29a,#f5c451 60%,#d9a62e);border-color:transparent;box-shadow:0 8px 18px rgba(245,196,81,.28)}
+#hal-aktif{padding-top:6px}
+.lb-bulan{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:1.2px;color:#ffe29a;background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.35);text-transform:uppercase}
+.lb-podium{position:relative;margin-top:14px;padding:22px 14px 0;overflow:hidden;border-color:rgba(245,196,81,.38);background:radial-gradient(120% 90% at 50% 0%,rgba(245,196,81,.2),rgba(245,196,81,0) 55%),linear-gradient(180deg,rgba(28,24,14,.96),rgba(11,15,24,.96))}
+.lb-juara{text-align:center}
+.lb-juara .piala{width:30px;height:30px;margin:0 auto 8px;color:#f5c451;display:block}
+.lb-juara .piala svg{width:30px;height:30px}
+.lb-ava{width:62px;height:62px;margin:0 auto;display:grid;place-items:center;border-radius:50%;font-size:24px;font-weight:900;color:#171006;background:linear-gradient(145deg,#fff0bd,#f5c451 60%,#d9a62e);box-shadow:0 10px 26px rgba(245,196,81,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.lb-juara b{display:block;margin-top:10px;font-size:18px;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-juara small{display:block;margin-top:3px;color:#c9a94e;font-size:10px;font-weight:900;letter-spacing:1.6px}
+.lb-juara .lb-angka{margin-top:8px;font-size:26px;font-weight:900;color:#ffe29a;font-variant-numeric:tabular-nums}
+.lb-juara .lb-angka span{font-size:11px;letter-spacing:1.2px;color:#8e9bb0;margin-left:5px}
+.lb-dua{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.lb-kartu{padding:13px 10px;text-align:center;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid rgba(180,195,220,.16);min-width:0}
+.lb-kartu .lb-ava{width:42px;height:42px;font-size:17px;color:#e8edf5;background:linear-gradient(145deg,#39445a,#1c2434);box-shadow:none;border:1px solid rgba(215,221,232,.4)}
+.lb-kartu.tiga .lb-ava{color:#e8b98a;border-color:rgba(224,163,117,.45)}
+.lb-kartu b{display:block;margin-top:8px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-kartu small{display:block;margin-top:2px;color:#718096;font-size:9.5px;font-weight:900;letter-spacing:1.2px}
+.lb-kartu .lb-angka{margin-top:5px;font-size:16px;font-weight:900;color:#ffe29a;font-variant-numeric:tabular-nums}
+.lb-kartu .lb-angka span{font-size:9px;letter-spacing:1px;color:#718096;margin-left:3px}
+.lb-saya{display:flex;align-items:center;gap:10px;margin:16px -14px 0;padding:12px 16px;border-top:1px solid rgba(23,214,194,.2);background:rgba(23,214,194,.07);font-size:12.5px;color:#aeb9ca}
+.lb-saya b{color:var(--teal)}
+.lb-saya span{margin-left:auto;font-weight:900;color:#ffe29a;font-variant-numeric:tabular-nums}
+.lb-daftar{margin-top:12px;overflow:hidden}
+.lb-daftar .aku{background:rgba(23,214,194,.07)}
 .lb-poin{flex:none;text-align:right}
 .lb-poin b{display:block;font-size:15px;color:#ffe29a;font-variant-numeric:tabular-nums}
 .lb-poin small{display:block;color:#718096;font-size:9px;font-weight:800;letter-spacing:1px}
-.lb-saya{display:flex;align-items:center;gap:10px;padding:11px 15px;border-top:1px solid rgba(23,214,194,.18);background:rgba(23,214,194,.06);font-size:12.5px;color:#aeb9ca}
-.lb-saya b{color:var(--teal)}
-.lb-saya span{margin-left:auto;font-weight:800;color:#ffe29a;font-variant-numeric:tabular-nums}
-#hal-aktif{padding-top:6px}
-.lb-tabs{display:flex;gap:6px;margin-top:16px;padding:5px;border-radius:13px;background:rgba(11,15,24,.94);border:1px solid rgba(180,195,220,.15)}
-.lb-tabs button{flex:1;border:0;cursor:pointer;padding:10px 2px;border-radius:9px;background:transparent;color:#8e9bb0;font:800 12.5px Inter}
-.lb-tabs button.aktif{background:linear-gradient(90deg,#f5c451,#ffe29a);color:#171006}
-.lb-daftar{margin-top:12px;overflow:hidden}
-.lb-daftar .satu{background:linear-gradient(90deg,rgba(245,196,81,.13),rgba(245,196,81,.02) 70%)}
-.lb-daftar .aku{background:rgba(23,214,194,.07)}
-.lb-cara{margin-top:12px;padding:6px 16px}
-.lb-cara div{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:13px;color:#aeb9ca}
-.lb-cara div+div{border-top:1px solid rgba(255,255,255,.06)}
-.lb-cara b{margin-left:auto;color:#ffe29a;font-size:13px;white-space:nowrap}
+.lb-bar{height:4px;margin-top:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.lb-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#17d6c2,#f5c451)}
 </style></head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
@@ -336,13 +345,10 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 <button data-go="market"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Market</button>
 <button data-go="panduan"><span class="bulat w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Panduan</button>
 <button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
+<button data-go="aktif"><span class="bulat lb-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>Teraktif</button>
 </div>
 
 
-<div class="label lb-label">Member Teraktif<button data-go="aktif">Lihat semua ›</button></div>
-<section class="panel lb-home" id="lb-home" data-go="aktif" aria-label="Member teraktif">
-<div class="baris"><div><b>Memuat peringkat…</b><small>Chat grup • Giveaway • Fee Gratis</small></div></div>
-</section>
 
 <div class="label">Resmi</div>
 <section class="panel daftar">
@@ -458,12 +464,10 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 </div>
 <div class="halaman" id="hal-aktif">
 <button class="ga-kembali" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
-<header class="p-judul"><h1>Member Teraktif</h1><p>Yang paling hidup di grup dan bot. Spam nggak dihitung.</p></header>
-<div class="lb-tabs"><button class="aktif" data-lb="minggu">Minggu ini</button><button data-lb="semua">Semua waktu</button></div>
+<header class="p-judul"><h1>Member Teraktif</h1><p>Paling rajin chat di EARN OBROLAN bulan ini. Spam nggak dihitung.</p></header>
+<div class="lb-bulan" id="lb-bulan">Bulan ini</div>
 <div id="lb-isi"></div>
-<div class="label">Cara dapat poin</div>
-<section class="panel lb-cara" id="lb-cara"></section>
-<p class="fee-catatan">Chat grup dihitung mulai 12 Des 2026. Giveaway dan Fee Gratis dari sebelumnya ikut kehitung.</p>
+<p class="fee-catatan">Cuma chat di grup EARN OBROLAN yang dihitung. Spam, ulangan, dan perintah nggak masuk. Peringkat reset tiap tanggal 1. Pencatatan mulai 12 Des 2026 pukul 11.35 WIB, chat sebelumnya nggak bisa ditarik Telegram.</p>
 </div>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
@@ -994,73 +998,66 @@ function gaForm(s,daftar,box){
  if(m){gaPilih=m[0];bukaTab("giveaway");}}
 /* Data sudah diambil dari <head>; render sekarang juga. */
 gaMuat(); /* fetch-nya sudah jalan dari <head> */
-/* Member Teraktif: section utama di home (top 3), detail top 20.
-   Diambil SETELAH giveaway (jeda kecil) biar tidak berebut jaringan;
-   cache HP bikin buka berikutnya langsung tampil. Nama member selalu
-   lewat textContent, tidak pernah innerHTML. */
-let lbData=null,lbPeriode="minggu",lbJalan=false;
-const lbKunci=()=>"lb-cache-v1:"+gaAkun();
+/* Member Teraktif: ikon saja di home, podium + top 20 di halamannya
+   sendiri. Cuma chat grup bulan berjalan. Nama member selalu lewat
+   textContent, tidak pernah innerHTML. */
+let lbData=null,lbJalan=false;
+const lbKunci=()=>"lb-cache-v2:"+gaAkun();
 const lbNama=r=>r.username?"@"+r.username:(r.firstName||"Member");
-function lbRingkas(r){
- const a=[];
- if(r.chat)a.push(r.chat+" chat");
- if(r.giveaway)a.push(r.giveaway+" giveaway");
- if(r.fee)a.push(r.fee+"× fee");
- if(r.creator)a.push(r.creator+" giveaway dibuat");
- if(!a.length&&r.openDays)a.push("aktif "+r.openDays+" hari");
- return a.join(" • ")||"member aktif";
-}
-function lbBaris(r){
- const row=buat("div","baris"+(r.rank===1?" satu":"")+(r.me?" aku":""));
+const lbAva=r=>buat("span","lb-ava",(r.firstName||r.username||"M").trim().charAt(0).toUpperCase()||"M");
+function lbAngka(r){const d=buat("div","lb-angka");
+ d.append(document.createTextNode(String(r.chat)),buat("span",null,"CHAT"));return d;}
+function lbBaris(r,maks){
+ const row=buat("div","baris"+(r.me?" aku":""));
  const d=buat("div"),nm=buat("div","ga-nama");
  nm.append(buat("b",null,lbNama(r)));
  if(r.me)nm.append(buat("span","ga-tag","KAMU"));
- d.append(nm,buat("small",null,lbRingkas(r)));
+ d.append(nm,buat("small",null,r.hariAktif+" hari aktif bulan ini"));
+ const bar=buat("div","lb-bar"),i=buat("i");
+ i.style.width=Math.max(4,Math.round(100*r.chat/(maks||1)))+"%";bar.append(i);d.append(bar);
  const poin=buat("div","lb-poin");
- poin.append(buat("b",null,String(r.points)),buat("small",null,"POIN"));
+ poin.append(buat("b",null,String(r.chat)),buat("small",null,"CHAT"));
  row.append(buat("span","ga-rank"+(r.rank<=3?" r"+r.rank:""),String(r.rank)),d,poin);
  return row;
 }
 function lbRender(){
  if(!lbData)return;
- const minggu=lbData.minggu.top.length?lbData.minggu:lbData.semua;
- const home=gaEl("lb-home");home.replaceChildren();
- if(minggu.top.length)minggu.top.slice(0,3).forEach(r=>home.append(lbBaris(r)));
- else{const d=buat("div");d.append(buat("b",null,"Belum ada peringkat"),
-   buat("small",null,"Chat di grup, ikut giveaway, klaim fee — poinmu masuk sini."));
-  const r=buat("div","baris");r.append(d);home.append(r);}
- if(minggu.me){const saya=buat("div","lb-saya");
-  saya.append(document.createTextNode("Posisi kamu "),buat("b",null,"#"+minggu.me.rank),
-   buat("span",null,minggu.me.points+" poin"));home.append(saya);}
- const p=lbData[lbPeriode],isi=gaEl("lb-isi");isi.replaceChildren();
- if(p.top.length){const panel=buat("section","panel lb-daftar");
-  p.top.forEach(r=>panel.append(lbBaris(r)));isi.append(panel);
-  if(p.me&&p.me.rank>20){const panel2=buat("section","panel lb-daftar");
-   panel2.append(lbBaris(p.me));isi.append(panel2);}}
- else{const d=buat("div");d.append(buat("b",null,"Belum ada yang dapat poin"),
-   buat("p",null,"Mulai dari chat di EARN OBROLAN ya."));
-  const box=buat("div","panel ga-kosong");box.append(gaIkon("piala"),d);isi.append(box);}
- const q=lbData.points||{chat:1,chatMaksHari:15,giveaway:10,fee:10,creator:50,open:2};
- const cara=gaEl("lb-cara");cara.replaceChildren();
- [["Chat di grup EARN OBROLAN",q.chat+" poin · maks "+q.chatMaksHari+"/hari"],
-  ["Ikut giveaway",q.giveaway+" poin"],
-  ["Klaim Fee Gratis",q.fee+" poin"],
-  ["Giveaway kamu disetujui & tayang",q.creator+" poin"],
-  ["Buka Mini App",q.open+" poin · 1×/hari"]].forEach(([a,b])=>{
-   const r=buat("div");r.append(document.createTextNode(a),buat("b",null,b));cara.append(r);});
+ gaEl("lb-bulan").textContent=lbData.periode||"Bulan ini";
+ const p=lbData.bulan,isi=gaEl("lb-isi");isi.replaceChildren();
+ if(!p.top.length){const d=buat("div");
+  d.append(buat("b",null,"Belum ada chat tercatat bulan ini"),
+   buat("p",null,"Mulai dari ngobrol di EARN OBROLAN ya."));
+  const box=buat("div","panel ga-kosong");box.append(gaIkon("piala"),d);isi.append(box);return;}
+ const [satu,dua,tiga]=p.top, maks=satu.chat;
+ const podium=buat("section","panel lb-podium");
+ const juara=buat("div","lb-juara");
+ juara.append(gaIkon("piala","piala"),lbAva(satu),buat("b",null,lbNama(satu)),
+  buat("small",null,"JUARA BULAN INI"),lbAngka(satu));
+ podium.append(juara);
+ const bawah=[dua,tiga].filter(Boolean);
+ if(bawah.length){const grid=buat("div","lb-dua");
+  bawah.forEach(r=>{const k=buat("div","lb-kartu"+(r.rank===3?" tiga":""));
+   k.append(lbAva(r),buat("b",null,lbNama(r)),
+    buat("small",null,"PERINGKAT "+r.rank),lbAngka(r));grid.append(k);});
+  podium.append(grid);}
+ if(p.me){const saya=buat("div","lb-saya");
+  saya.append(document.createTextNode("Posisi kamu "),buat("b",null,"#"+p.me.rank),
+   buat("span",null,p.me.chat+" chat"));podium.append(saya);}
+ isi.append(podium);
+ const sisa=p.top.slice(3);
+ if(sisa.length){const panel=buat("section","panel lb-daftar");
+  sisa.forEach(r=>panel.append(lbBaris(r,maks)));isi.append(panel);}
+ if(p.me&&p.me.rank>20){const panel=buat("section","panel lb-daftar");
+  panel.append(lbBaris(p.me,maks));isi.append(panel);}
 }
-document.querySelectorAll("[data-lb]").forEach(b=>b.onclick=()=>{
- lbPeriode=b.dataset.lb;
- document.querySelectorAll("[data-lb]").forEach(x=>x.classList.toggle("aktif",x===b));
- lbRender();});
 async function lbMuat(){
  if(lbJalan)return; lbJalan=true;
  if(!lbData){try{const c=JSON.parse(localStorage.getItem(lbKunci())||"null");
    if(c&&Date.now()-c.t<43200000){lbData=c.d;lbRender();}}catch(_){}}
  try{const d=await gaAmbil("/leaderboard");
-  if(d&&d.minggu&&d.semua){lbData=d;lbRender();
+  if(d&&d.bulan){lbData=d;lbRender();
    try{localStorage.setItem(lbKunci(),JSON.stringify({t:Date.now(),d}));}catch(_){}}}
- catch(_){/* cache tetap tampil; home tidak boleh rusak gara-gara ini */}
+ catch(_){/* cache tetap tampil */}
  lbJalan=false;
 }
 setTimeout(lbMuat,900);
