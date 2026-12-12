@@ -1124,7 +1124,7 @@ async function udMuat(){
   const meta=buat("div","tk-meta");
   [[s.valid,"TEMAN VALID"],[s.pending,"BELUM JOIN CHANNEL"],
    ["Rp"+(Math.floor(s.points/1000)*5000).toLocaleString("id-ID"),"BISA DIREDEEM"],
-   [Math.max(0,1000-s.points%1000)%1000||0,"POIN LAGI KE 1.000"]].forEach(([v,l])=>{
+   [s.points%1000?1000-s.points%1000:(s.points?0:1000),"POIN LAGI KE 1.000"]].forEach(([v,l])=>{
    const d=buat("div");d.append(buat("small",null,l),buat("b",null,String(v)));meta.append(d);});
   kartu.append(meta,buat("span","tk-link",s.link));
   const aksi=buat("div","tk-aksi");
@@ -1142,11 +1142,10 @@ async function udMuat(){
   /* Redeem: nominal kelipatan 1.000 poin, tujuan bebas, admin kirim manual. */
   bagian.push(buat("div","label","Redeem poin"));
   const rf=buat("section","panel tk-kartu");
-  if(s.points<1000&&!s.isAdmin){
-   rf.append(buat("p","tk-isi-teks","Kumpulin sampai 1.000 poin dulu ya. 10 teman valid = Rp5.000."));
-  }else if(s.points>=1000){
+  {
+   if(s.points<1000)rf.append(buat("p","tk-isi-teks","Kumpulin sampai 1.000 poin dulu ya. 10 teman valid = Rp5.000."));
    const nominal=buat("select","fee-input");
-   for(let n=1000;n<=s.points;n+=1000){const o=buat("option",null,
+   for(let n=1000;n<=Math.max(1000,s.points);n+=1000){const o=buat("option",null,
      n.toLocaleString("id-ID")+" poin = Rp"+(n/1000*5000).toLocaleString("id-ID"));o.value=n;nominal.append(o);}
    const cara=buat("select","fee-input");
    ["DANA","OVO","GoPay","ShopeePay","BNB (BSC)","USDT (BSC)","UID Bitget","UID Binance"]
@@ -1155,7 +1154,8 @@ async function udMuat(){
    tujuan.placeholder="Nomor e-wallet / alamat wallet / UID kamu";
    tujuan.autocomplete="off";
    const pesan=buat("div","fee-pesan");
-   const kirim=buat("button","home-cta ga-btn","Redeem sekarang");
+   const kirim=buat("button","home-cta ga-btn",s.points>=1000?"Redeem sekarang":"Poin belum cukup");
+   kirim.disabled=s.points<1000;
    kirim.onclick=async()=>{kirim.disabled=true;pesan.textContent="";
     try{const r=await fetch(FEE_API+"/invite/redeem",{method:"POST",headers:feeHeaders(),
       body:JSON.stringify({points:Number(nominal.value),method:cara.value,destination:tujuan.value})});
