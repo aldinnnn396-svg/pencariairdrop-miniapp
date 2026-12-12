@@ -608,7 +608,7 @@ const gaDest=e=>(e.destinationDetail?e.destinationDetail+" • ":"")+(e.destinat
 const gaEl=id=>document.getElementById(id);
 const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks!=null)e.textContent=teks;return e;};
 const gaWaktu=ms=>new Date(ms).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB";
-let gaJalan=false,gaTimer=null,gaPesan="",gaPesanOk="",gaLagi=false,gaPilih=null;
+let gaJalan=false,gaTimer=null,gaPesan="",gaPesanOk="",gaLagi=false,gaPilih=null,gaTerakhir=null;
 const gaSvgP={hadiah:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
  cek:'<path d="M20 6 9 17l-5-5"/>',
  piala:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'};
@@ -636,35 +636,48 @@ function gaHapus(g,teks,cls){
   await gaKirim("/giveaway/remove",{id:g.id});gaPilih=null;
  },cls);
 }
+/* Fetch dengan batas waktu keras: jaringan HP yang nyangkut tidak boleh
+   bikin halaman loading selamanya (member 2026-12-12 09:55). */
+async function gaAmbil(){
+ const c=new AbortController(),batas=setTimeout(()=>c.abort(),6000);
+ try{const r=await fetch(FEE_API+"/giveaway?t="+Date.now(),
+   {headers:feeHeaders(),cache:"no-store",signal:c.signal});
+  if(!r.ok)throw 0;return await r.json();}
+ finally{clearTimeout(batas);}
+}
+function gaTampil(s){
+ gaTerakhir=s;clearInterval(gaTimer);
+ const p=gaEl("ga-pesan");p.className="fee-pesan"+(gaPesan?" gagal":"");
+ p.textContent=gaPesan||gaPesanOk;gaPesan="";gaPesanOk="";
+ gaRender(s);
+}
 async function gaMuat(){
  /* Selalu ambil ulang tiap halaman dibuka. Kalau pengambilan lama masih
     jalan, antrekan satu pengambilan baru — hasil lama tidak boleh menang. */
  if(gaJalan){gaLagi=true;return;} gaJalan=true;
- const muatBox=buat("div","panel ga-kosong"),muatD=buat("div");
- muatD.append(buat("b",null,"Mengambil giveaway…"),buat("p",null,"Mengecek akun Telegram kamu."));
- muatBox.append(gaIkon("hadiah"),muatD);
- gaEl("ga-isi").replaceChildren(muatBox); gaEl("ga-admin").replaceChildren();
- let s=null;
- /* Coba sampai 4x: initData bisa telat kebaca (telegram-web-app.js lambat)
-    dan jaringan HP bisa putus sebentar. Respons belum-login TIDAK pernah
-    disimpan/di-cache: no-store + penanda waktu, lalu dicoba lagi. */
+ if(!gaTerakhir){ /* sudah ada data? jangan dikosongkan jadi loading lagi */
+  const muatBox=buat("div","panel ga-kosong"),muatD=buat("div");
+  muatD.append(buat("b",null,"Mengambil giveaway…"),buat("p",null,"Mengecek akun Telegram kamu."));
+  muatBox.append(gaIkon("hadiah"),muatD);
+  gaEl("ga-isi").replaceChildren(muatBox); gaEl("ga-admin").replaceChildren();}
+ let s=null,gagal=0;
+ /* Respons apa pun langsung ditampilkan (daftar publik dulu), baru dicoba
+    lagi di belakang kalau akun belum kebaca (initData bisa telat).
+    Jaringan gagal maksimal 2x x 6 detik, lalu pesan + tombol coba lagi —
+    tidak pernah loading tanpa akhir. */
  for(let coba=0;coba<4;coba++){
   if(coba)await new Promise(r=>setTimeout(r,600*coba));
-  try{const r=await fetch(FEE_API+"/giveaway?t="+Date.now(),
-    {headers:feeHeaders(),cache:"no-store"});
-   if(!r.ok)throw 0;s=await r.json();}catch(_){s=null;continue;}
+  try{s=await gaAmbil();}catch(_){if(++gagal>=2)break;continue;}
+  gaTampil(s);
   if(s.authed)break;
  }
- if(!s){const k=buat("div","panel ga-kosong"),d=buat("div");
-  d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),buat("p",null,"Data giveaway aman di server. Coba lagi ya."));
-  k.append(gaIkon("hadiah"),d);gaEl("ga-isi").replaceChildren(k);
+ if(!s){
+  if(gaTerakhir){gaPesan="Jaringan lagi lambat, ini data terakhir. Tap Coba lagi ya.";gaTampil(gaTerakhir);}
+  else{const k=buat("div","panel ga-kosong"),d=buat("div");
+   d.append(buat("b",null,"Server lagi tidak bisa dihubungi"),buat("p",null,"Data giveaway aman di server. Coba lagi ya."));
+   k.append(gaIkon("hadiah"),d);gaEl("ga-isi").replaceChildren(k);}
   const ulang=buat("div","fee-catatan"),ub=buat("button","ga-kecil","↻ Coba lagi");
-  ub.onclick=gaMuat;ulang.append(ub);gaEl("ga-isi").append(ulang);
-  gaJalan=false;if(gaLagi){gaLagi=false;gaMuat();}return;}
- clearInterval(gaTimer);
- {const p=gaEl("ga-pesan");p.className="fee-pesan"+(gaPesan?" gagal":"");
-  p.textContent=gaPesan||gaPesanOk;gaPesan="";gaPesanOk="";}
- gaRender(s);
+  ub.onclick=gaMuat;ulang.append(ub);gaEl("ga-isi").append(ulang);}
  gaJalan=false; if(gaLagi){gaLagi=false;gaMuat();}
 }
 document.addEventListener("visibilitychange",()=>{
