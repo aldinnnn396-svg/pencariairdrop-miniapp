@@ -610,9 +610,14 @@ const gaSvgP={hadiah:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13
 const gaIkon=(nama,cls)=>{const e=buat("span",cls||"ga-ikon");
  e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+gaSvgP[nama]+"</svg>";return e;};
 async function gaKirim(path,body){
- const r=await fetch(FEE_API+path,{method:"POST",headers:feeHeaders(),body:JSON.stringify(body||{})});
- const d=await r.json().catch(()=>({}));
- if(d.error)gaPesan=d.error; /* ditampilkan setelah muat ulang, bukan hilang */
+ let r,d={};
+ try{r=await fetch(FEE_API+path,{method:"POST",headers:feeHeaders(),body:JSON.stringify(body||{})});
+  d=await r.json().catch(()=>({}));}
+ catch(_){gaPesan="Jaringan lagi putus. Data aman di server, coba lagi ya.";return {};}
+ /* Pesan ke pengguna selalu bahasa Indonesia, tidak pernah error mentah. */
+ if(d.error)gaPesan=/[A-Z]/.test(d.error)?d.error:
+  "Lagi ada pembaruan. Tutup lalu buka lagi botnya ya.";
+ else if(!r.ok)gaPesan="Server lagi bermasalah. Coba lagi sebentar ya.";
  return d;
 }
 function gaTombol(teks,fn,cls){const b=buat("button",cls||"home-cta ga-btn",teks);b.onclick=async()=>{b.disabled=true;await fn();gaMuat();};return b;}
