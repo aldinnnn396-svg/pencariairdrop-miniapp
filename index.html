@@ -608,7 +608,7 @@ const gaDest=e=>(e.destinationDetail?e.destinationDetail+" • ":"")+(e.destinat
 const gaEl=id=>document.getElementById(id);
 const buat=(tag,cls,teks)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(teks!=null)e.textContent=teks;return e;};
 const gaWaktu=ms=>new Date(ms).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB";
-let gaJalan=false,gaTimer=null,gaPesan="",gaPesanOk="",gaLagi=false,gaPilih=null,gaTerakhir=null;
+let gaJalan=false,gaTimer=null,gaPesan="",gaPesanOk="",gaLagi=false,gaPilih=null,gaTerakhir=null,gaGenerasi=0;
 const gaSvgP={hadiah:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
  cek:'<path d="M20 6 9 17l-5-5"/>',
  piala:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'};
@@ -638,12 +638,26 @@ function gaHapus(g,teks,cls){
 }
 /* Fetch dengan batas waktu keras: jaringan HP yang nyangkut tidak boleh
    bikin halaman loading selamanya (member 2026-12-12 09:55). */
-async function gaAmbil(){
+async function gaAmbil(jalur){
  const c=new AbortController(),batas=setTimeout(()=>c.abort(),6000);
- try{const r=await fetch(FEE_API+"/giveaway?t="+Date.now(),
+ try{const r=await fetch(FEE_API+(jalur||"/giveaway?cepat=1"),
    {headers:feeHeaders(),cache:"no-store",signal:c.signal});
   if(!r.ok)throw 0;return await r.json();}
  finally{clearTimeout(batas);}
+}
+/* Cek join Telegram itu kaki paling lambat: daftar tampil dulu, tugas
+   menyusul di belakang. Generasi mencegah hasil lama menimpa yang baru,
+   isian tujuan yang lagi diketik tidak boleh hilang saat render ulang. */
+async function gaTugas(s,segar){
+ const gen=++gaGenerasi;
+ try{const d=await gaAmbil("/giveaway/tasks"+(segar?"?segar=1":""));
+  if(gen!==gaGenerasi||gaTerakhir!==s||!d.tasks)return;
+  const inp=gaEl("ga-tujuan"),prov=gaEl("ga-provider");
+  const isi=inp?inp.value:null,pv=prov?prov.value:null;
+  s.tasks=d.tasks;s.tasksPending=false;gaRender(s);
+  if(isi&&gaEl("ga-tujuan"))gaEl("ga-tujuan").value=isi;
+  if(pv&&gaEl("ga-provider"))gaEl("ga-provider").value=pv;
+ }catch(_){if(gen===gaGenerasi&&gaTerakhir===s){s.tasksPending=false;gaRender(s);}}
 }
 function gaTampil(s){
  gaTerakhir=s;clearInterval(gaTimer);
@@ -669,7 +683,7 @@ async function gaMuat(){
   if(coba)await new Promise(r=>setTimeout(r,600*coba));
   try{s=await gaAmbil();}catch(_){if(++gagal>=2)break;continue;}
   gaTampil(s);
-  if(s.authed)break;
+  if(s.authed){if(s.tasksPending)gaTugas(s);break;}
  }
  if(!s){
   if(gaTerakhir){gaPesan="Jaringan lagi lambat, ini data terakhir. Tap Coba lagi ya.";gaTampil(gaTerakhir);}
@@ -787,22 +801,22 @@ function gaDetail(s,g,isi){
   const [labTujuan,ph,mode]=gaJenis[g.rewardType]||
     [(g.rewardLabel||"Tujuan hadiah")+" kamu",(g.rewardLabel||"Tujuan hadiah")+"…","text"];
   const kolomT=buat("div","ga-field");kolomT.append(buat("label",null,labTujuan));
-  const inp=buat("input","fee-input");inp.placeholder=ph;inp.inputMode=mode;
+  const inp=buat("input","fee-input");inp.id="ga-tujuan";inp.placeholder=ph;inp.inputMode=mode;
   inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;
   let provider=null;
   if(g.rewardType==="ewallet"){
-   provider=buat("select","fee-input");
+   provider=buat("select","fee-input");provider.id="ga-provider";
    ["DANA","OVO","GoPay","ShopeePay"].forEach(x=>{const o=buat("option",null,x);o.value=x;provider.append(o);});
    const barisEw=buat("div","ga-baris-ew");barisEw.append(provider,inp);kolomT.append(barisEw);
   }else kolomT.append(inp);
   isi.append(kolomT);
   const tugas=s.tasks&&s.tasks.channel&&s.tasks.group;
-  const b=gaTombol(!s.tasks?"Buka dari bot Telegram":tugas?"Ikut Giveaway":"Selesaikan tugas dulu",
+  const b=gaTombol(s.tasksPending?"Mengecek tugas…":!s.tasks?"Buka dari bot Telegram":tugas?"Ikut Giveaway":"Selesaikan tugas dulu",
     ()=>gaKirim("/giveaway/join",{id:g.id,destination:inp.value.trim(),
       ...(provider?{destinationDetail:provider.value}:{})}));
   b.disabled=!tugas; isi.append(b);
   const cek=buat("div","fee-catatan");
-  const cb=buat("button","ga-kecil","↻ Cek tugas lagi");cb.onclick=gaMuat;cek.append(cb);isi.append(cek);
+  const cb=buat("button","ga-kecil","↻ Cek tugas lagi");cb.onclick=()=>gaTugas(s,true);cek.append(cb);isi.append(cek);
  }
  if(g.joined&&g.status!=="drawn"){
   const t=buat("div","panel ga-tiket"),d=buat("div");
@@ -856,6 +870,7 @@ function gaForm(s,daftar,box){
  if(!s.authed)return;
  const jalan=daftar.some(g=>g.mine&&["open","ended","closed"].includes(g.status));
  if(!s.isAdmin&&(s.myPending||jalan))return; /* 1 pending/aktif per member */
+ if(s.tasksPending)return; /* form menyusul begitu cek Telegram selesai */
  if(!s.isAdmin&&!(s.tasks&&s.tasks.channel&&s.tasks.group)){
   box.append(buat("div","fee-catatan","Join channel + grup dulu kalau mau buat giveaway."));return;}
  const f=buat("section","panel ga-kartu");
@@ -897,4 +912,7 @@ function gaForm(s,daftar,box){
   new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam")||"";
  const m=String(mentah).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
  if(m){gaPilih=m[0];bukaTab("giveaway");}}
+/* Prefetch diam-diam pas app dibuka: tap ikon Giveaway langsung tampil,
+   refresh-nya jalan di belakang. gaJalan mencegah fetch dobel. */
+setTimeout(()=>{if(!gaTerakhir)gaMuat();},700);
 </script></body></html>
