@@ -290,6 +290,16 @@ select.fee-input{appearance:none;-webkit-appearance:none;padding-right:36px;back
 .ga-hapus-baris .fee-catatan{margin-top:0;text-align:left}
 .ga-hapus{width:100%;height:48px;margin-top:12px;border-radius:14px;border:1px solid rgba(246,70,93,.4);background:rgba(246,70,93,.08);color:#f6465d;font:800 13.5px Inter;cursor:pointer}
 .ga-hapus:disabled{opacity:.45}
+.ga-setting{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.ga-setting h4{margin:0;font-size:13.5px;font-weight:800}
+.ga-setting .ga-sub{margin-top:4px}
+.ga-cekbaris{display:flex;align-items:center;gap:11px;margin-top:9px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(180,195,220,.13);cursor:pointer}
+.ga-cekbaris input{width:19px;height:19px;flex:none;accent-color:#f5c451}
+.ga-cekbaris b{display:block;font-size:12.5px}
+.ga-cekbaris small{display:block;margin-top:1px;color:#718096;font-size:11px}
+.ga-aman{margin-top:11px;padding:10px 12px;border-radius:12px;color:#aeb9ca;background:rgba(23,214,194,.06);border:1px solid rgba(23,214,194,.18);font-size:11.5px;line-height:1.55}
+.ga-syarat{margin-top:9px;padding:11px 13px;border-radius:13px;background:rgba(11,15,24,.92);border:1px solid rgba(180,195,220,.15);font-size:12px;line-height:1.6;color:#cbd5e1}
+.ga-syarat b{color:#ffe29a}
 /* Member Teraktif — ikon saja di home (gaya sama ikon lain), halaman
    sendiri compact seperti Giveaway: panel gelap, garis tipis, emas
    cuma aksen peringkat 1 */
@@ -498,7 +508,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 </div>
 <div class="halaman" id="hal-giveaway">
 <button class="ga-kembali" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
-<header class="p-judul"><h1>Giveaway</h1><p>Join channel + grup, lalu ikut. 1 akun, 1 tiket.</p></header>
+<header class="p-judul"><h1>Giveaway</h1><p>Selesaikan syarat join, lalu ikut. 1 akun, 1 tiket.</p></header>
 <div id="ga-isi"><div class="panel ga-kosong"><div><b>Mengambil giveaway…</b></div></div></div>
 <div class="fee-pesan" id="ga-pesan"></div>
 <div id="ga-admin"></div>
@@ -759,7 +769,7 @@ let gaTugasCache=null; /* {t,tasks} tampilan saja */
 function gaSimpan(s){try{
  if(!s||!s.giveaways)return;
  const bersih={...s,giveaway:null,pending:[],myPending:null,tasksPending:false,
-  giveaways:s.giveaways.map(g=>({...g,entries:undefined,canManage:false,
+  giveaways:s.giveaways.map(g=>({...g,entries:undefined,canManage:false,_syarat:undefined,_syaratJalan:undefined,_syaratGagal:undefined,
    winners:(g.winners||[]).map(w=>({rank:w.rank,username:w.username,firstName:w.firstName}))}))};
  localStorage.setItem(gaKunci(),JSON.stringify({t:Date.now(),s:bersih}));
 }catch(_){}}
@@ -833,6 +843,31 @@ window.addEventListener("pageshow",()=>{
 
 const gaPembuat=g=>g.creator?.isAdmin?"Admin @Ohsit1":
   (g.creator?.username?"@"+g.creator.username:"member");
+const gaSyaratBawaan=[{username:"Pencariairdrop6",title:"Pencari Airdrop",type:"channel",base:"channel"},
+ {username:"EARNOBROLAN",title:"EARN OBROLAN",type:"supergroup",base:"group"}];
+const gaSyarat=g=>Array.isArray(g.requiredChats)&&g.requiredChats.length?g.requiredChats:gaSyaratBawaan;
+function gaSyaratRingkas(g){
+ const d=buat("div","ga-syarat");
+ d.append(buat("b",null,"Syarat join: "),
+  document.createTextNode(gaSyarat(g).map(c=>"@"+c.username).join(", ")));
+ return d;
+}
+async function gaCekSyarat(s,g){
+ if(g._syaratJalan)return; g._syaratJalan=true;
+ try{
+  const d=await gaAmbil("/giveaway/tasks?id="+encodeURIComponent(g.id));
+  if(gaTerakhir!==s)return;
+  g._syarat=d.requirements||null;
+ }catch(_){ if(gaTerakhir===s)g._syaratGagal=true; }
+ g._syaratJalan=false;
+ if(gaTerakhir===s){
+  const inp=gaEl("ga-tujuan"),prov=gaEl("ga-provider");
+  const isi=inp?inp.value:null,pv=prov?prov.value:null;
+  gaRender(s);
+  if(isi&&gaEl("ga-tujuan"))gaEl("ga-tujuan").value=isi;
+  if(pv&&gaEl("ga-provider"))gaEl("ga-provider").value=pv;
+ }
+}
 function gaStatus(g){
  const e=buat("span","ga-status"+(g.status==="open"?"":" mati"));
  e.append(buat("i"),document.createTextNode(g.status==="open"?"LIVE":
@@ -873,7 +908,7 @@ function gaRender(s){
   if(s.isAdmin&&(s.pending||[]).length){
    isi.append(buat("div","label","Menunggu persetujuan • "+s.pending.length));
    s.pending.forEach(p=>{
-    isi.append(gaHero(p,false));
+    isi.append(gaHero(p,false),gaSyaratRingkas(p));
     const baris=buat("div","ga-aksi2");
     baris.append(gaTombol("Setujui",()=>gaKirim("/giveaway/approve",{id:p.id})),
      gaTombol("Tolak",()=>gaKirim("/giveaway/reject",{id:p.id}),"ga-tolak"));
@@ -884,7 +919,7 @@ function gaRender(s){
    const t=buat("div","panel ga-tiket"),d=buat("div");
    d.append(buat("b",null,"Giveaway kamu menunggu persetujuan"),
     buat("p",null,"“"+s.myPending.title+"” — tayang setelah admin @Ohsit1 menyetujui."));
-   t.append(gaIkon("hadiah"),d); isi.append(t);
+   t.append(gaIkon("hadiah"),d); isi.append(t,gaSyaratRingkas(s.myPending));
   }
   if(!daftar.length){
    const k=buat("div","panel ga-kosong"),d=buat("div");
@@ -919,17 +954,17 @@ function gaDetail(s,g,isi){
  kembali.onclick=()=>{gaPilih=null;clearInterval(gaTimer);gaMuat();};
  isi.append(kembali,gaHero(g,true));
  if(g.status==="open"&&!g.joined){
-  if(s.tasks){
-   isi.append(buat("div","label","Tugas"));
-   const panel=buat("section","panel daftar fee-tugas");
-   [["channel","Join channel","@Pencariairdrop6","https://t.me/Pencariairdrop6"],
-    ["group","Join grup","EARN OBROLAN","https://t.me/EARNOBROLAN"]].forEach(([key,judul,sub,url],i)=>{
-     const a=buat("a","baris");a.href=url;
-     const cek=buat("span","cek"+(s.tasks[key]?" ok":""),s.tasks[key]?"✓":String(i+1));
-     const d=buat("div");d.append(buat("b",null,judul),buat("small",null,sub));
-     a.append(cek,d,buat("span","panah","›"));panel.append(a);});
-   isi.append(panel);
-  }
+  if(s.authed&&!g._syarat&&!g._syaratJalan&&!g._syaratGagal)gaCekSyarat(s,g);
+  isi.append(buat("div","label","Tugas"));
+  const panelSyarat=buat("section","panel daftar fee-tugas");
+  (g._syarat||gaSyarat(g)).forEach((c,i)=>{
+    const a=buat("a","baris");a.href="https://t.me/"+encodeURIComponent(c.username);
+    const cek=buat("span","cek"+(c.joined?" ok":""),c.joined?"✓":String(i+1));
+    const d=buat("div");
+    d.append(buat("b",null,"Join "+(c.type==="channel"?"channel":"grup")+" @"+c.username),
+      buat("small",null,c.verified===false?"Belum bisa dicek, coba lagi":(c.title||"@"+c.username)));
+    a.append(cek,d,buat("span","ga-kecil","Join"));panelSyarat.append(a);});
+  isi.append(panelSyarat);
   const [labTujuan,ph,mode]=gaJenis[g.rewardType]||
     [(g.rewardLabel||"Tujuan hadiah")+" kamu",(g.rewardLabel||"Tujuan hadiah")+"…","text"];
   const kolomT=buat("div","ga-field");kolomT.append(buat("label",null,labTujuan));
@@ -942,18 +977,18 @@ function gaDetail(s,g,isi){
    const barisEw=buat("div","ga-baris-ew");barisEw.append(provider,inp);kolomT.append(barisEw);
   }else kolomT.append(inp);
   isi.append(kolomT);
-  const tugas=s.tasks&&s.tasks.channel&&s.tasks.group;
-  const b=gaTombol(s.tasksPending?"Mengecek tugas…":!s.tasks?"Buka dari bot Telegram":tugas?"Ikut Giveaway":"Selesaikan tugas dulu",
+  const tugas=Array.isArray(g._syarat)&&g._syarat.length&&g._syarat.every(c=>c.joined&&c.verified!==false);
+  const b=gaTombol(!s.authed?"Buka dari bot Telegram":!g._syarat?"Mengecek tugas…":tugas?"Ikut Giveaway":"Selesaikan tugas dulu",
     ()=>gaKirim("/giveaway/join",{id:g.id,destination:inp.value.trim(),
       ...(provider?{destinationDetail:provider.value}:{})}));
   b.disabled=!tugas; isi.append(b);
   const cek=buat("div","fee-catatan");
-  const cb=buat("button","ga-kecil","↻ Cek tugas lagi");cb.onclick=()=>gaTugas(s,true);cek.append(cb);isi.append(cek);
+  const cb=buat("button","ga-kecil","↻ Cek tugas lagi");cb.onclick=()=>{g._syarat=null;g._syaratGagal=false;gaRender(s);gaCekSyarat(s,g);};cek.append(cb);isi.append(cek);
  }
  if(g.joined&&g.status!=="drawn"){
   const t=buat("div","panel ga-tiket"),d=buat("div");
   d.append(buat("b",null,"Kamu terdaftar"),
-   buat("p",null,"Tiket sah selama tetap di channel + grup. Semoga beruntung!"));
+   buat("p",null,"Tiket sah selama tetap join "+gaSyarat(g).map(c=>"@"+c.username).join(", ")+". Semoga beruntung!"));
   t.append(gaIkon("cek","ga-centang"),d); isi.append(t);
  }
  if(g.winners&&g.winners.length){
@@ -1003,8 +1038,7 @@ function gaForm(s,daftar,box){
  const jalan=daftar.some(g=>g.mine&&["open","ended","closed"].includes(g.status));
  if(!s.isAdmin&&(s.myPending||jalan))return; /* 1 pending/aktif per member */
  if(s.tasksPending)return; /* form menyusul begitu cek Telegram selesai */
- if(!s.isAdmin&&!(s.tasks&&s.tasks.channel&&s.tasks.group)){
-  box.append(buat("div","fee-catatan","Join channel + grup dulu kalau mau buat giveaway."));return;}
+ /* Admin channel lain boleh mengajukan tanpa join channel/grup Bram. */
  const f=buat("section","panel ga-kartu");
  f.append(buat("h3",null,"Buat giveaway"));
  if(!s.isAdmin)f.append(buat("p","ga-sub","Dicek admin @Ohsit1 dulu, baru tayang. Hadiah kamu kirim manual ke pemenang."));
@@ -1029,13 +1063,41 @@ function gaForm(s,daftar,box){
   custom:"Contoh: 1 USDT buat 3 orang"};
  jenis.onchange=()=>{kolomCustom.style.display=jenis.value==="custom"?"":"none";
   hadiah.placeholder=contoh[jenis.value];};
+ const setting=buat("div","ga-setting");
+ setting.append(buat("h4",null,"Pengaturan"),
+  buat("p","ga-sub","Pilih channel/grup yang wajib di-join peserta. Minimal 1. Channel kamu sendiri juga bisa jadi satu-satunya syarat."));
+ const cekBawaan=(judulCek,sub)=>{
+  const l=buat("label","ga-cekbaris"),c=buat("input");c.type="checkbox";c.checked=true;
+  const d=buat("div");d.append(buat("b",null,judulCek),buat("small",null,sub));
+  l.append(c,d);setting.append(l);return c;};
+ const wajibChannel=cekBawaan("Join @Pencariairdrop6","Channel Pencari Airdrop");
+ const wajibGrup=cekBawaan("Join @EARNOBROLAN","Grup EARN OBROLAN");
+ const tambahan=[];
+ for(let i=1;i<=3;i++){
+  const inp=buat("input","fee-input");inp.placeholder="Contoh: @channelkamu atau t.me/grupkamu";
+  inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;
+  tambahan.push(inp);setting.append(kolom("Channel/grup lain "+i+" (opsional)",inp));
+ }
+ setting.append(buat("p","ga-sub","Maksimal 3 channel/grup publik. Tambahkan @PencariAirdropInfoBot sebagai admin di channel/grup itu dulu, biar bot bisa ngecek peserta. Link privat tidak bisa dipakai."),
+  buat("div","ga-aman","Perlindungan tetap aktif: 1 akun · 1 tujuan reward · 1 IP · username Telegram wajib."));
+ const pesanForm=buat("div","fee-pesan gagal");
+ const tombolBuat=buat("button","home-cta ga-btn",s.isAdmin?"Buka giveaway":"Kirim buat disetujui");
+ tombolBuat.onclick=async()=>{
+  const extraChats=tambahan.map(x=>x.value.trim()).filter(Boolean);
+  if(!wajibChannel.checked&&!wajibGrup.checked&&!extraChats.length){
+   pesanForm.textContent="Minimal harus ada 1 syarat join channel atau grup.";return;}
+  tombolBuat.disabled=true;pesanForm.textContent="";
+  const d=await gaKirim("/giveaway/create",
+   {title:judul.value,prize:hadiah.value,winnersCount:+jumlah.value,endsAt:new Date(selesai.value).getTime(),
+    rewardType:jenis.value,rewardLabel:custom.value,
+    requirements:{baseChannel:wajibChannel.checked,baseGroup:wajibGrup.checked,extraChats}});
+  if(!d.giveaway){pesanForm.textContent=gaPesan||"Belum berhasil. Cek lagi isianmu ya.";gaPesan="";tombolBuat.disabled=false;return;}
+  if(d.pending)gaPesanOk="Terkirim. Nunggu persetujuan admin @Ohsit1 ya.";
+  else gaPilih=d.giveaway.id;
+  gaMuat();
+ };
  f.append(kolom("Judul",judul),kolom("Hadiah",hadiah),kolom("Hadiah dikirim ke",jenis),kolomCustom,baris,
-  gaTombol(s.isAdmin?"Buka giveaway":"Kirim buat disetujui",async()=>{
-    const d=await gaKirim("/giveaway/create",
-     {title:judul.value,prize:hadiah.value,winnersCount:+jumlah.value,endsAt:new Date(selesai.value).getTime(),
-      rewardType:jenis.value,rewardLabel:custom.value});
-    if(d.pending)gaPesanOk="Terkirim. Nunggu persetujuan admin @Ohsit1 ya.";
-    else if(d.giveaway)gaPilih=d.giveaway.id;}));
+  setting,pesanForm,tombolBuat);
  box.append(buat("div","label","Punya kamu"),f);
 }
 /* Deep link dari pengumuman: ?ga=<id> (tombol bot) atau start_param Telegram. */
