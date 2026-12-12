@@ -2,6 +2,21 @@
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pencari Airdrop</title>
+<link rel="preconnect" href="https://pencari-fee-gratis.aldinnnn396.workers.dev" crossorigin>
+<script id="ga-awal">
+/* Giveaway diambil PALING AWAL, sebelum telegram-web-app.js/CSS/market:
+   initData sudah ada di hash URL. Daftar + tugas jalan PARALEL, bukan
+   tugas menunggu daftar selesai (penyebab delay terasa di HP 2026-12-12). */
+window.__gaAwal=(()=>{try{
+ const h=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||"";
+ const H={"content-type":"application/json","x-telegram-init-data":h};
+ const ambil=q=>{const c=new AbortController();setTimeout(()=>c.abort(),6000);
+  const j=fetch("https://pencari-fee-gratis.aldinnnn396.workers.dev"+q,
+   {headers:H,cache:"no-store",signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json();});
+  j.catch(()=>{});return j;};
+ return {daftar:ambil("/giveaway?cepat=1"),tugas:h?ambil("/giveaway/tasks"):null};
+}catch(_){return null;}})();
+</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -645,19 +660,40 @@ async function gaAmbil(jalur){
   if(!r.ok)throw 0;return await r.json();}
  finally{clearTimeout(batas);}
 }
-/* Cek join Telegram itu kaki paling lambat: daftar tampil dulu, tugas
-   menyusul di belakang. Generasi mencegah hasil lama menimpa yang baru,
-   isian tujuan yang lagi diketik tidak boleh hilang saat render ulang. */
-async function gaTugas(s,segar){
+/* Cache tampilan di HP: buka berikutnya langsung tampil (0 ms jaringan),
+   data segar menyusul di belakang. HANYA data publik per akun - tujuan
+   hadiah/peserta/antrean tidak pernah disimpan. Join/undi tetap dicek
+   segar di server, cache ini tidak bisa meloloskan siapa pun. */
+const gaAkun=()=>{try{return JSON.parse(new URLSearchParams(tgInitData()).get("user")||"{}").id||"anon";}catch(_){return "anon";}};
+const gaKunci=()=>"ga-cache-v2:"+gaAkun();
+let gaTugasCache=null; /* {t,tasks} tampilan saja */
+function gaSimpan(s){try{
+ if(!s||!s.giveaways)return;
+ const bersih={...s,giveaway:null,pending:[],myPending:null,tasksPending:false,
+  giveaways:s.giveaways.map(g=>({...g,entries:undefined,canManage:false,
+   winners:(g.winners||[]).map(w=>({rank:w.rank,username:w.username,firstName:w.firstName}))}))};
+ localStorage.setItem(gaKunci(),JSON.stringify({t:Date.now(),s:bersih}));
+}catch(_){}}
+function gaDariCache(){try{
+ const d=JSON.parse(localStorage.getItem(gaKunci())||"null");
+ if(!d||Date.now()-d.t>43200000)return null;
+ if(d.s.tasks)gaTugasCache={t:d.t,tasks:d.s.tasks};
+ return d.s;}catch(_){return null;}}
+/* Cek join Telegram itu kaki paling lambat (~0,3-1 dtk/cek, bisa 4):
+   dijalankan PARALEL dengan daftar sejak halaman dibuka, hasilnya
+   dipakai ulang 5 menit untuk tampilan. Generasi mencegah hasil lama
+   menimpa yang baru; isian yang lagi diketik tidak hilang. */
+async function gaTugas(s,segar,janji){
  const gen=++gaGenerasi;
- try{const d=await gaAmbil("/giveaway/tasks"+(segar?"?segar=1":""));
+ try{const d=await (janji||gaAmbil("/giveaway/tasks"+(segar?"?segar=1":"")));
   if(gen!==gaGenerasi||gaTerakhir!==s||!d.tasks)return;
+  gaTugasCache={t:Date.now(),tasks:d.tasks};
   const inp=gaEl("ga-tujuan"),prov=gaEl("ga-provider");
   const isi=inp?inp.value:null,pv=prov?prov.value:null;
-  s.tasks=d.tasks;s.tasksPending=false;gaRender(s);
+  s.tasks=d.tasks;s.tasksPending=false;gaRender(s);gaSimpan(s);
   if(isi&&gaEl("ga-tujuan"))gaEl("ga-tujuan").value=isi;
   if(pv&&gaEl("ga-provider"))gaEl("ga-provider").value=pv;
- }catch(_){if(gen===gaGenerasi&&gaTerakhir===s){s.tasksPending=false;gaRender(s);}}
+ }catch(_){if(gen===gaGenerasi&&gaTerakhir===s&&!s.tasks){s.tasksPending=false;gaRender(s);}}
 }
 function gaTampil(s){
  gaTerakhir=s;clearInterval(gaTimer);
@@ -666,24 +702,31 @@ function gaTampil(s){
  gaRender(s);
 }
 async function gaMuat(){
- /* Selalu ambil ulang tiap halaman dibuka. Kalau pengambilan lama masih
-    jalan, antrekan satu pengambilan baru — hasil lama tidak boleh menang. */
  if(gaJalan){gaLagi=true;return;} gaJalan=true;
- if(!gaTerakhir){ /* sudah ada data? jangan dikosongkan jadi loading lagi */
+ if(!gaTerakhir){const c=gaDariCache(); if(c)gaTampil(c);} /* instan dari HP */
+ if(!gaTerakhir){
   const muatBox=buat("div","panel ga-kosong"),muatD=buat("div");
-  muatD.append(buat("b",null,"Mengambil giveaway…"),buat("p",null,"Mengecek akun Telegram kamu."));
+  muatD.append(buat("b",null,"Mengambil giveaway…"),buat("p",null,"Sebentar ya."));
   muatBox.append(gaIkon("hadiah"),muatD);
   gaEl("ga-isi").replaceChildren(muatBox); gaEl("ga-admin").replaceChildren();}
- let s=null,gagal=0;
- /* Respons apa pun langsung ditampilkan (daftar publik dulu), baru dicoba
-    lagi di belakang kalau akun belum kebaca (initData bisa telat).
-    Jaringan gagal maksimal 2x x 6 detik, lalu pesan + tombol coba lagi —
-    tidak pernah loading tanpa akhir. */
+ /* Tugas jalan bareng daftar, tidak antre di belakangnya. Cache tugas
+    positif <5 menit dipakai apa adanya (tampilan; join tetap segar). */
+ const awal=window.__gaAwal; window.__gaAwal=null;
+ const tugasSegar=gaTugasCache&&gaTugasCache.tasks.channel&&gaTugasCache.tasks.group
+   &&Date.now()-gaTugasCache.t<300000;
+ const janjiTugas=tugasSegar?null:(awal?.tugas||(tgInitData()?gaAmbil("/giveaway/tasks"):null));
+ if(janjiTugas)janjiTugas.catch(()=>{});
+ let s=null,gagal=0,pertama=awal?.daftar||null;
  for(let coba=0;coba<4;coba++){
-  if(coba)await new Promise(r=>setTimeout(r,600*coba));
-  try{s=await gaAmbil();}catch(_){if(++gagal>=2)break;continue;}
-  gaTampil(s);
-  if(s.authed){if(s.tasksPending)gaTugas(s);break;}
+  try{s=pertama?await pertama:await gaAmbil();pertama=null;}
+  catch(_){pertama=null;if(++gagal>=2)break;continue;}
+  if(s.tasksPending&&gaTugasCache){s.tasks=gaTugasCache.tasks;s.tasksPending=false;}
+  gaTampil(s);gaSimpan(s);
+  if(s.authed){if(janjiTugas)gaTugas(s,false,janjiTugas);break;}
+  /* initData ada tapi ditolak server = mengulang tidak akan berubah.
+     Cuma tunggu kalau initData-nya memang belum datang. */
+  if(tgInitData())break;
+  await new Promise(r=>setTimeout(r,250));
  }
  if(!s){
   if(gaTerakhir){gaPesan="Jaringan lagi lambat, ini data terakhir. Tap Coba lagi ya.";gaTampil(gaTerakhir);}
@@ -912,7 +955,6 @@ function gaForm(s,daftar,box){
   new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam")||"";
  const m=String(mentah).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
  if(m){gaPilih=m[0];bukaTab("giveaway");}}
-/* Prefetch diam-diam pas app dibuka: tap ikon Giveaway langsung tampil,
-   refresh-nya jalan di belakang. gaJalan mencegah fetch dobel. */
-setTimeout(()=>{if(!gaTerakhir)gaMuat();},700);
+/* Data sudah diambil dari <head>; render sekarang juga. */
+gaMuat(); /* fetch-nya sudah jalan dari <head> */
 </script></body></html>
