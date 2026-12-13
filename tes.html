@@ -441,7 +441,92 @@ input[type=datetime-local].fee-input{color-scheme:dark}
  #hal-giveaway .ga-new-guard{font-size:10px}
 }
 
-</style></head><body><div class="wrap">
+</style><style>
+
+  #pradar-root{box-sizing:border-box;max-width:560px;margin:0 auto;padding:14px 14px 28px;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eaf2ff;
+    background:linear-gradient(180deg,#0a1630 0%,#0d1d42 100%);border-radius:18px}
+  #pradar-root *,#pradar-root *::before,#pradar-root *::after{box-sizing:border-box}
+  #pradar-root[hidden]{display:none}
+  .pradar-head{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+  .pradar-head-ico{font-size:26px;line-height:1}
+  .pradar-title{font-size:20px;font-weight:800;letter-spacing:.2px;margin:0}
+  .pradar-sub{font-size:12.5px;color:#9db8e8;margin:2px 0 0}
+  .pradar-tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(147,183,255,.18);
+    border-radius:12px;padding:4px;margin:0 0 12px}
+  .pradar-tab{flex:1;border:0;cursor:pointer;padding:9px 4px;border-radius:9px;font-size:13px;font-weight:700;
+    background:transparent;color:#b9cdee}
+  .pradar-tab[aria-selected="true"]{background:#2563eb;color:#fff}
+  .pradar-card{background:rgba(255,255,255,.055);border:1px solid rgba(147,183,255,.18);
+    border-radius:14px;padding:13px 14px;margin:0 0 12px}
+  .pradar-how-title{font-size:13.5px;font-weight:800;margin:0 0 7px;color:#cfe2ff}
+  .pradar-how{margin:0;padding:0 0 0 18px;font-size:12.8px;line-height:1.55;color:#c3d5f5}
+  .pradar-how li{margin:0 0 4px}
+  .pradar-how li:last-child{margin-bottom:0}
+  .pradar-label{display:block;font-size:13px;font-weight:750;margin:12px 0 5px;color:#dbe8ff}
+  .pradar-label:first-of-type{margin-top:0}
+  .pradar-hint{font-size:11.8px;line-height:1.45;color:#93aed9;margin:4px 0 0}
+  .pradar-input,.pradar-textarea{width:100%;border:1px solid rgba(147,183,255,.28);border-radius:10px;
+    background:#0a1733;color:#eaf2ff;font:inherit;font-size:14px;padding:10px 11px;outline:none}
+  .pradar-input:focus,.pradar-textarea:focus{border-color:#3b82f6}
+  .pradar-textarea{resize:vertical;min-height:84px;line-height:1.5}
+  .pradar-file{width:100%;font-size:13px;color:#c3d5f5;padding:9px 10px;border:1px dashed rgba(147,183,255,.4);
+    border-radius:10px;background:rgba(37,99,235,.08)}
+  .pradar-preview{display:block;max-width:100%;max-height:280px;border-radius:10px;margin:9px auto 0;
+    border:1px solid rgba(147,183,255,.25)}
+  .pradar-btn{display:inline-block;border:0;cursor:pointer;border-radius:10px;padding:10px 14px;
+    font:inherit;font-size:13.5px;font-weight:800;background:#2563eb;color:#fff}
+  .pradar-btn:disabled{opacity:.55;cursor:not-allowed}
+  .pradar-btn-ghost{background:rgba(255,255,255,.08);color:#dbe8ff;border:1px solid rgba(147,183,255,.3)}
+  .pradar-btn-ok{background:#15803d}
+  .pradar-btn-bad{background:#b91c1c}
+  .pradar-btn-full{width:100%;padding:12px 14px;font-size:14.5px;margin-top:14px}
+  .pradar-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .pradar-row .pradar-btn{flex:1}
+  .pradar-msg{font-size:12.8px;line-height:1.5;border-radius:10px;padding:9px 11px;margin:0 0 12px}
+  .pradar-msg-err{background:rgba(185,28,28,.16);border:1px solid rgba(248,113,113,.45);color:#fecaca}
+  .pradar-msg-ok{background:rgba(21,128,61,.16);border:1px solid rgba(74,222,128,.4);color:#bbf7d0}
+  .pradar-msg-info{background:rgba(37,99,235,.14);border:1px solid rgba(96,165,250,.4);color:#bfdbfe}
+  .pradar-empty{text-align:center;color:#93aed9;font-size:13px;line-height:1.6;padding:22px 10px}
+  .pradar-section-title{font-size:13.5px;font-weight:800;color:#cfe2ff;margin:14px 0 8px}
+  .pradar-item{width:100%;text-align:left;cursor:pointer;background:rgba(255,255,255,.055);
+    border:1px solid rgba(147,183,255,.18);border-radius:13px;padding:11px 13px;margin:0 0 9px;color:#eaf2ff;font:inherit}
+  .pradar-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .pradar-item-name{font-size:14.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  .pradar-item-meta{font-size:12px;color:#9db8e8;line-height:1.55;margin-top:4px;overflow-wrap:anywhere}
+  .pradar-badge{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px}
+  .pradar-badge-pending{background:rgba(217,119,6,.22);color:#fcd34d}
+  .pradar-badge-approved{background:rgba(21,128,61,.25);color:#86efac}
+  .pradar-badge-rejected{background:rgba(185,28,28,.25);color:#fca5a5}
+  .pradar-link{color:#7db4ff;font-size:12.8px;line-height:1.5;overflow-wrap:anywhere;word-break:break-all}
+  .pradar-kv{font-size:13px;line-height:1.6;color:#d5e3fb;margin:0 0 8px;overflow-wrap:anywhere;white-space:pre-wrap}
+  .pradar-kv b{color:#93aed9;font-weight:750}
+  .pradar-shot{display:block;max-width:100%;border-radius:11px;margin:8px auto 0;
+    border:1px solid rgba(147,183,255,.28)}
+  .pradar-modal{position:fixed;inset:0;z-index:9999;background:rgba(3,8,23,.78);
+    display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .pradar-modal[hidden]{display:none}
+  .pradar-sheet{background:#101a2c;color:#eaf2ff;width:100%;max-width:560px;max-height:92vh;overflow:auto;
+    border-radius:18px 18px 0 0;border:1px solid rgba(147,183,255,.25);padding:16px 16px 26px;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .pradar-sheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .pradar-sheet-title{font-size:17px;font-weight:800;line-height:1.35;margin:0;overflow-wrap:anywhere}
+  .pradar-close{flex:0 0 auto;border:0;cursor:pointer;width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.1);color:#dbe8ff;font-size:16px;line-height:1}
+
+
+.psec{margin:12px 0;padding:12px;border:1px solid rgba(148,184,255,.22);border-radius:16px;background:rgba(10,22,48,.55)}
+.psec h4{margin:0 0 4px;font-size:14px}.psec p{margin:0 0 10px;font-size:12px;opacity:.72;line-height:1.45}
+.psec-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.psec button{padding:10px;border-radius:12px;border:1px solid rgba(148,184,255,.28);background:transparent;color:inherit;font:inherit;font-weight:700}
+.psec button[aria-pressed="true"]{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.psec button:disabled{opacity:.45}
+.psec-flag{display:block;margin-top:4px;font-size:11px;color:#f5c86b;line-height:1.4}
+.psec-claim{padding:8px 0;border-top:1px solid rgba(148,184,255,.14);font-size:12px}
+.psec-claim code{word-break:break-all;opacity:.75}
+
+</style>
+</head><body><div class="wrap">
 
 <div class="halaman aktif" id="hal-channel">
 <header class="home-head">
@@ -464,7 +549,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 <a href="https://t.me/EARNOBROLAN"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Grup</a>
 <button data-go="market"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Market</button>
 <button data-go="panduan"><span class="bulat w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Panduan</button>
-<button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
+<button data-go="radar"><span class="bulat w-biru">🛰</span>Radar</button>
+ <button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
 <button data-go="undang"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>Undang</button>
 <button data-go="aktif"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>Teraktif</button>
 </div>
@@ -574,6 +660,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 <input class="fee-input" id="fee-wallet" placeholder="Alamat wallet BSC kamu (0x…)" autocomplete="off" autocapitalize="none" spellcheck="false">
 <button class="home-cta" id="fee-klaim" disabled>Belum dibuka</button>
 <div class="fee-pesan" id="fee-pesan"></div>
+<div id="fee-security-admin"></div>
 <div class="fee-catatan">BSC • 1 akun • 1 wallet • FCFS<br><button id="fee-cek-lagi" type="button" style="margin-top:8px;border:1px solid rgba(180,195,220,.2);background:transparent;color:#17d6c2;border-radius:99px;padding:7px 16px;font:800 12px Inter;cursor:pointer">↻ Cek tugas lagi</button></div>
 </div>
 <div class="halaman" id="hal-giveaway">
@@ -597,6 +684,74 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 <div id="ud-isi"></div>
 <p class="fee-catatan">Link undangan dan redeem sudah tidak aktif.</p>
 </div>
+<section id="pradar-root" hidden aria-label="Radar Member">
+  <button type="button" id="pradar-home" class="pradar-btn pradar-btn-ghost" style="margin:0 0 12px">‹ Kembali ke Home</button>
+  <div class="pradar-head">
+    <div class="pradar-head-ico" aria-hidden="true">🛰</div>
+    <div>
+      <h2 class="pradar-title">Radar Member</h2>
+      <p class="pradar-sub">Setor garapan yang beneran cair, pakai link referral kamu.</p>
+    </div>
+  </div>
+
+  <div id="pradar-msg" hidden></div>
+
+  <div class="pradar-tabs" role="tablist">
+    <button type="button" class="pradar-tab" id="pradar-tab-setor" role="tab" aria-selected="true">Setor Garapan</button>
+    <button type="button" class="pradar-tab" id="pradar-tab-mine" role="tab" aria-selected="false">Garapan Saya</button>
+    <button type="button" class="pradar-tab" id="pradar-tab-admin" role="tab" aria-selected="false" hidden>Antrean</button>
+  </div>
+
+  <div id="pradar-panel-setor">
+    <div class="pradar-card">
+      <p class="pradar-how-title">Cara kerja Radar</p>
+      <ol class="pradar-how">
+        <li>Kamu setor garapan + link referral kamu + screenshot bukti cair kamu sendiri.</li>
+        <li>Admin saring dulu, tidak otomatis tayang.</li>
+        <li>Kalau jelas/instan dan beneran cair, admin posting ke channel pakai link referral kamu + nama kamu. Reward kamu dari referral itu, bukan uang dari Pencari Airdrop.</li>
+        <li>1 antrean per orang. Link dobel, screenshot palsu, deposit, atau minta seed phrase ditolak. Tutup data pribadi di screenshot.</li>
+      </ol>
+    </div>
+
+    <div id="pradar-form-note" hidden></div>
+
+    <form id="pradar-form" class="pradar-card" novalidate>
+      <label class="pradar-label" for="pradar-name">Nama garapan *</label>
+      <input class="pradar-input" id="pradar-name" type="text" maxlength="80" autocomplete="off"
+             placeholder="Contoh: Nama aplikasi / event-nya">
+
+      <label class="pradar-label" for="pradar-referral">Link referral kamu *</label>
+      <input class="pradar-input" id="pradar-referral" type="url" maxlength="1000" autocomplete="off"
+             inputmode="url" placeholder="https://…">
+      <p class="pradar-hint">Harus link referral kamu sendiri dan diawali https:// — link inilah yang dipakai kalau disetujui.</p>
+
+      <label class="pradar-label" for="pradar-reward">Reward *</label>
+      <input class="pradar-input" id="pradar-reward" type="text" maxlength="120" autocomplete="off"
+             placeholder="Contoh: 0,5 USDT instan">
+
+      <label class="pradar-label" for="pradar-steps">Langkah *</label>
+      <textarea class="pradar-textarea" id="pradar-steps" maxlength="1000"
+                placeholder="Tulis singkat langkahnya, satu langkah per baris."></textarea>
+
+      <label class="pradar-label" for="pradar-screenshot">Screenshot bukti cair kamu sendiri *</label>
+      <input class="pradar-file" id="pradar-screenshot" type="file" accept="image/jpeg,image/png,image/webp,image/*">
+      <p class="pradar-hint">Bukti cair dari akun kamu sendiri, bukan punya orang lain. Tutup data pribadi dulu
+        (nama lengkap, nomor HP, email, nomor rekening/e-wallet, alamat). Gambar dikecilkan otomatis di HP kamu.
+        Kalau foto HEIC tidak bisa dibuka browser, ubah dulu jadi JPG.</p>
+      <div id="pradar-preview-wrap"></div>
+      <p class="pradar-hint" id="pradar-shot-info"></p>
+
+      <button type="submit" class="pradar-btn pradar-btn-full" id="pradar-submit">Setor ke Admin</button>
+    </form>
+  </div>
+
+  <div id="pradar-panel-mine" hidden></div>
+  <div id="pradar-panel-admin" hidden></div>
+
+  <div class="pradar-modal" id="pradar-modal" hidden>
+    <div class="pradar-sheet" id="pradar-sheet" role="dialog" aria-modal="true"></div>
+  </div>
+</section>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
 <img src="logo.jpg" alt="Pencari Airdrop">
@@ -715,6 +870,15 @@ document.getElementById("cari-panduan").oninput=e=>{
  document.getElementById("panduan-kosong").style.display=ada?"none":"block";
 };
 function bukaTab(nama){
+ if(nama==="radar"){
+  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
+  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal==="channel"));
+  if(tg?.BackButton)tg.BackButton.show();
+  window.scrollTo({top:0});
+  if(window.PencariRadar&&typeof window.PencariRadar.open==="function")window.PencariRadar.open();
+  return;
+ }
+ if(window.PencariRadar&&document.getElementById("pradar-root")&&!document.getElementById("pradar-root").hidden)window.PencariRadar.close();
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  /* Giveaway bukan tab bawah: dibuka dari ikon di home, jadi Channel yang menyala. */
  const tabBawah=["giveaway","aktif","undang"].includes(nama)?"channel":nama;
@@ -732,6 +896,8 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)muatLive()
 
 /* Fee Gratis: status live dari Worker; klaim hanya jalan kalau server membuka. */
 const FEE_API="https://pencari-fee-gratis.aldinnnn396.workers.dev";
+ window.PencariRadarConfig={apiBase:FEE_API};
+ window.PencariKeamananConfig={apiBase:FEE_API};
 const feeEl=id=>document.getElementById(id);
 let feeTugasBeres=false,feeKirim=false,feeMuatJalan=false;
 /* initData cadangan dari hash: kalau telegram-web-app.js gagal dimuat
@@ -751,6 +917,7 @@ async function feeMuat(){
  let s;
  try{const r=await fetch(FEE_API+"/status",{headers:feeHeaders(),cache:"no-store"}); if(!r.ok) throw 0; s=await r.json();}
  catch(_){feeEl("fee-pesan").textContent="Server lagi tidak bisa dihubungi.";feeMuatJalan=false;return;}
+ if(window.PencariKeamanan&&feeEl("fee-security-admin"))window.PencariKeamanan.panelFee(feeEl("fee-security-admin")).catch(()=>{feeEl("fee-security-admin").replaceChildren();});
  feeEl("fee-sisa").textContent=`${s.remaining}/${s.slots}`;
  feeEl("fee-jumlah").textContent=s.amountBnb+" BNB";
  feeEl("fee-bar").style.width=(s.slots?s.remaining/s.slots*100:0)+"%";
@@ -980,8 +1147,11 @@ function gaRender(s){
    s.pending.forEach(p=>{
     isi.append(gaHero(p,false),gaSyaratRingkas(p));
     const baris=buat("div","ga-aksi2");
-    baris.append(gaTombol("Setujui",()=>gaKirim("/giveaway/approve",{id:p.id})),
+    const keamanan=buat("div");let securityMode=p.securityMode==="ketat"?"ketat":"normal";
+    if(window.PencariKeamanan)window.PencariKeamanan.pilihan(keamanan,{mode:securityMode,onChange:m=>{securityMode=m;}});
+    baris.append(gaTombol("Setujui",()=>gaKirim("/giveaway/approve",{id:p.id,securityMode})),
      gaTombol("Tolak",()=>gaKirim("/giveaway/reject",{id:p.id}),"ga-tolak"));
+    isi.append(keamanan);
     isi.append(baris,buat("div","fee-catatan","Selesai "+gaWaktu(p.endsAt)));
    });
   }
@@ -1084,6 +1254,7 @@ function gaDetail(s,g,isi){
 }
 function gaKelola(s,g,box){
  box.append(buat("div","label",s.isAdmin?"Admin":"Giveaway kamu"));
+ if(s.isAdmin&&g.securityMode)box.append(buat("div","fee-catatan","Mode keamanan: "+String(g.securityMode).toUpperCase()));
  if(g.entries&&g.entries.length){
   const panel=buat("section","panel daftar");
   g.entries.forEach(e=>{
@@ -1093,7 +1264,9 @@ function gaKelola(s,g,box){
    if(e.winnerRank)barisNama.append(buat("span","ga-tag","JUARA "+e.winnerRank));
    if(e.disqualified)barisNama.append(buat("span","ga-tag merah","DICORET"));
    if(e.sameIp)barisNama.append(buat("span","ga-tag ip","IP SAMA ×"+e.sameIp));
+   if(s.isAdmin&&e.securityMode)barisNama.append(buat("small","fee-catatan","Mode keamanan: "+e.securityMode.toUpperCase()));
    d.append(barisNama,buat("small","ga-wallet",gaDest(e)));
+   if(s.isAdmin&&window.PencariKeamanan){const flags=buat("div");window.PencariKeamanan.tanda(flags,e.securityFlags);d.append(flags);}
    r.append(buat("span","ga-ava",(e.username||e.firstName||"?").slice(0,1)),d);
    if(g.status!=="drawn")r.append(gaTombol(e.disqualified?"Balikin":"Coret",
      ()=>gaKirim("/giveaway/disqualify",{id:g.id,telegramId:e.telegramId,disqualified:!e.disqualified}),
@@ -1150,7 +1323,9 @@ function gaForm(s,daftar,box){
   {id:"gopay",label:"GOPAY",reward:"E-Wallet GoPay"},
   {id:"shopeepay",label:"SHOPEEPAY",reward:"E-Wallet ShopeePay"}
  ];
- let selectedDestination="usdt-chain-bnb",selectedProvider="semua",extras=[],submitting=false;
+ let selectedDestination="usdt-chain-bnb",selectedProvider="semua",extras=[],submitting=false,securityMode="normal";
+ const securityWrap=buat("div");
+ if(s.isAdmin&&window.PencariKeamanan)window.PencariKeamanan.pilihan(securityWrap,{mode:"normal",onChange:m=>{securityMode=m;}});
  const tujuanBox=buat("div","ga-new-field");
  tujuanBox.append(buat("label",null,"DIKIRIM KE"));
  const destination=buat("div","ga-new-destination");
@@ -1302,6 +1477,7 @@ function gaForm(s,daftar,box){
    rewardType,rewardLabel,
    requirements:{baseChannel:baseState[0],baseGroup:baseState[1],extraChats:extras.map(x=>normalizeChat(x)).filter(Boolean)}
   };
+  if(s.isAdmin)payload.securityMode=securityMode;
   submitting=true;submit.disabled=true;submit.textContent="Mengirim…";
   try{
    const response=await fetch(FEE_API+"/giveaway/create",{method:"POST",headers:feeHeaders(),body:JSON.stringify(payload)});
@@ -1324,7 +1500,7 @@ function gaForm(s,daftar,box){
  };
 
  f.append(kolom("JUDUL",judul,"ga-new-title"),hadiah,tujuanBox,dua,scheduleError,
-  divider,setting,message,submit);
+  securityWrap,divider,setting,message,submit);
  box.append(buat("div","label","Punya kamu"),f);
 }
 /* Deep link dari pengumuman: ?ga=<id> (tombol bot) atau start_param Telegram. */
@@ -1521,4 +1697,670 @@ async function udMuat(){
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden&&gaEl("hal-undang").classList.contains("aktif"))udMuat();});
 
-</script></body></html>
+</script><script>
+
+(function () {
+  "use strict";
+  var cfg = window.PencariKeamananConfig || {};
+  function el(tag, cls, text) { var x = document.createElement(tag);
+    if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function authHeaders() { return { "content-type": "application/json",
+    "x-telegram-init-data": (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData) || "" }; }
+
+  // Pilihan Normal/Ketat. locked=true -> tombol mati.
+  function pilihan(container, o) {
+    o = o || {}; var mode = o.mode === "ketat" ? "ketat" : "normal";
+    container.textContent = "";
+    var box = el("section", "psec");
+    box.append(el("h4", "", "🛡 Keamanan"), el("p", "", o.locked
+      ? "Sudah terkunci karena sudah ada peserta/klaim."
+      : "Normal seperti sekarang. Ketat menolak VPN dan koneksi luar Indonesia."));
+    var row = el("div", "psec-row"), buttons = {};
+    [["normal", "Normal"], ["ketat", "Ketat"]].forEach(function (x) {
+      var b = el("button", "", x[1]); b.type = "button"; b.disabled = Boolean(o.locked);
+      b.setAttribute("aria-pressed", String(mode === x[0]));
+      b.addEventListener("click", function () { mode = x[0];
+        Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute("aria-pressed", String(k === mode)); });
+        if (o.onChange) o.onChange(mode); });
+      buttons[x[0]] = b; row.append(b);
+    });
+    box.append(row); container.append(box);
+    return { get mode() { return mode; } };
+  }
+
+  // Tanda peserta/klaim, hanya dipanggil di tampilan admin.
+  function tanda(container, flags) {
+    (flags || []).forEach(function (f) { container.append(el("span", "psec-flag", "⚠️ " + f)); });
+  }
+
+  // Panel Fee admin: 401/403 = tidak tampil sama sekali.
+  async function panelFee(container) {
+    container.textContent = "";
+    var r = await fetch(cfg.apiBase + "/fee/security", { headers: authHeaders() });
+    if (!r.ok) return;
+    var d = await r.json(), holder = el("div"), list = el("div");
+    container.append(holder, list);
+    pilihan(holder, { mode: d.securityMode, locked: d.locked, onChange: async function (mode) {
+      var x = await fetch(cfg.apiBase + "/fee/security", { method: "POST", headers: authHeaders(),
+        body: JSON.stringify({ securityMode: mode }) });
+      if (!x.ok) panelFee(container); // terkunci/error: tampilkan keadaan server
+    }});
+    (d.flagged || []).forEach(function (c) {
+      var row = el("div", "psec-claim");
+      row.append(el("b", "", "#" + c.slot + " " + (c.username ? "@" + c.username : c.telegramId)),
+        document.createElement("br"), el("code", "", c.wallet));
+      tanda(row, c.securityFlags); list.append(row);
+    });
+  }
+  window.PencariKeamanan = { pilihan: pilihan, tanda: tanda, panelFee: panelFee };
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+
+  /* ===== KONFIGURASI =====
+     RADAR_API_BASE: pakai API base Mini App yang SUDAH ADA.
+     Set window.PencariRadarConfig = { apiBase: API_BASE_YANG_SUDAH_ADA }
+     sebelum script ini, atau ganti placeholder di bawah dengan variabel itu.
+     Jangan hardcode secret/token. */
+  var RADAR_API_BASE = (window.PencariRadarConfig && window.PencariRadarConfig.apiBase) || "__RADAR_API_BASE__";
+
+  var MAX_SHOT_BYTES = 650 * 1024;    // batas server (decoded)
+  var TARGET_SHOT_BYTES = 500 * 1024; // target kompresi di HP
+  var STATUS_LABEL = { pending: "Menunggu", approved: "Disetujui", rejected: "Ditolak" };
+
+  var state = {
+    loaded: false, loading: false, isAdmin: false, username: null,
+    mine: [], queue: [], history: [], tab: "setor",
+    clientRequestId: null, shot: null, submitting: false, acting: false,
+    detailObjectUrl: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = String(text); // selalu textContent: isi user tidak pernah jadi HTML
+    return n;
+  }
+  function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
+  function tg() { return (window.Telegram && window.Telegram.WebApp) || null; }
+  function initData() { var t = tg(); return (t && t.initData) || ""; }
+  function apiBase() { return String(RADAR_API_BASE || "").replace(/\/+$/, ""); }
+
+  function newUuid() {
+    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    var b = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+    else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+
+  function showMsg(kind, text) {
+    var m = $("pradar-msg");
+    if (!text) { m.hidden = true; m.textContent = ""; m.className = ""; return; }
+    m.className = "pradar-msg pradar-msg-" + kind;
+    m.textContent = text;
+    m.hidden = false;
+  }
+
+  function apiFetch(path, options) {
+    options = options || {};
+    var headers = { "x-telegram-init-data": initData() };
+    if (options.json) headers["Content-Type"] = "application/json";
+    return fetch(apiBase() + path, {
+      method: options.method || "GET",
+      headers: headers,
+      body: options.json ? JSON.stringify(options.json) : undefined
+    });
+  }
+
+  function readError(res) {
+    return res.json().catch(function () { return null; }).then(function (j) {
+      if (j && typeof j.error === "string" && j.error) return j.error;
+      if (res.status === 401) return "Sesi Telegram tidak terbaca. Tutup lalu buka lagi Mini App dari Telegram.";
+      if (res.status === 403) return "Halaman ini khusus admin.";
+      if (res.status === 409) return "Link ini sudah pernah disetor / masih ada di antrean.";
+      return "Server menjawab " + res.status + ". Coba lagi sebentar lagi.";
+    });
+  }
+
+  function apiJson(path, options) {
+    if (!apiBase() || apiBase() === "__RADAR_API_BASE__") {
+      return Promise.reject(new Error("API base Radar belum disambungkan ke API base Mini App yang sudah ada."));
+    }
+    return apiFetch(path, options).then(function (res) {
+      if (!res.ok) return readError(res).then(function (msg) { throw new Error(msg); });
+      return res.json();
+    }).catch(function (e) {
+      if (e instanceof TypeError) throw new Error("Koneksi gagal. Cek internet lalu coba lagi.");
+      throw e;
+    });
+  }
+
+  function fmtDate(v) {
+    if (!v) return "";
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return String(v);
+    try { return d.toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { return d.toLocaleString(); }
+  }
+
+  /* ===== TAB ===== */
+  function setTab(tab) {
+    if (tab === "admin" && !state.isAdmin) tab = "setor";
+    state.tab = tab;
+    ["setor", "mine", "admin"].forEach(function (t) {
+      $("pradar-panel-" + t).hidden = t !== tab;
+      $("pradar-tab-" + t).setAttribute("aria-selected", t === tab ? "true" : "false");
+    });
+  }
+
+  /* ===== MUAT DATA ===== */
+  function load() {
+    if (state.loading) return Promise.resolve();
+    state.loading = true;
+    showMsg("info", "Memuat Radar…");
+    return apiJson("/radar").then(function (data) {
+      state.isAdmin = !!data.isAdmin;
+      state.username = data.username || null;
+      state.mine = Array.isArray(data.mine) ? data.mine : [];
+      $("pradar-tab-admin").hidden = !state.isAdmin;
+      if (!state.isAdmin) { state.queue = []; state.history = []; return null; }
+      return apiJson("/radar/admin").then(function (a) {
+        state.queue = Array.isArray(a.queue) ? a.queue : [];
+        state.history = Array.isArray(a.history) ? a.history : [];
+      });
+    }).then(function () {
+      state.loaded = true;
+      showMsg(null, "");
+      renderAll();
+    }).catch(function (e) {
+      showMsg("err", e.message || "Radar gagal dimuat.");
+      renderAll();
+    }).then(function () { state.loading = false; });
+  }
+
+  function renderAll() { renderFormNote(); renderMine(); renderAdmin(); setTab(state.tab); }
+
+  function renderFormNote() {
+    var n = $("pradar-form-note");
+    var text = "";
+    if (state.loaded && !state.username) {
+      text = "Akun Telegram kamu belum punya username. Pasang username dulu di pengaturan Telegram, " +
+             "lalu buka lagi Mini App ini — nama kamu yang nanti ditampilkan kalau garapanmu disetujui.";
+    } else if (state.mine.some(function (i) { return i.status === "pending"; })) {
+      text = "Kamu masih punya 1 garapan yang menunggu disaring admin. Tunggu hasilnya dulu ya, " +
+             "baru bisa setor lagi (1 antrean per orang).";
+    }
+    n.hidden = !text;
+    n.className = text ? "pradar-msg pradar-msg-info" : "";
+    n.textContent = text;
+    updateSubmitBtn();
+  }
+
+  function hasPending() {
+    return state.mine.some(function (i) { return i.status === "pending"; });
+  }
+
+  function updateSubmitBtn() {
+    var b = $("pradar-submit");
+    if (!b) return;
+    var pending = hasPending();
+    b.disabled = state.submitting || pending;
+    b.textContent = state.submitting ? "Mengirim…"
+      : pending ? "Menunggu Hasil Admin"
+      : "Setor ke Admin";
+  }
+
+  /* ===== SCREENSHOT: pratinjau + kompresi di HP =====
+     Terima JPEG/PNG/WebP (dan gambar lain yang bisa dibuka browser).
+     Digambar ulang ke canvas, sisi terpanjang maks 1600px supaya tulisan
+     tetap terbaca, lalu JPEG dengan kualitas diturunkan bertahap sampai
+     <= ~500KB. Kalau masih kebesaran, ukuran diturunkan bertahap. */
+  function decodeImage(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file).catch(function () { return decodeViaImg(file); });
+    }
+    return decodeViaImg(file);
+  }
+  function decodeViaImg(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
+      img.src = url;
+    });
+  }
+  function canvasBlob(canvas, quality) {
+    return new Promise(function (resolve) { canvas.toBlob(resolve, "image/jpeg", quality); });
+  }
+  function drawScaled(src, maxDim) {
+    var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+    if (!w || !h) throw new Error("decode");
+    var scale = Math.min(1, maxDim / Math.max(w, h));
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w * scale));
+    c.height = Math.max(1, Math.round(h * scale));
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff"; // PNG transparan jangan jadi hitam
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(src, 0, 0, c.width, c.height);
+    return c;
+  }
+  function compress(src) {
+    var dims = [1600, 1280, 1080, 900, 720];
+    var qualities = [0.88, 0.82, 0.76, 0.7, 0.64, 0.58, 0.52];
+    var best = null;
+    function tryDim(di) {
+      if (di >= dims.length) return Promise.resolve(best);
+      var canvas = drawScaled(src, dims[di]);
+      function tryQ(qi) {
+        if (qi >= qualities.length) return tryDim(di + 1);
+        return canvasBlob(canvas, qualities[qi]).then(function (blob) {
+          if (!blob) return tryDim(di + 1);
+          if (!best || blob.size < best.size) best = blob;
+          if (blob.size <= TARGET_SHOT_BYTES) return blob;
+          return tryQ(qi + 1);
+        });
+      }
+      return tryQ(0);
+    }
+    return tryDim(0);
+  }
+  function blobToBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result).split(",")[1] || ""); };
+      r.onerror = function () { reject(new Error("Gambar gagal dibaca. Coba pilih lagi.")); };
+      r.readAsDataURL(blob);
+    });
+  }
+  function clearShot() {
+    if (state.shot && state.shot.objectUrl) URL.revokeObjectURL(state.shot.objectUrl);
+    state.shot = null;
+    clear($("pradar-preview-wrap"));
+    $("pradar-shot-info").textContent = "";
+  }
+  function onFileChosen() {
+    var input = $("pradar-screenshot");
+    var file = input.files && input.files[0];
+    clearShot();
+    if (!file) return;
+    if (!/^image\//.test(file.type || "")) {
+      input.value = "";
+      showMsg("err", "File itu bukan gambar. Pilih screenshot JPG, PNG, atau WebP.");
+      return;
+    }
+    $("pradar-shot-info").textContent = "Menyiapkan gambar…";
+    decodeImage(file).then(compress).then(function (blob) {
+      if (!blob) throw new Error("Gambar gagal diproses. Coba screenshot lain.");
+      if (blob.size > MAX_SHOT_BYTES) {
+        throw new Error("Gambar masih terlalu besar setelah dikecilkan. Potong screenshot-nya lalu coba lagi.");
+      }
+      return blobToBase64(blob).then(function (b64) {
+        state.shot = { mime: "image/jpeg", data: b64, bytes: blob.size, objectUrl: URL.createObjectURL(blob) };
+        var img = el("img", "pradar-preview");
+        img.alt = "Pratinjau screenshot bukti cair";
+        img.src = state.shot.objectUrl;
+        $("pradar-preview-wrap").appendChild(img);
+        $("pradar-shot-info").textContent =
+          "Siap dikirim (" + Math.max(1, Math.round(blob.size / 1024)) + " KB). " +
+          "Cek lagi: data pribadi sudah tertutup?";
+        showMsg(null, "");
+      });
+    }).catch(function (e) {
+      input.value = "";
+      clearShot();
+      showMsg("err", (e && e.message === "decode")
+        ? "Browser tidak bisa membuka gambar itu. Kalau ini foto HEIC, ubah dulu jadi JPG lalu pilih lagi."
+        : ((e && e.message) || "Gambar gagal diproses."));
+    });
+  }
+
+  /* ===== KIRIM ===== */
+  function validate(v) {
+    if (hasPending()) return "Kamu masih punya 1 garapan yang menunggu admin. Tunggu hasilnya dulu ya.";
+    if (v.name.length < 3 || v.name.length > 80) return "Nama garapan harus 3–80 karakter.";
+    if (!v.referralUrl || v.referralUrl.length > 1000) return "Link referral kamu wajib diisi (maks 1000 karakter).";
+    var u;
+    try { u = new URL(v.referralUrl); } catch (e) { return "Link referral tidak valid. Salin link lengkapnya ya."; }
+    if (u.protocol !== "https:") return "Link referral harus diawali https://";
+    if (!v.reward || v.reward.length > 120) return "Reward wajib diisi (maks 120 karakter).";
+    if (v.steps.length < 10 || v.steps.length > 1000) return "Langkah harus 10–1000 karakter.";
+    if (!state.shot) return "Screenshot bukti cair kamu sendiri wajib dipilih.";
+    if (state.loaded && !state.username) return "Pasang username Telegram dulu, lalu buka lagi Mini App ini.";
+    return "";
+  }
+
+  function onSubmit(ev) {
+    ev.preventDefault();
+    if (state.submitting) return; // dobel ketuk tidak mengirim dua kali
+    var v = {
+      name: $("pradar-name").value.trim(),
+      referralUrl: $("pradar-referral").value.trim(),
+      reward: $("pradar-reward").value.trim(),
+      steps: $("pradar-steps").value.trim()
+    };
+    var problem = validate(v);
+    if (problem) { showMsg("err", problem); return; }
+
+    /* clientRequestId dibuat SEKALI per formulir dan dipertahankan kalau
+       kiriman gagal / diulang / dobel ketuk, supaya server tahu ini kiriman
+       yang sama. Baru diganti setelah berhasil (formulir baru). */
+    if (!state.clientRequestId) state.clientRequestId = newUuid();
+
+    state.submitting = true;
+    updateSubmitBtn();
+    showMsg("info", "Mengirim ke admin…");
+    apiJson("/radar/submit", {
+      method: "POST",
+      json: {
+        clientRequestId: state.clientRequestId,
+        name: v.name,
+        referralUrl: v.referralUrl,
+        reward: v.reward,
+        steps: v.steps,
+        screenshotMime: state.shot.mime,
+        screenshotData: state.shot.data
+      }
+    }).then(function (data) {
+      state.clientRequestId = newUuid(); // formulir berikutnya = kiriman baru
+      $("pradar-form").reset();
+      clearShot();
+      var okText = data && data.duplicateTap
+        ? "Garapan ini sudah terkirim sebelumnya dan sedang menunggu admin. Tidak perlu kirim lagi."
+        : "Terkirim ✅ Admin saring dulu ya — hasilnya bisa kamu cek di Garapan Saya.";
+      return load().then(function () { setTab("mine"); showMsg("ok", okText); });
+    }).catch(function (e) {
+      /* clientRequestId SENGAJA tidak diganti di sini: coba lagi = kiriman sama. */
+      showMsg("err", e.message || "Gagal mengirim. Coba lagi.");
+    }).then(function () {
+      state.submitting = false;
+      updateSubmitBtn();
+    });
+  }
+
+  /* ===== DAFTAR ===== */
+  function badge(status) {
+    var s = STATUS_LABEL[status] ? status : "pending";
+    return el("span", "pradar-badge pradar-badge-" + s, STATUS_LABEL[s]);
+  }
+  function itemCard(item, showOwner) {
+    var b = el("button", "pradar-item");
+    b.type = "button";
+    var top = el("div", "pradar-item-top");
+    top.appendChild(el("div", "pradar-item-name", item.name || "(tanpa nama)"));
+    top.appendChild(badge(item.status));
+    b.appendChild(top);
+    var meta = [];
+    if (item.reward) meta.push("Reward: " + item.reward);
+    if (showOwner && item.username) meta.push("dari @" + String(item.username).replace(/^@/, ""));
+    if (item.createdAt) meta.push(fmtDate(item.createdAt));
+    b.appendChild(el("div", "pradar-item-meta", meta.join(" · ")));
+    if (item.status === "rejected" && item.rejectionReason) {
+      b.appendChild(el("div", "pradar-item-meta", "Alasan: " + item.rejectionReason));
+    }
+    b.addEventListener("click", function () { openDetail(item); });
+    return b;
+  }
+  function renderMine() {
+    var p = $("pradar-panel-mine");
+    clear(p);
+    if (!state.loaded) { p.appendChild(el("div", "pradar-empty", "Memuat…")); return; }
+    if (!state.mine.length) {
+      p.appendChild(el("div", "pradar-empty",
+        "Belum ada garapan yang kamu setor.\nPunya garapan yang beneran cair? Setor di tab Setor Garapan."));
+      p.firstChild.style.whiteSpace = "pre-line";
+      return;
+    }
+    state.mine.forEach(function (i) { p.appendChild(itemCard(i, false)); });
+  }
+  function renderAdmin() {
+    var p = $("pradar-panel-admin");
+    clear(p);
+    if (!state.isAdmin) return;
+    p.appendChild(el("p", "pradar-section-title", "Menunggu disaring (" + state.queue.length + ")"));
+    if (!state.queue.length) p.appendChild(el("div", "pradar-empty", "Antrean kosong."));
+    state.queue.forEach(function (i) { p.appendChild(itemCard(i, true)); });
+    p.appendChild(el("p", "pradar-section-title", "Riwayat (" + state.history.length + ")"));
+    if (!state.history.length) p.appendChild(el("div", "pradar-empty", "Belum ada riwayat."));
+    state.history.forEach(function (i) { p.appendChild(itemCard(i, true)); });
+  }
+
+  /* ===== SALIN + BUKA LINK ===== */
+  function copyText(text, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = "Tersalin ✅";
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var t = el("textarea");
+      t.value = text;
+      t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { /* user bisa salin manual */ }
+      document.body.removeChild(t);
+    }
+  }
+  function safeHttps(url) {
+    try { return new URL(String(url)).protocol === "https:"; } catch (e) { return false; }
+  }
+  function openReferral(url) {
+    if (!safeHttps(url)) return;
+    var t = tg();
+    if (t && typeof t.openLink === "function") t.openLink(url);
+    else window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  /* ===== DETAIL ===== */
+  function closeDetail() {
+    $("pradar-modal").hidden = true;
+    clear($("pradar-sheet"));
+    if (state.detailObjectUrl) { URL.revokeObjectURL(state.detailObjectUrl); state.detailObjectUrl = null; }
+  }
+  function kv(label, value) {
+    var p = el("p", "pradar-kv");
+    p.appendChild(el("b", null, label + ": "));
+    p.appendChild(document.createTextNode(value == null ? "" : String(value)));
+    return p;
+  }
+  function loadScreenshot(item, wrap) {
+    wrap.appendChild(el("p", "pradar-hint", "Memuat screenshot…"));
+    /* Gambar privat: diambil pakai header auth, lalu blob + object URL.
+       initData tidak pernah ditaruh di URL. */
+    apiFetch("/radar/screenshot?id=" + encodeURIComponent(item.id)).then(function (res) {
+      if (!res.ok) return readError(res).then(function (m) { throw new Error(m); });
+      return res.blob();
+    }).then(function (blob) {
+      clear(wrap);
+      if (state.detailObjectUrl) URL.revokeObjectURL(state.detailObjectUrl);
+      state.detailObjectUrl = URL.createObjectURL(blob);
+      var img = el("img", "pradar-shot");
+      img.alt = "Screenshot bukti cair";
+      img.src = state.detailObjectUrl;
+      wrap.appendChild(img);
+    }).catch(function (e) {
+      clear(wrap);
+      wrap.appendChild(el("p", "pradar-hint", "Screenshot gagal dimuat: " + (e.message || "coba lagi.")));
+    });
+  }
+
+  function openDetail(item) {
+    var sheet = $("pradar-sheet");
+    clear(sheet);
+    if (state.detailObjectUrl) { URL.revokeObjectURL(state.detailObjectUrl); state.detailObjectUrl = null; }
+
+    var top = el("div", "pradar-sheet-top");
+    var left = el("div");
+    left.appendChild(el("h3", "pradar-sheet-title", item.name || "(tanpa nama)"));
+    left.appendChild(badge(item.status));
+    top.appendChild(left);
+    var close = el("button", "pradar-close", "✕");
+    close.type = "button";
+    close.setAttribute("aria-label", "Tutup");
+    close.addEventListener("click", closeDetail);
+    top.appendChild(close);
+    sheet.appendChild(top);
+
+    if (item.username) sheet.appendChild(kv("Dari", "@" + String(item.username).replace(/^@/, "")));
+    sheet.appendChild(kv("Reward", item.reward || "-"));
+    sheet.appendChild(kv("Langkah", item.steps || "-"));
+    if (item.createdAt) sheet.appendChild(kv("Disetor", fmtDate(item.createdAt)));
+    if (item.status === "rejected" && item.rejectionReason) {
+      sheet.appendChild(kv("Alasan ditolak", item.rejectionReason));
+    }
+
+    /* Link referral persis seperti disetor — ditampilkan apa adanya. */
+    sheet.appendChild(el("p", "pradar-section-title", "Link referral"));
+    if (safeHttps(item.referralUrl)) {
+      var a = el("a", "pradar-link", item.referralUrl);
+      a.href = item.referralUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.addEventListener("click", function (ev) {
+        var t = tg();
+        if (t && typeof t.openLink === "function") { ev.preventDefault(); t.openLink(item.referralUrl); }
+      });
+      sheet.appendChild(a);
+      var linkRow = el("div", "pradar-row");
+      var openBtn = el("button", "pradar-btn pradar-btn-ghost", "Buka Link");
+      openBtn.type = "button";
+      openBtn.addEventListener("click", function () { openReferral(item.referralUrl); });
+      var copyBtn = el("button", "pradar-btn pradar-btn-ghost", "Salin Link");
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", function () { copyText(String(item.referralUrl), copyBtn); });
+      linkRow.appendChild(openBtn);
+      linkRow.appendChild(copyBtn);
+      sheet.appendChild(linkRow);
+    } else {
+      sheet.appendChild(el("p", "pradar-kv", String(item.referralUrl || "-") + "  (bukan https, tidak bisa diketuk)"));
+    }
+
+    sheet.appendChild(el("p", "pradar-section-title", "Screenshot bukti cair"));
+    var shotWrap = el("div");
+    sheet.appendChild(shotWrap);
+    loadScreenshot(item, shotWrap);
+
+    /* Draft posting: hanya ada untuk admin pada garapan yang disetujui. */
+    if (state.isAdmin && item.status === "approved" && typeof item.draft === "string" && item.draft) {
+      sheet.appendChild(el("p", "pradar-section-title", "Draft posting channel"));
+      var draft = el("textarea", "pradar-textarea");
+      draft.readOnly = true;
+      draft.rows = 8;
+      draft.value = item.draft;
+      sheet.appendChild(draft);
+      var draftRow = el("div", "pradar-row");
+      var copyDraft = el("button", "pradar-btn", "Salin Draft");
+      copyDraft.type = "button";
+      copyDraft.addEventListener("click", function () { copyText(draft.value, copyDraft); });
+      draftRow.appendChild(copyDraft);
+      sheet.appendChild(draftRow);
+      sheet.appendChild(el("p", "pradar-hint",
+        "Posting manual ya — bot tidak posting sendiri. Cek lagi link-nya sebelum tayang."));
+    }
+
+    /* Aksi admin: hanya untuk yang masih menunggu. */
+    if (state.isAdmin && item.status === "pending") {
+      sheet.appendChild(el("p", "pradar-section-title", "Keputusan admin"));
+      var note = el("div");
+      sheet.appendChild(note);
+      var reasonLabel = el("label", "pradar-label", "Alasan (wajib kalau ditolak)");
+      reasonLabel.htmlFor = "pradar-reason";
+      sheet.appendChild(reasonLabel);
+      var reason = el("textarea", "pradar-textarea");
+      reason.id = "pradar-reason";
+      reason.maxLength = 300;
+      reason.placeholder = "Contoh: screenshot bukan bukti cair / butuh deposit / link dobel";
+      sheet.appendChild(reason);
+
+      var row = el("div", "pradar-row");
+      var approve = el("button", "pradar-btn pradar-btn-ok", "Setujui");
+      var reject = el("button", "pradar-btn pradar-btn-bad", "Tolak");
+      approve.type = "button"; reject.type = "button";
+      row.appendChild(approve);
+      row.appendChild(reject);
+      sheet.appendChild(row);
+
+      function act(action) {
+        if (state.acting) return;
+        var why = reason.value.trim();
+        if (action === "reject" && (why.length < 3 || why.length > 300)) {
+          clear(note);
+          note.appendChild(el("div", "pradar-msg pradar-msg-err", "Isi alasan penolakan dulu (3–300 karakter)."));
+          return;
+        }
+        state.acting = true;
+        approve.disabled = true; reject.disabled = true;
+        approve.textContent = action === "approve" ? "Menyetujui…" : "Setujui";
+        reject.textContent = action === "reject" ? "Menolak…" : "Tolak";
+        var body = { id: item.id, action: action };
+        if (action === "reject") body.reason = why;
+        apiJson("/radar/action", { method: "POST", json: body }).then(function (data) {
+          return load().then(function () {
+            setTab("admin");
+            if (data && data.item) openDetail(data.item); // tampilkan hasil + draft kalau disetujui
+            else closeDetail();
+            showMsg("ok", action === "approve" ? "Disetujui ✅ Draft posting ada di detail ini." : "Ditolak. Alasannya terlihat oleh penyetor.");
+          });
+        }).catch(function (e) {
+          clear(note);
+          note.appendChild(el("div", "pradar-msg pradar-msg-err", e.message || "Aksi gagal. Coba lagi."));
+        }).then(function () {
+          state.acting = false;
+          approve.disabled = false; reject.disabled = false;
+          approve.textContent = "Setujui"; reject.textContent = "Tolak";
+        });
+      }
+      approve.addEventListener("click", function () { act("approve"); });
+      reject.addEventListener("click", function () { act("reject"); });
+    }
+
+    $("pradar-modal").hidden = false;
+  }
+
+  /* ===== PASANG + BUKA ===== */
+  var wired = false;
+  function wire() {
+    if (wired) return;
+    wired = true;
+    $("pradar-home").addEventListener("click", function () { if (typeof window.bukaTab === "function") window.bukaTab("channel"); else close(); });
+    $("pradar-tab-setor").addEventListener("click", function () { setTab("setor"); });
+    $("pradar-tab-mine").addEventListener("click", function () { setTab("mine"); });
+    $("pradar-tab-admin").addEventListener("click", function () { setTab("admin"); });
+    $("pradar-form").addEventListener("submit", onSubmit);
+    $("pradar-screenshot").addEventListener("change", onFileChosen);
+    $("pradar-modal").addEventListener("click", function (ev) {
+      if (ev.target === $("pradar-modal")) closeDetail();
+    });
+    if (!state.clientRequestId) state.clientRequestId = newUuid();
+  }
+
+  function open() {
+    wire();
+    $("pradar-root").hidden = false;
+    var t = tg();
+    if (t && typeof t.ready === "function") { try { t.ready(); } catch (e) {} }
+    return load();
+  }
+  function close() { closeDetail(); $("pradar-root").hidden = true; }
+
+  window.PencariRadar = { open: open, init: open, close: close, reload: load };
+})();
+
+</script>
+<script>
+if(window.__bukaRadarAwal&&window.PencariRadar)window.PencariRadar.open();
+</script>
+</body></html>
