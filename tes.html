@@ -1035,13 +1035,18 @@ function gaDetail(s,g,isi){
       buat("small",null,c.verified===false?"Belum bisa dicek, coba lagi":(c.title||"@"+c.username)));
     a.append(cek,d,buat("span","ga-kecil","Join"));panelSyarat.append(a);});
   isi.append(panelSyarat);
+  const providerTerkunci=g.rewardType==="ewallet"?({
+    "E-Wallet DANA":"DANA","E-Wallet OVO":"OVO",
+    "E-Wallet GoPay":"GoPay","E-Wallet ShopeePay":"ShopeePay"
+   }[g.rewardLabel]||null):null;
   const [labTujuan,ph,mode]=gaJenis[g.rewardType]||
     [(g.rewardLabel||"Tujuan hadiah")+" kamu",(g.rewardLabel||"Tujuan hadiah")+"…","text"];
-  const kolomT=buat("div","ga-field");kolomT.append(buat("label",null,labTujuan));
-  const inp=buat("input","fee-input");inp.id="ga-tujuan";inp.placeholder=ph;inp.inputMode=mode;
+  const kolomT=buat("div","ga-field");
+  kolomT.append(buat("label",null,providerTerkunci?"NOMOR "+providerTerkunci.toUpperCase()+" KAMU":labTujuan));
+  const inp=buat("input","fee-input");inp.id="ga-tujuan";inp.placeholder=providerTerkunci?"08...":ph;inp.inputMode=mode;
   inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;
   let provider=null;
-  if(g.rewardType==="ewallet"){
+  if(g.rewardType==="ewallet"&&!providerTerkunci){
    provider=buat("select","fee-input");provider.id="ga-provider";
    ["DANA","OVO","GoPay","ShopeePay"].forEach(x=>{const o=buat("option",null,x);o.value=x;provider.append(o);});
    const barisEw=buat("div","ga-baris-ew");barisEw.append(provider,inp);kolomT.append(barisEw);
@@ -1050,7 +1055,7 @@ function gaDetail(s,g,isi){
   const tugas=Array.isArray(g._syarat)&&g._syarat.length&&g._syarat.every(c=>c.joined&&c.verified!==false);
   const b=gaTombol(!s.authed?"Buka dari bot Telegram":!g._syarat?"Mengecek tugas…":tugas?"Ikut Giveaway":"Selesaikan tugas dulu",
     ()=>gaKirim("/giveaway/join",{id:g.id,destination:inp.value.trim(),
-      ...(provider?{destinationDetail:provider.value}:{})}));
+      ...(provider?{destinationDetail:provider.value}:providerTerkunci?{destinationDetail:providerTerkunci}:{})}));
   b.disabled=!tugas; isi.append(b);
   const cek=buat("div","fee-catatan");
   const cb=buat("button","ga-kecil","↻ Cek tugas lagi");cb.onclick=()=>{g._syarat=null;g._syaratGagal=false;gaRender(s);gaCekSyarat(s,g);};cek.append(cb);isi.append(cek);
@@ -1323,11 +1328,13 @@ function gaForm(s,daftar,box){
  box.append(buat("div","label","Punya kamu"),f);
 }
 /* Deep link dari pengumuman: ?ga=<id> (tombol bot) atau start_param Telegram. */
-{const mentah=new URLSearchParams(location.search).get("ga")||
+{const params=new URLSearchParams(location.search);
+ const mentah=params.get("ga")||
   tg?.initDataUnsafe?.start_param||
   new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam")||"";
  const m=String(mentah).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
- if(m){gaPilih=m[0];bukaTab("giveaway");}}
+ if(m){gaPilih=m[0];bukaTab("giveaway");}
+ else if(!params.has("ga")&&params.get("tab")==="fee"){bukaTab("fee");}}
 /* Data sudah diambil dari <head>; render sekarang juga. */
 gaMuat(); /* fetch-nya sudah jalan dari <head> */
 /* Member Teraktif: ikon saja di home, podium + top 20 di halamannya
