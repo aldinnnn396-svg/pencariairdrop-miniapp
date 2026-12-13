@@ -1510,7 +1510,8 @@ function gaForm(s,daftar,box){
   new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam")||"";
  const m=String(mentah).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
  if(m){gaPilih=m[0];bukaTab("giveaway");}
- else if(!params.has("ga")&&params.get("tab")==="fee"){bukaTab("fee");}}
+ else if(!params.has("ga")&&params.get("tab")==="fee"){bukaTab("fee");}
+ else if(!params.has("ga")&&params.get("tab")==="radar"){window.__bukaRadarAwal=true;}}
 /* Data sudah diambil dari <head>; render sekarang juga. */
 gaMuat(); /* fetch-nya sudah jalan dari <head> */
 /* Member Teraktif: ikon saja di home, podium + top 20 di halamannya
@@ -2361,6 +2362,6 @@ document.addEventListener("visibilitychange",()=>{
 
 </script>
 <script>
-if(window.__bukaRadarAwal&&window.PencariRadar)window.PencariRadar.open();
+if(window.__bukaRadarAwal&&window.PencariRadar&&typeof window.bukaTab==="function")bukaTab("radar");
 </script>
 </body></html>
