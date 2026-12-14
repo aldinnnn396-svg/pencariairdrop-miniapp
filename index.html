@@ -442,6 +442,108 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 }
 
 </style><style>
+/* Red Packet + Dompet component CSS (verbatim package). */
+/* Red Packet + Dompet: merah-emas elegan, mobile-first, tanpa aset eksternal. */
+.rp-wrap{display:grid;gap:16px;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:560px;margin:0 auto}
+.rp-wrap *{box-sizing:border-box}
+.rp-hero,.rp-card{border-radius:24px;padding:22px 20px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.rp-hero{position:relative;overflow:hidden;text-align:center;color:#fff7e6;
+  background:
+    radial-gradient(circle at 50% -10%,rgba(255,205,92,.45),transparent 55%),
+    radial-gradient(circle at 12% 88%,rgba(255,120,90,.35),transparent 45%),
+    linear-gradient(160deg,#8f1024 0%,#c91836 48%,#6d0a1e 100%);
+  border:1px solid rgba(255,211,130,.65)}
+.rp-hero::before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,211,130,.35);border-radius:18px;pointer-events:none}
+.rp-card{background:linear-gradient(165deg,#241426,#171021);border:1px solid rgba(255,211,130,.28)}
+.rp-hero h2,.rp-card h2{margin:8px 0 6px;font-size:24px;letter-spacing:.2px}
+.rp-card h3,.rp-hero h3{margin:18px 0 8px;font-size:16px;color:#ffd782;text-align:left}
+.rp-wrap p{line-height:1.55;margin:8px 0}
+.rp-amplop{position:relative;width:132px;height:168px;margin:6px auto 14px;border-radius:16px;
+  background:linear-gradient(165deg,#e8263f,#a30f27 70%);
+  border:2px solid #f3c566;box-shadow:0 18px 34px rgba(0,0,0,.4),inset 0 0 0 5px rgba(255,211,130,.18)}
+.rp-flap{position:absolute;inset:0 0 auto;height:58px;background:linear-gradient(180deg,#f04455,#c91836);
+  clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transform-origin:top}
+.rp-koin{position:absolute;left:50%;top:62px;transform:translate(-50%,-50%);width:58px;height:58px;
+  display:grid;place-items:center;border-radius:50%;font-weight:900;font-size:14px;color:#6d3b00;
+  background:radial-gradient(circle at 35% 30%,#fff0bd,#f3c566 55%,#c98a1d);
+  border:2px solid #ffe2a0;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.rp-amplop-teks{position:absolute;left:0;right:0;bottom:20px;font-size:11px;font-weight:800;
+  letter-spacing:3px;color:#ffd782}
+.rp-terbuka .rp-flap{animation:rp-buka .7s ease both}
+.rp-terbuka .rp-koin{animation:rp-naik .7s ease both}
+.rp-berdenyut{animation:rp-denyut 1.4s ease-in-out infinite}
+@keyframes rp-buka{to{transform:rotateX(72deg);opacity:.55}}
+@keyframes rp-naik{0%{transform:translate(-50%,-50%) scale(1)}55%{transform:translate(-50%,-105%) scale(1.14)}100%{transform:translate(-50%,-88%) scale(1.06)}}
+@keyframes rp-denyut{50%{transform:translateY(-5px)}}
+.rp-pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;
+  letter-spacing:.6px;text-transform:uppercase;background:rgba(0,0,0,.28);color:#ffd9d9;border:1px solid rgba(255,211,130,.4)}
+.rp-hidup{color:#bbf7d0}
+.rp-angka{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin:16px 0 6px}
+.rp-angka div{background:rgba(0,0,0,.24);border:1px solid rgba(255,211,130,.25);border-radius:16px;padding:12px 6px}
+.rp-angka b{display:block;font-size:19px;color:#ffe2a0;overflow-wrap:anywhere}
+.rp-angka b span{font-size:13px;color:#f3c9c9}
+.rp-angka small{font-size:11px;color:#f3c9c9}
+.rp-hasil{display:grid;gap:3px;margin:16px 0 4px;padding:16px;border-radius:18px;text-align:center;
+  background:rgba(0,0,0,.3);border:1px solid #f3c566}
+.rp-hasil b{font-size:30px;color:#ffd782;overflow-wrap:anywhere}
+.rp-hasil .rp-kode{font-size:24px;letter-spacing:1px}
+.rp-hasil small,.rp-hasil span{color:#f3d9d9;font-size:13px}
+.rp-label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700;color:#ffd782;text-align:left}
+.rp-wrap input,.rp-wrap select,.rp-wrap textarea{width:100%;border:1px solid rgba(255,211,130,.4);
+  border-radius:14px;padding:14px;background:rgba(0,0,0,.32);color:#fff;font-size:16px;font-family:inherit}
+.rp-wrap textarea{font-size:13px;line-height:1.5;resize:vertical}
+.rp-wrap input::placeholder{color:#b9a3b4}
+.rp-wrap button,.rp-link{display:block;width:100%;border:0;border-radius:15px;padding:15px;margin-top:10px;
+  background:linear-gradient(90deg,#e11d48,#f59e0b);color:#fff;font-size:16px;font-weight:800;
+  text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;min-height:52px}
+.rp-wrap button:active{transform:translateY(1px)}
+.rp-wrap button:disabled{opacity:.55}
+.rp-wrap .rp-polos{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25)}
+.rp-wrap .rp-utama{box-shadow:0 10px 24px rgba(225,29,72,.35)}
+.rp-small{font-size:13px;color:#cdb8c5;overflow-wrap:anywhere}
+.rp-hero .rp-small{color:#f3c9c9}
+.rp-list{display:grid;gap:8px;padding:0;margin:0;list-style:none;text-align:left}
+.rp-list li{display:flex;justify-content:space-between;gap:12px;overflow-wrap:anywhere;
+  background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;font-size:14px}
+.rp-list small{color:#cdb8c5}
+.rp-tutorial ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}
+.rp-tutorial li{display:flex;gap:12px;align-items:flex-start}
+.rp-tutorial li p{margin:2px 0 0;font-size:14px;color:#e4d5e8}
+.rp-nomor{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+  font-weight:900;color:#6d3b00;background:radial-gradient(circle at 35% 30%,#fff0bd,#f3c566 60%,#c98a1d)}
+.rp-jujur{margin-top:16px;padding:14px;border-radius:16px;background:rgba(255,211,130,.08);
+  border:1px dashed rgba(255,211,130,.45);font-size:13px;color:#f0e2d2}
+.rp-saldo{font-size:38px;font-weight:900;color:#ffd782;overflow-wrap:anywhere;line-height:1.1}
+.rp-saldo span{font-size:18px}
+.rp-rupiah{color:#bbf7d0;font-weight:700}
+.rp-progress{height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0 6px}
+.rp-progress span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e11d48,#f59e0b)}
+.rp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.rp-tabs button{margin:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:15px}
+.rp-tabs button.rp-aktif{background:linear-gradient(90deg,#e11d48,#f59e0b);border-color:transparent}
+.rp-preview,.rp-pending,.rp-antre{margin-top:14px;padding:16px;border-radius:18px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,211,130,.35)}
+.rp-pending{border-color:rgba(245,158,11,.65)}
+.rp-pecah{overflow-wrap:anywhere}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.rp-grid div{background:rgba(255,255,255,.06);border-radius:14px;padding:11px}
+.rp-grid small{display:block;color:#cdb8c5;font-size:11px;margin-bottom:3px}
+.rp-grid b{overflow-wrap:anywhere;font-size:14px}
+.rp-bayar{color:#ffd782;font-size:19px}
+.rp-wrap .rp-baris{display:flex;justify-content:space-between;gap:10px;text-align:left;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600;padding:13px}
+.rp-konfirm{margin-top:10px;padding:12px;border-radius:14px;background:rgba(245,158,11,.12);
+  border:1px solid rgba(245,158,11,.55)}
+.rp-pesan{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.35);text-align:center;font-weight:700}
+.rp-error{color:#fecdd3}.rp-ok{color:#bbf7d0}
+.rp-list li.rp-penerima{display:grid}
+.rp-penerima div{display:flex;justify-content:space-between;gap:12px}
+.rp-tanda{color:#fde68a!important;line-height:1.45}
+@media (prefers-reduced-motion:reduce){
+  .rp-wrap *, .rp-wrap *::before, .rp-wrap *::after{animation:none!important;transition:none!important}
+}
+
+</style><style>
 
   #pradar-root{box-sizing:border-box;max-width:560px;margin:0 auto;padding:14px 14px 28px;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eaf2ff;
@@ -553,6 +655,9 @@ input[type=datetime-local].fee-input{color-scheme:dark}
  <button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
 <button data-go="undang"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>Undang</button>
 <button data-go="aktif"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>Teraktif</button>
+
+ <button type="button" data-go="redpacket"><span class="bulat" style="color:#ffd782;background:rgba(201,24,54,.16);border-color:rgba(255,211,130,.35)">🧧</span>Red Packet</button>
+ <button type="button" data-go="redpacket"><span class="bulat" style="color:#ffd782;background:rgba(201,24,54,.16);border-color:rgba(255,211,130,.35)">👛</span>Dompet</button>
 </div>
 
 
@@ -683,6 +788,10 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 <div class="tk-awas"><b>END</b> — Reward dan aktivitas referral sudah berakhir.</div>
 <div id="ud-isi"></div>
 <p class="fee-catatan">Link undangan dan redeem sudah tidak aktif.</p>
+</div>
+<div class="halaman" id="hal-redpacket">
+ <button class="ga-kembali" type="button" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
+ <div id="red-packet-root"></div>
 </div>
 <section id="pradar-root" hidden aria-label="Radar Member">
   <button type="button" id="pradar-home" class="pradar-btn pradar-btn-ghost" style="margin:0 0 12px">‹ Kembali ke Home</button>
@@ -878,6 +987,23 @@ function bukaTab(nama){
   if(window.PencariRadar&&typeof window.PencariRadar.open==="function")window.PencariRadar.open();
   return;
  }
+  if(nama==="redpacket"){
+   if(window.PencariRadar&&document.getElementById("pradar-root")&&!document.getElementById("pradar-root").hidden)window.PencariRadar.close();
+   document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
+   document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal==="channel"));
+   document.getElementById("hal-redpacket").classList.add("aktif");
+   if(tg?.BackButton)tg.BackButton.show();
+   window.scrollTo({top:0});
+   if(!window.__redPacketMounted){
+    window.__redPacketMounted=true;
+    window.mountRedPacket({
+     root:document.querySelector("#red-packet-root"),
+     apiBase:"https://pencari-fee-gratis.aldinnnn396.workers.dev",
+     initData:window.Telegram?.WebApp?.initData||""
+    });
+   }
+   return;
+  }
  if(window.PencariRadar&&document.getElementById("pradar-root")&&!document.getElementById("pradar-root").hidden)window.PencariRadar.close();
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  /* Giveaway bukan tab bawah: dibuka dari ikon di home, jadi Channel yang menyala. */
@@ -2363,5 +2489,466 @@ document.addEventListener("visibilitychange",()=>{
 </script>
 <script>
 if(window.__bukaRadarAwal&&window.PencariRadar&&typeof window.bukaTab==="function")bukaTab("radar");
+</script>
+<script>
+/* Red Packet + Dompet component JS (verbatim package). */
+// Komponen bersih Red Packet + Dompet (Mini App saja).
+// Backend satu-satunya sumber saldo, minimum, harga, claim, dan WD.
+// Dompet = catatan saldo hadiah dari admin, bukan deposit: tidak ada
+// top-up, entry berbayar, atau kirim antar user di sini.
+(function () {
+  const esc = (v) => String(v ?? "").replace(/[&<>\"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+  const LABEL_PROVIDER = { DANA: "DANA", OVO: "OVO", GOPAY: "GoPay",
+    SHOPEEPAY: "ShopeePay" };
+  const LABEL_STATUS = { active: "🟢 Aktif", habis: "✅ Habis",
+    closed: "🔴 Ditutup", expired: "⌛ Kedaluwarsa",
+    reserved: "⏳ Proses", signed: "⏳ Proses", broadcast: "⏳ Proses",
+    confirmed: "✅ Terkirim", refunded: "↩️ Gagal, saldo balik",
+    manual_pending: "⏳ Menunggu admin", paid: "✅ Sudah dibayar" };
+
+  window.mountRedPacket = function ({ root, apiBase, initData }) {
+    if (!root) return;
+    let data = null, admin = null, pesan = "", sibuk = false;
+    let hasilClaim = null, previewWd = null, metode = "crypto";
+    let formAdmin = { totalBnb: "", count: 5, mode: "acak", hours: 6, securityMode: "normal" };
+    let previewAdmin = null, aktivasi = null, detail = null;
+    let konfirmasi = null, timer = null, galatMuat = "";
+
+    const api = async (path, body) => {
+      const r = await fetch(apiBase + path, {
+        method: body ? "POST" : "GET",
+        headers: { "content-type": "application/json",
+          "x-telegram-init-data": initData || "" },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "Lagi sibuk, coba lagi ya.");
+      return j;
+    };
+    const waktu = (ms) => new Date(ms).toLocaleString("id-ID", {
+      timeZone: "Asia/Jakarta", day: "numeric", month: "short",
+      hour: "2-digit", minute: "2-digit" }) + " WIB";
+    const hitungMundur = (ms) => {
+      let d = Math.max(0, Math.floor((ms - Date.now()) / 1000));
+      const j = Math.floor(d / 3600); d %= 3600;
+      const m = Math.floor(d / 60), s = d % 60;
+      return (j ? j + "j " : "") + m + "m " + String(s).padStart(2, "0") + "d";
+    };
+    const modeTeks = (m) => m === "acak" ? "🎲 Acak" : "⚖️ Sama rata";
+    const keamananTeks = (m) => m === "ketat" ? "🛡 Ketat" : "Normal";
+
+    function kartuPacket() {
+      const p = data.packet;
+      const amplop = `<div class="rp-amplop ${hasilClaim ? "rp-terbuka" : ""}" aria-hidden="true">
+          <div class="rp-flap"></div><div class="rp-koin">BNB</div>
+          <div class="rp-amplop-teks">RED PACKET</div></div>`;
+      if (!p) return `<section class="rp-hero rp-kosong">${amplop}
+        <div class="rp-pill">Belum ada yang aktif</div>
+        <h2>Red Packet</h2>
+        <p>Admin belum membuka amplop baru. Pantau channel
+        <b>@Pencariairdrop6</b> ya, kodenya diumumkan di sana.</p></section>`;
+      return `<section class="rp-hero">${amplop}
+        <div class="rp-pill rp-hidup">● Sedang aktif</div>
+        <h2>Red Packet</h2>
+        <div class="rp-angka">
+          <div><b>${p.remaining}<span>/${p.envelopes}</span></b><small>amplop tersisa</small></div>
+          <div><b id="rp-countdown">${hitungMundur(p.expiresAt)}</b><small>lagi berakhir</small></div>
+          <div><b>${esc(p.totalBnb)}</b><small>BNB · ${modeTeks(p.mode)}</small></div>
+        </div>
+        ${hasilClaim ? `<div class="rp-hasil" role="status">
+            <small>Selamat! Amplop kamu</small>
+            <b>${esc(hasilClaim.amountBnb)} BNB</b>
+            ${hasilClaim.rupiah ? `<span>sekitar ${esc(hasilClaim.rupiah)}</span>` : ""}
+            <span>Sudah masuk Dompet di bawah.</span></div>`
+        : `<label class="rp-label" for="rp-code">Kode dari admin</label>
+          <input id="rp-code" autocomplete="off" autocapitalize="characters"
+            placeholder="RP-ABCDE-FGHJK">
+          <button class="rp-utama" id="rp-claim" ${sibuk ? "disabled" : ""}>
+            ${sibuk ? "Membuka…" : "🧧 Buka Amplop"}</button>
+          <p class="rp-small">1 akun · 1 IP · siapa cepat dia dapat.
+          Kode jangan dibagikan ke orang lain.</p>`}
+        ${p.recipients?.length ? `<h3>Sudah dapat</h3>
+          <ul class="rp-list">${p.recipients.map((r, i) =>
+            `<li><span>${i + 1}. @${esc(r.username)}</span><b>${esc(r.amountBnb)} BNB</b></li>`).join("")}</ul>` : ""}
+      </section>`;
+    }
+
+    function tutorial() {
+      const min = esc(data.wallet.minimumWdBnb);
+      const langkah = [
+        ["Join dulu", "Masuk channel @Pencariairdrop6 dan grup @EARNOBROLAN, dan pasang username Telegram."],
+        ["Masukkan kode", "Kode Red Packet diumumkan admin. Tempel kodenya di kartu amplop di atas."],
+        ["Buka amplop", "Isi amplop langsung masuk catatan saldo Dompet kamu. Belum dikirim ke wallet."],
+        ["Kumpulkan", `WD bisa kalau saldo sudah ${min} BNB. Kurang dari itu, tunggu Red Packet berikutnya.`],
+        ["WD", "Crypto BNB (BSC) dikirim otomatis, atau e-wallet dibayar manual oleh admin."],
+      ];
+      return `<section class="rp-card rp-tutorial">
+        <h2>📖 Cara Kerjanya</h2>
+        <ol>${langkah.map(([j, t], i) => `<li>
+          <span class="rp-nomor">${i + 1}</span>
+          <div><b>${j}</b><p>${t}</p></div></li>`).join("")}</ol>
+        <div class="rp-jujur">
+          <p><b>Dompet ini catatan saldo hadiah</b>, bukan deposit dan bukan
+          wallet on-chain. Uangnya dari admin.</p>
+          <p>Tidak bisa top-up, tidak bisa kirim ke user lain, dan tidak ada
+          biaya ikut. 1 akun · 1 IP tiap Red Packet.</p>
+          <p>Cek alamat wallet atau nomor e-wallet baik-baik sebelum
+          konfirmasi. WD e-wallet menunggu admin membayar manual, jadi
+          tidak seinstan crypto.</p>
+        </div></section>`;
+    }
+
+    function kartuDompet() {
+      const d = data.wallet;
+      const cukup = BigInt(d.balanceWei) >= BigInt(d.minimumWdWei);
+      const persen = d.minimumWdWei === "0" ? 100
+        : Math.min(100, Number(BigInt(d.balanceWei) * 100n / BigInt(d.minimumWdWei)));
+      let aksi = "";
+      if (d.pending) {
+        const w = d.pending;
+        aksi = `<div class="rp-pending">
+          <b>${LABEL_STATUS[w.status] || "⏳ Proses"}</b>
+          <p>WD <b>${esc(w.amountBnb)} BNB</b>${w.method === "ewallet"
+            ? ` ke ${esc(LABEL_PROVIDER[w.provider] || w.provider)}
+               <b>${esc(w.number)}</b> sebesar <b>${esc(w.rupiahText)}</b>.
+               Admin yang membayar manual, tunggu ya. Jangan buat WD baru.`
+            : ` ke wallet BSC kamu lagi proses di jaringan. Jangan buat WD baru.`}</p>
+          <button id="rp-retry" ${sibuk ? "disabled" : ""}>↻ Cek Lagi</button>
+          ${w.txUrl ? `<a class="rp-link" href="${esc(w.txUrl)}" target="_blank" rel="noopener">Bukti Transaksi</a>` : ""}
+        </div>`;
+      } else if (previewWd) {
+        const p = previewWd;
+        aksi = `<div class="rp-preview">
+          <h3>Cek dulu sebelum WD</h3>
+          <p>Nominal: <b>${esc(p.amountBnb)} BNB</b> (seluruh saldo)</p>
+          ${p.method === "ewallet"
+            ? `<p>Diterima: <b>${esc(p.rupiahText)}</b> di
+               <b>${esc(LABEL_PROVIDER[p.provider] || p.provider)} ${esc(p.number)}</b></p>
+               <p class="rp-small">${esc(p.note || "")}</p>`
+            : `<p>Ke wallet BSC:<br><b class="rp-pecah">${esc(p.wallet)}</b></p>
+               <p class="rp-small">Dikirim otomatis. Gas tidak dipotong dari nominal ini.</p>`}
+          <p class="rp-small">Sesudah konfirmasi tidak bisa dibatalkan sendiri.</p>
+          <button class="rp-utama" id="rp-wd-confirm" ${sibuk ? "disabled" : ""}>✅ Ya, WD Sekarang</button>
+          <button class="rp-polos" id="rp-wd-cancel" ${sibuk ? "disabled" : ""}>Batal</button>
+        </div>`;
+      } else if (!cukup) {
+        aksi = `<div class="rp-progress" aria-label="${persen}% menuju minimum WD">
+            <span style="width:${persen}%"></span></div>
+          <p class="rp-small">${persen}% menuju minimum WD
+          <b>${esc(d.minimumWdBnb)} BNB</b>. Buka amplop lagi di Red Packet berikutnya ya.</p>`;
+      } else {
+        aksi = `<div class="rp-tabs" role="tablist">
+            <button id="rp-tab-crypto" class="${metode === "crypto" ? "rp-aktif" : ""}">🪙 Crypto BNB</button>
+            <button id="rp-tab-ewallet" class="${metode === "ewallet" ? "rp-aktif" : ""}">📱 E-Wallet</button>
+          </div>
+          ${metode === "crypto"
+            ? `<label class="rp-label" for="rp-wallet">Alamat wallet BSC kamu</label>
+               <input id="rp-wallet" autocomplete="off" placeholder="0x...">
+               <p class="rp-small">Otomatis masuk wallet. Jangan kirim seed phrase atau private key.</p>`
+            : `<label class="rp-label" for="rp-provider">E-wallet</label>
+               <select id="rp-provider">${(d.ewalletProviders || []).map((x) =>
+                 `<option value="${esc(x)}">${esc(LABEL_PROVIDER[x] || x)}</option>`).join("")}</select>
+               <label class="rp-label" for="rp-number">Nomor HP e-wallet kamu</label>
+               <input id="rp-number" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
+               <p class="rp-small">Dibayar manual oleh admin dalam rupiah. Nomor cuma dilihat kamu dan admin.</p>`}
+          <button class="rp-utama" id="rp-wd-preview" ${sibuk ? "disabled" : ""}>💸 WD Seluruh Saldo</button>`;
+      }
+      const riwayat = d.history?.length
+        ? `<h3>Riwayat</h3><ul class="rp-list">${d.history.slice(0, 8).map((r) => {
+            const w = r.withdrawal;
+            const label = r.kind === "claim" ? "🧧 Red Packet"
+              : r.kind === "wd_refund" ? "↩️ WD gagal, saldo balik"
+              : w?.method === "ewallet"
+                ? `📱 WD ${esc(LABEL_PROVIDER[w.provider] || w.provider || "")} · ${LABEL_STATUS[w.status] || ""}`
+                : `🪙 WD crypto · ${LABEL_STATUS[w?.status] || "⏳ Proses"}`;
+            return `<li><span>${label}<br><small>${waktu(r.createdAt)}</small></span>
+              <b>${r.kind === "wd_reserve" ? "−" : "+"}${esc(r.amountBnb)} BNB</b></li>`;
+          }).join("")}</ul>`
+        : `<p class="rp-small">Belum ada riwayat. Buka amplop pertama kamu di atas.</p>`;
+      return `<section class="rp-card" id="rp-dompet">
+        <h2>👛 Dompet</h2>
+        <div class="rp-saldo">${esc(d.balanceBnb)} <span>BNB</span></div>
+        ${d.rupiah ? `<p class="rp-rupiah">sekitar ${esc(d.rupiah)}</p>` : ""}
+        <p class="rp-small">Catatan saldo hadiah · minimum WD ${esc(d.minimumWdBnb)} BNB</p>
+        ${aksi}${riwayat}</section>`;
+    }
+
+    function tombolKonfirmasi(kunci, label, kelas = "") {
+      return konfirmasi === kunci
+        ? `<div class="rp-konfirm"><p><b>Yakin?</b></p>
+             <button class="rp-utama" data-ya="${esc(kunci)}" ${sibuk ? "disabled" : ""}>✅ Ya, ${esc(label)}</button>
+             <button class="rp-polos" data-batal="1">Batal</button></div>`
+        : `<button class="${kelas}" data-tanya="${esc(kunci)}" ${sibuk ? "disabled" : ""}>${esc(label)}</button>`;
+    }
+
+    function panelAdmin() {
+      if (!data.isAdmin) return "";
+      if (!admin) return `<section class="rp-card"><h2>🛠 Panel Bram</h2>
+        <p class="rp-small">Memuat panel…</p></section>`;
+      const c = admin.reserves;
+      const cadangan = c ? `<div class="rp-grid">
+          <div><small>Fee wallet</small><b>${esc(c.feeWalletBnb)} BNB</b></div>
+          <div><small>Tercadang</small><b>${esc(c.reservedBnb)} BNB</b></div>
+          <div><small>Bebas</small><b>${esc(c.freeBnb)} BNB</b></div>
+          <div><small>Saldo user belum WD</small><b>${esc(c.userBalanceBnb)} BNB · ${c.usersWithBalance} user</b></div>
+          <div><small>Cadangan Fee sekarang</small><b>${esc(c.feeReservedBnb)} BNB</b></div>
+          <div><small>WD pending</small><b>${c.pendingWithdrawals}</b></div>
+        </div>` : `<p class="rp-error">${esc(admin.reservesError || "Cadangan tidak bisa dicek.")}</p>`;
+
+      let buatPacket = "";
+      if (aktivasi) {
+        buatPacket = `<div class="rp-hasil"><small>Red Packet aktif! Kodenya</small>
+          <b class="rp-kode">${esc(aktivasi.code)}</b>
+          <span>${esc(aktivasi.packet.totalBnb)} BNB · ${aktivasi.packet.envelopes} amplop ·
+          ${keamananTeks(aktivasi.packet.securityMode)} ·
+          berakhir ${waktu(aktivasi.packet.expiresAt)}</span></div>
+          <label class="rp-label" for="rp-copy">Teks siap salin buat channel</label>
+          <textarea id="rp-copy" rows="7" readonly>${esc(aktivasi.copyText)}</textarea>
+          <button class="rp-utama" id="rp-salin">📋 Salin Teks</button>`;
+      } else if (admin.active) {
+        const p = admin.active;
+        buatPacket = `<p>🟢 Aktif: <b>${esc(p.code)}</b> · ${keamananTeks(p.securityMode)} ·
+          sisa ${p.remaining}/${p.envelopes} ·
+          berakhir ${waktu(p.expiresAt)}</p>
+          <p class="rp-small">Satu packet saja. Tutup dulu kalau mau buat baru.</p>
+          ${tombolKonfirmasi("close:" + p.id, "🔴 Tutup Sekarang")}`;
+      } else if (previewAdmin) {
+        const p = previewAdmin;
+        buatPacket = `<div class="rp-preview"><h3>Preview — belum aktif</h3>
+          <p>Total <b>${esc(p.totalBnb)} BNB</b>${p.totalRupiah ? ` (sekitar ${esc(p.totalRupiah)})` : ""} ·
+             ${p.count} amplop · ${modeTeks(p.mode)} · ${p.hours} jam ·
+             keamanan <b>${keamananTeks(p.securityMode)}</b></p>
+          <p>Tiap amplop: <b>${p.envelopeMinWei === p.envelopeMaxWei
+            ? esc(p.envelopeMinBnb) + " BNB"
+            : esc(p.envelopeMinBnb) + " sampai " + esc(p.envelopeMaxBnb) + " BNB"}</b></p>
+          <p>Estimasi gas WD crypto semua amplop: ${esc(p.gasBnb)} BNB<br>
+             Perlu bebas: <b>${esc(p.requiredBnb)} BNB</b><br>
+             Fee wallet ${esc(p.feeWalletBnb)} · tercadang ${esc(p.reservedBnb)} ·
+             bebas <b>${esc(p.freeBnb)} BNB</b><br>
+             Kedaluwarsa ${waktu(p.expiresAt)}</p>
+          ${p.enough
+            ? `<button class="rp-utama" id="rp-activate" ${sibuk ? "disabled" : ""}>✅ Ya, Aktifkan Red Packet</button>`
+            : `<p class="rp-error">⚠️ Saldo bebas kurang. Isi fee wallet dulu, packet tidak diaktifkan.</p>`}
+          <button class="rp-polos" id="rp-admin-cancel">Ubah Isian</button></div>`;
+      } else {
+        buatPacket = `<h3>➕ Buat Red Packet</h3>
+          <label class="rp-label" for="rp-total">Total BNB</label>
+          <input id="rp-total" inputmode="decimal" autocomplete="off"
+            placeholder="0.001" value="${esc(formAdmin.totalBnb)}">
+          <label class="rp-label" for="rp-count">Jumlah amplop (1–25)</label>
+          <input id="rp-count" type="number" min="1" max="25" value="${formAdmin.count}">
+          <label class="rp-label" for="rp-mode">Isi amplop</label>
+          <select id="rp-mode">
+            <option value="acak" ${formAdmin.mode === "acak" ? "selected" : ""}>🎲 Acak</option>
+            <option value="sama" ${formAdmin.mode === "sama" ? "selected" : ""}>⚖️ Sama rata</option>
+          </select>
+          <label class="rp-label" for="rp-hours">Berlaku</label>
+          <select id="rp-hours">${[1, 6, 24].map((j) =>
+            `<option value="${j}" ${formAdmin.hours === j ? "selected" : ""}>${j} jam</option>`).join("")}</select>
+          <label class="rp-label" for="rp-security">Keamanan (cuma kamu yang lihat)</label>
+          <select id="rp-security">
+            <option value="normal" ${formAdmin.securityMode === "normal" ? "selected" : ""}>Normal</option>
+            <option value="ketat" ${formAdmin.securityMode === "ketat" ? "selected" : ""}>🛡 Ketat</option>
+          </select>
+          <p class="rp-small"><b>Normal:</b> username, join channel+grup, kode,
+          1 akun + 1 IP. <b>Ketat:</b> sama, plus koneksi Indonesia saja,
+          VPN/datacenter yang jelas ditolak, tujuan WD bekas akun lain di
+          Giveaway/Fee juga ditolak, dan pola mencurigakan ditandai buat
+          kamu. Terkunci sesudah aktif. Ketat lebih kuat, bukan 100%.</p>
+          <button class="rp-utama" id="rp-admin-preview" ${sibuk ? "disabled" : ""}>Lihat Preview Dulu</button>
+          <p class="rp-small">Preview tidak mengaktifkan apa pun. Saldo dan cadangan
+          dicek ulang server saat aktivasi.</p>`;
+      }
+
+      const antrean = admin.ewalletQueue?.length
+        ? admin.ewalletQueue.map((w) => `<div class="rp-antre">
+            <p><b>@${esc(w.username)}</b> · ${waktu(w.createdAt)}<br>
+            <b class="rp-bayar">${esc(w.rupiahText)}</b> ke
+            <b>${esc(LABEL_PROVIDER[w.provider] || w.provider)} ${esc(w.number)}</b><br>
+            <small>${esc(w.amountBnb)} BNB dari saldo hadiahnya</small></p>
+            ${tombolKonfirmasi("paid:" + w.id, "✅ Sudah Dibayar", "rp-utama")}
+            ${tombolKonfirmasi("reject:" + w.id, "↩️ Tolak / Kembalikan Saldo", "rp-polos")}
+          </div>`).join("")
+        : `<p class="rp-small">Antrean kosong.</p>`;
+
+      const riwayatPacket = admin.packets?.length
+        ? `<h3>Riwayat packet</h3>${admin.packets.map((p) =>
+            `<button class="rp-baris" data-detail="${esc(p.id)}">
+               <span>${LABEL_STATUS[p.status] || ""} ${esc(p.code)} · ${keamananTeks(p.securityMode)}</span>
+               <b>${esc(p.totalBnb)} BNB · sisa ${p.remaining}/${p.envelopes}</b>
+             </button>`).join("")}`
+        : "";
+      const detailTeks = detail ? `<div class="rp-preview">
+          <h3>${esc(detail.code)}</h3>
+          <p>${LABEL_STATUS[detail.status] || ""} · ${esc(detail.totalBnb)} BNB ·
+             ${modeTeks(detail.mode)} · ${keamananTeks(detail.securityMode)} ·
+             sisa ${detail.remaining}/${detail.envelopes}<br>
+             Kedaluwarsa ${waktu(detail.expiresAt)}</p>
+          ${detail.recipients?.length
+            ? `<ul class="rp-list">${detail.recipients.map((r, i) =>
+                `<li class="rp-penerima"><div><span>${i + 1}. @${esc(r.username)}</span>
+                   <b>${esc(r.amountBnb)} BNB</b></div>
+                   ${r.securityFlags?.length ? `<small class="rp-tanda">⚠️ ${r.securityFlags.map(esc).join(" · ")}</small>` : ""}
+                 </li>`).join("")}</ul>
+               ${detail.securityMode === "ketat" ? `<p class="rp-small">Tanda cuma buat kamu.
+                 Claim bertanda tetap tercatat, saldo tidak diubah otomatis.</p>` : ""}`
+            : `<p class="rp-small">Belum ada yang buka amplop.</p>`}
+          ${detail.status === "active"
+            ? tombolKonfirmasi("close:" + detail.id, "🔴 Tutup Sekarang") : ""}
+          <button class="rp-polos" id="rp-detail-close">Tutup Detail</button></div>` : "";
+
+      return `<section class="rp-card rp-admin">
+        <h2>🛠 Panel Bram</h2>
+        <p class="rp-small">Panduan singkat: isi form → cek preview (saldo bebas
+        harus cukup) → aktifkan → salin teksnya ke channel. WD e-wallet di
+        antrean bawah kamu bayar manual dari e-wallet kamu sendiri, lalu tap
+        Sudah Dibayar. BNB fisiknya tetap di fee wallet. Tolak mengembalikan
+        saldo user tepat sekali.</p>
+        ${cadangan}${buatPacket}
+        <h3>📱 Antrean WD e-wallet</h3>${antrean}
+        ${riwayatPacket}${detailTeks}</section>`;
+    }
+
+    function gambar() {
+      clearInterval(timer);
+      if (galatMuat) {
+        root.innerHTML = `<div class="rp-wrap"><section class="rp-card">
+          <h2>🧧 Red Packet</h2><p class="rp-error">${esc(galatMuat)}</p>
+          <button class="rp-utama" id="rp-muat-ulang">↻ Coba Lagi</button></section></div>`;
+        root.querySelector("#rp-muat-ulang")?.addEventListener("click", muat);
+        return;
+      }
+      if (!data) {
+        root.innerHTML = `<div class="rp-wrap"><section class="rp-hero rp-kosong">
+          <div class="rp-amplop rp-berdenyut" aria-hidden="true">
+          <div class="rp-flap"></div><div class="rp-koin">BNB</div></div>
+          <p>Memuat Red Packet…</p></section></div>`;
+        return;
+      }
+      root.innerHTML = `<div class="rp-wrap">${kartuPacket()}${tutorial()}
+        ${kartuDompet()}${panelAdmin()}
+        ${pesan ? `<p class="rp-pesan ${pesan.startsWith("✅") ? "rp-ok" : "rp-error"}" role="status">${esc(pesan)}</p>` : ""}
+      </div>`;
+      pasang();
+      if (data.packet) timer = setInterval(() => {
+        const el = root.querySelector("#rp-countdown");
+        if (!el) return clearInterval(timer);
+        el.textContent = hitungMundur(data.packet.expiresAt);
+        if (Date.now() >= data.packet.expiresAt) { clearInterval(timer); muat(); }
+      }, 1000);
+    }
+
+    function pasang() {
+      const q = (s) => root.querySelector(s);
+      q("#rp-claim")?.addEventListener("click", () => {
+        const code = q("#rp-code").value;
+        jalan(async () => {
+          hasilClaim = await api("/red-packet/claim", { code });
+          pesan = "✅ Amplop masuk Dompet.";
+        });
+      });
+      q("#rp-tab-crypto")?.addEventListener("click", () => { metode = "crypto"; gambar(); });
+      q("#rp-tab-ewallet")?.addEventListener("click", () => { metode = "ewallet"; gambar(); });
+      q("#rp-wd-preview")?.addEventListener("click", () => {
+        const isi = metode === "crypto" ? { wallet: q("#rp-wallet").value }
+          : { provider: q("#rp-provider").value, number: q("#rp-number").value };
+        jalan(async () => {
+          previewWd = await api(metode === "crypto"
+            ? "/red-packet/withdraw/preview"
+            : "/red-packet/withdraw/ewallet/preview", isi);
+        }, false);
+      });
+      q("#rp-wd-cancel")?.addEventListener("click", () => { previewWd = null; gambar(); });
+      q("#rp-wd-confirm")?.addEventListener("click", () => {
+        const p = previewWd; previewWd = null;
+        jalan(async () => {
+          const r = p.method === "ewallet"
+            ? await api("/red-packet/withdraw/ewallet", { provider: p.provider,
+                number: p.number, amountWei: p.amountWei, confirm: true })
+            : await api("/red-packet/withdraw", { wallet: p.wallet,
+                amountWei: p.amountWei, confirm: true });
+          pesan = r.withdrawal.status === "confirmed" ? "✅ WD crypto terkirim."
+            : r.withdrawal.status === "manual_pending"
+              ? "✅ Antre WD e-wallet masuk. Tunggu admin membayar manual ya."
+            : r.withdrawal.status === "refunded" ? "WD gagal, saldo sudah balik."
+            : "WD lagi proses. Jangan buat WD baru.";
+        });
+      });
+      q("#rp-retry")?.addEventListener("click", () =>
+        jalan(async () => { await api("/red-packet/withdraw/retry", {}); }));
+      q("#rp-admin-preview")?.addEventListener("click", () => {
+        formAdmin = { totalBnb: q("#rp-total").value.trim(),
+          count: Number(q("#rp-count").value), mode: q("#rp-mode").value,
+          hours: Number(q("#rp-hours").value),
+          securityMode: q("#rp-security").value };
+        jalan(async () => {
+          previewAdmin = await api("/red-packet/admin/preview", formAdmin);
+        }, false);
+      });
+      q("#rp-admin-cancel")?.addEventListener("click", () => { previewAdmin = null; gambar(); });
+      q("#rp-activate")?.addEventListener("click", () => jalan(async () => {
+        aktivasi = await api("/red-packet/admin/activate",
+          { ...formAdmin, confirm: true });
+        previewAdmin = null; hasilClaim = null;
+        pesan = "✅ Red Packet aktif.";
+      }));
+      q("#rp-salin")?.addEventListener("click", async () => {
+        const teks = q("#rp-copy");
+        try { await navigator.clipboard.writeText(teks.value); pesan = "✅ Teks tersalin."; }
+        catch { teks.select(); pesan = "Teks terpilih, salin manual ya."; }
+        gambar();
+      });
+      q("#rp-detail-close")?.addEventListener("click", () => { detail = null; gambar(); });
+      root.querySelectorAll("[data-detail]").forEach((b) =>
+        b.addEventListener("click", () => jalan(async () => {
+          detail = (await api("/red-packet/admin/detail", { id: b.dataset.detail })).packet;
+        }, false)));
+      root.querySelectorAll("[data-tanya]").forEach((b) =>
+        b.addEventListener("click", () => { konfirmasi = b.dataset.tanya; gambar(); }));
+      root.querySelectorAll("[data-batal]").forEach((b) =>
+        b.addEventListener("click", () => { konfirmasi = null; gambar(); }));
+      root.querySelectorAll("[data-ya]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const [aksi, id] = b.dataset.ya.split(":");
+          konfirmasi = null;
+          jalan(async () => {
+            if (aksi === "close") {
+              await api("/red-packet/admin/close", { id, confirm: true });
+              aktivasi = null; detail = null; hasilClaim = null;
+              pesan = "✅ Red Packet ditutup. Saldo yang sudah masuk Dompet tetap aman.";
+            } else if (aksi === "paid") {
+              await api("/red-packet/admin/ewallet/paid", { id, confirm: true });
+              pesan = "✅ Ditandai sudah dibayar.";
+            } else {
+              await api("/red-packet/admin/ewallet/reject", { id, confirm: true });
+              pesan = "✅ Saldo user dikembalikan.";
+            }
+          });
+        }));
+    }
+
+    async function segarkan() {
+      data = await api("/red-packet");
+      admin = data.isAdmin ? await api("/red-packet/admin") : null;
+    }
+    async function jalan(fn, refresh = true) {
+      if (sibuk) return;
+      sibuk = true; pesan = ""; gambar();
+      try { await fn(); if (refresh) await segarkan(); }
+      catch (e) { pesan = e.message; try { await segarkan(); } catch {} }
+      sibuk = false; gambar();
+    }
+    async function muat() {
+      galatMuat = ""; gambar();
+      try { await segarkan(); }
+      catch (e) { galatMuat = e.message; }
+      gambar();
+    }
+    muat();
+  };
+})();
+
 </script>
 </body></html>
