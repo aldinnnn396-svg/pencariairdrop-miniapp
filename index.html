@@ -441,6 +441,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
  #hal-giveaway .ga-new-guard{font-size:10px}
 }
 
+
 </style><style>
 </style><style>
 /* Red Packet + Dompet v2 CSS (verbatim package). */
@@ -774,30 +775,37 @@ input[type=datetime-local].fee-input{color-scheme:dark}
   letter-spacing: .08em; color: #191204; background: #f5c542; border-radius: 99px; padding: 4px 9px; }
 .pwa-empty { font-size: 13px; color: #cbbd97; text-align: center; padding: 14px 6px; line-height: 1.5; }
 
-/* ---------- Panel Pasar: ditarik beneran, bukan tombol ----------
-   Nempel paling bawah halaman Alat. Patcher: set --pwa-nav-offset setinggi
-   menu bawah Mini App (mis. 68px) supaya panel duduk tepat di atasnya. */
-.pwa-pasar {
-  position: var(--pwa-pasar-position, fixed);
-  left: 0; right: 0; z-index: 40;
-  bottom: calc(var(--pwa-nav-offset, 0px) + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(180deg, #1c1710, #0c0b09 20%);
-  border-top: 1px solid rgba(232,182,76,.40);
-  border-radius: 22px 22px 0 0; box-shadow: 0 -14px 36px rgba(0,0,0,.58);
-  display: flex; flex-direction: column; overflow: hidden;
+/* ---------- Panel Pasar: satu host terklip pada batas aktual navigasi ---------- */
+#pwa-pasar-clip[hidden] { display:none !important; }
+#pwa-pasar-clip {
+  position:fixed; inset:0 0 var(--pwa-nav-offset, 0px) 0;
+  overflow:hidden; isolation:isolate; z-index:1200;
+  pointer-events:none; contain:layout paint;
 }
-.pwa-pasar.pwa-anim { transition: height .34s cubic-bezier(.22,.8,.3,1); }
-.pwa-pasar-handle { flex: 0 0 62px; cursor: grab; touch-action: none;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-  -webkit-user-select: none; user-select: none; }
-.pwa-pasar-handle:active { cursor: grabbing; }
-.pwa-pasar-handle:focus-visible { outline: 2px solid #f5c542; outline-offset: -2px; }
-.pwa-pasar-grip { width: 46px; height: 5px; border-radius: 99px; background: rgba(232,182,76,.70); }
-.pwa-pasar-label { font-size: 14px; font-weight: 800; letter-spacing: .04em; color: #fff7e0; }
-.pwa-pasar-hint { font-size: 10px; color: #978a6c; margin-top: -3px; }
-.pwa-pasar-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: 2px 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
-
+.pwa-pasar {
+  position:absolute; left:0; right:0; bottom:0; width:100%;
+  height:min(74vh, 100%); min-height:0; max-height:100%;
+  margin:0; box-sizing:border-box;
+  transform:translate3d(0, calc(100% - 62px), 0);
+  transform-origin:bottom center; transition:none; will-change:transform; pointer-events:auto;
+  background:#0b1422; background-image:linear-gradient(180deg,#111d30 0%,#0a1220 100%);
+  border:1px solid rgba(190,205,225,.22); border-bottom:0;
+  border-radius:22px 22px 0 0; box-shadow:0 -14px 36px rgba(0,0,0,.68);
+  display:flex; flex-direction:column; overflow:hidden; isolation:isolate;
+  backface-visibility:hidden; contain:layout paint style;
+}
+.pwa-pasar.pwa-snap { transition:transform .32s cubic-bezier(.22,.8,.3,1); }
+.pwa-pasar-handle { position:relative; z-index:2; flex:0 0 62px; width:100%; height:62px; min-height:62px;
+  cursor:grab; touch-action:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  -webkit-user-select:none; user-select:none; background:#111c2d; }
+.pwa-pasar-handle:active { cursor:grabbing; }
+.pwa-pasar-handle:focus-visible { outline:2px solid #aebed2; outline-offset:-2px; }
+.pwa-pasar-grip { width:46px; height:5px; border-radius:99px; background:linear-gradient(90deg,#66788e,#e4ebf3 48%,#7e8da1); box-shadow:0 1px 5px #0008; }
+.pwa-pasar-label { font-size:14px; font-weight:800; letter-spacing:.04em; color:#edf2f8; }
+.pwa-pasar-hint { font-size:10px; color:#9aaac0; margin-top:-3px; }
+.pwa-pasar-body { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y;
+  -webkit-overflow-scrolling:touch; padding:2px 14px calc(16px + env(safe-area-inset-bottom,0px)); background:#0b1422; }
+.nav { z-index:1300; }
 /* Perbaikan kecil yang boleh dipakai patcher bila cocok dengan struktur lama:
    1) tagline "Garapan instan" di atas parasut; 2) isi tidak ketutup menu bawah. */
 .pwa-tagline-fix { position: relative; z-index: 2; }
@@ -866,25 +874,65 @@ input[type=datetime-local].fee-input{color-scheme:dark}
    (padding 13px, border antar-button, dan font ikut terbawa sebelumnya). */
 #home-ticker .pwa-widget .pwa-dots {
   left:50%; right:auto; bottom:5px; transform:translateX(-50%);
-  display:flex; align-items:center; justify-content:center; gap:5px;
+  display:flex; align-items:center; justify-content:center; gap:4px;
   width:max-content; margin:0; padding:0; line-height:0; font-size:0;
 }
 #home-ticker .pwa-widget .pwa-dots .pwa-dot,
 #home-ticker .pwa-widget .pwa-dots .pwa-dot[aria-current="true"] {
   appearance:none; -webkit-appearance:none; display:block;
-  width:6px; min-width:0; max-width:6px; height:6px; min-height:0; max-height:6px;
+  width:4px; min-width:0; max-width:4px; height:4px; min-height:0; max-height:4px;
   margin:0; padding:0; flex:none; line-height:0; font-size:0;
   border:0; border-left:0; border-radius:99px; box-shadow:none;
   background:rgba(232,182,76,.34); cursor:pointer;
 }
 #home-ticker .pwa-widget .pwa-dots .pwa-dot[aria-current="true"] {
-  width:18px; max-width:18px; height:6px; max-height:6px; background:#e8b64c;
+  width:12px; min-width:0; max-width:12px; height:4px; min-height:0; max-height:4px; background:linear-gradient(90deg,#718096,#eef3f8 50%,#8796a9);
 }
 /* RESMI tetap berada di dalam gutter konten beranda, tidak ikut terdorong. */
 #hal-channel > .label { display:block; position:relative; left:0; box-sizing:border-box; width:100%; max-width:100%; margin:24px 0 9px; padding:0 0 0 3px; text-indent:0; overflow:visible; }
 /* Handle panel selalu berada di atas nav dan terlihat saat panel tertutup. */
-.pwa-pasar { z-index:45; }
-.pwa-pasar-handle { position:relative; z-index:1; flex:0 0 62px; min-height:62px; visibility:visible; }
+
+
+/* Gunmetal + silver visual pass: presentation only; no data or feature logic. */
+:root { --pwa-silver:#dce4ee; --pwa-silver-muted:#9eafc3; --pwa-gunmetal:#0d1727; }
+.pwa-widget .pwa-slide { background:radial-gradient(100% 120% at 90% 0%,rgba(190,207,229,.12),transparent 58%),linear-gradient(135deg,#142033 0%,#0b1422 62%,#101b2d 100%); }
+.pwa-slide-kicker { color:#c4d0df; }
+.pwa-slide-big { color:#e4ebf3; }
+.pwa-slide-sub,.pwa-price-sym,.pwa-half-sub { color:#aab8ca; }
+.pwa-half { background:linear-gradient(160deg,#172338,#0c1524); border-color:rgba(190,207,229,.22); }
+.pwa-half-val,.pwa-slide-title,.pwa-price-val { color:#f0f4fa; }
+.pwa-dot { background:#68788d !important; }
+.pwa-dot[aria-current="true"] { background:linear-gradient(90deg,#75869b,#edf2f8 50%,#8c9caf) !important; }
+.pwa-alat-head,.pwa-tool-head { color:#eef3f9; }
+.pwa-alat-title,.pwa-tool-title,.pwa-menu-name,.pwa-admin-name { color:#f0f4fa; }
+.pwa-alat-sub,.pwa-menu-desc,.pwa-tool-sub,.pwa-label,.pwa-warn,.pwa-empty { color:#aab8ca; }
+.pwa-menu,.pwa-card,.pwa-result,.pwa-qr-frame { background:linear-gradient(155deg,#172438,#0b1422); border:1px solid rgba(190,207,229,.22); box-shadow:0 8px 24px rgba(0,0,0,.22); }
+.pwa-menu-ico,.pwa-tool-ico { background:linear-gradient(145deg,rgba(202,215,231,.20),rgba(83,103,128,.10)); border:1px solid rgba(196,211,230,.34); }
+.pwa-menu-arrow,.pwa-back,.pwa-admin-user { color:#cbd6e4; }
+.pwa-input,.pwa-theme,.pwa-chip,.pwa-btn-ghost { color:#e8eef6; background:#0b1524; border-color:rgba(190,207,229,.28); }
+.pwa-input::placeholder { color:#8495aa; }
+.pwa-btn { color:#172233; background:linear-gradient(120deg,#8798ad,#edf2f7 48%,#9eafc3); box-shadow:0 7px 20px rgba(0,0,0,.28); }
+.pwa-theme[aria-checked="true"],.pwa-chip:active { color:#172233; background:linear-gradient(120deg,#8798ad,#edf2f7 48%,#9eafc3); border-color:#e3eaf2; }
+.pwa-result-kicker,.pwa-result-row span:first-child,.pwa-qr-content-label,.pwa-qr-note { color:#9eafc3; }
+.pwa-result-main { color:#e5edf6; }
+.pwa-admin { border-top-color:rgba(190,207,229,.18); }
+.pwa-admin-ava,.pwa-owner-badge { color:#172233; background:linear-gradient(120deg,#8798ad,#edf2f7 48%,#9eafc3); }
+.pwa-market-content { color:#e7edf5; }
+.pwa-market-content .mkt,.pwa-market-content .ex { background:#0b1422; }
+.pwa-market-content .ex { border-color:rgba(190,207,229,.18); }
+.pwa-market-content .ex-tabs button { color:#bdc9d8; background:#111d2e; border-color:rgba(190,207,229,.18); }
+.pwa-market-content .ex-tabs button.aktif { color:#172233; background:linear-gradient(120deg,#8798ad,#edf2f7 48%,#9eafc3); }
+.psec { color:#e7edf5; }
+.psec-row { display:flex; gap:6px; padding:4px; border:1px solid rgba(190,207,229,.2); border-radius:13px; background:#0b1524; }
+.psec-row button { flex:1; min-height:42px; border:1px solid transparent; border-radius:9px; color:#d6dfeb; background:#111d2e; font:inherit; font-weight:700; }
+.psec-row button[aria-pressed="true"] { color:#172233; background:linear-gradient(120deg,#8798ad,#edf2f7 48%,#9eafc3); border-color:#dfe7f0; }
+.psec-row button:disabled { opacity:.55; }
+.rp2-wrap { --bg:#142136; --bg2:#0b1524; --line:#34465f; --text:#edf2f8; --muted:#9eafc3; }
+.rp2-card,.rp2-saldo,.rp2-pending { background:linear-gradient(155deg,#172438,#0b1422); border-color:rgba(190,207,229,.2); }
+.rp2-btn { color:#172233; background:linear-gradient(120deg,#8798ad,#edf2f7 48%,#9eafc3); }
+.rp2-tabs button.rp2-on { color:#172233; background:linear-gradient(120deg,#8798ad,#edf2f7 48%,#9eafc3); box-shadow:none; }
+.rp2-wrap input,.rp2-wrap select,.rp2-wrap textarea { background:#0b1524; border-color:rgba(190,207,229,.25); }
+@media(max-width:390px){.pwa-slide-art{opacity:.18}.pwa-slide-body{max-width:calc(100% - 38px)}.pwa-halves{gap:4px}.pwa-half{padding:4px 5px}.pwa-half-val{font-size:8px}.pwa-half-sub{font-size:7px}}
 
 </style>
 </head><body><div class="wrap pwa-page-safe-bottom">
@@ -1267,7 +1315,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
   /* Gambar tiap slide: SVG inline statis (tanpa data), satu gaya hitam-emas.
      Parasut, koin, kotak hadiah, amplop — gambar sendiri, ringan, dan
      duduk di kanan bawah supaya tidak menutup tulisan. */
-  var GOLD = '#e8b64c', GOLD2 = '#f5c542', DARK = '#241b0c';
+  var GOLD = '#aebed0', GOLD2 = '#e5edf6', DARK = '#172438';
   function art(kind) {
     var s = '';
     if (kind === 'koin') {
@@ -1276,7 +1324,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
         '<text x="66" y="42" text-anchor="middle" font-size="21" font-weight="800" fill="' + DARK + '">₿</text>' +
         '<circle cx="34" cy="62" r="16" fill="' + GOLD + '"/>' +
         '<circle cx="34" cy="62" r="11.5" fill="none" stroke="' + DARK + '" stroke-width="1.6" opacity=".5"/>' +
-        '<circle cx="86" cy="72" r="11" fill="#c98f1d"/>' +
+        '<circle cx="86" cy="72" r="11" fill="#8293a8"/>' +
         '<path d="M8 82 L34 58 L52 70 L82 40" fill="none" stroke="' + GOLD2 + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
     } else if (kind === 'hadiah') {
       s = '<rect x="26" y="40" width="58" height="44" rx="6" fill="' + DARK + '" stroke="' + GOLD + '" stroke-width="2.5"/>' +
@@ -1292,11 +1340,11 @@ input[type=datetime-local].fee-input{color-scheme:dark}
         '<rect x="42" y="68" width="26" height="18" rx="4" fill="' + DARK + '" stroke="' + GOLD2 + '" stroke-width="2.5"/>' +
         '<rect x="51" y="68" width="8" height="18" fill="' + GOLD2 + '"/>';
     } else { // amplop
-      s = '<rect x="18" y="26" width="72" height="52" rx="8" fill="#7c1d12" stroke="' + GOLD + '" stroke-width="2.5"/>' +
+      s = '<rect x="18" y="26" width="72" height="52" rx="8" fill="#24344b" stroke="' + GOLD + '" stroke-width="2.5"/>' +
         '<path d="M20 30 L54 56 L88 30" fill="none" stroke="' + GOLD2 + '" stroke-width="3" stroke-linejoin="round"/>' +
         '<circle cx="54" cy="57" r="11" fill="' + GOLD2 + '"/>' +
         '<text x="54" y="63" text-anchor="middle" font-size="13" font-weight="800" fill="' + DARK + '">Rp</text>' +
-        '<circle cx="96" cy="18" r="8" fill="' + GOLD + '"/><circle cx="12" cy="84" r="6" fill="#c98f1d"/>';
+        '<circle cx="96" cy="18" r="8" fill="' + GOLD + '"/><circle cx="12" cy="84" r="6" fill="#8293a8"/>';
     }
     var d = el('div', 'pwa-slide-art');
     d.setAttribute('aria-hidden', 'true');
@@ -1350,7 +1398,18 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       dotBtns.forEach(function (b, i) { b.setAttribute('aria-current', i === index ? 'true' : 'false'); });
       slides.forEach(function (s, i) { s.setAttribute('aria-hidden', i === index ? 'false' : 'true'); });
     }
-    function go(i, animate) { index = clamp(i, 0, 3); paint(animate !== false); }
+    var autoTimer = null;
+    function clearAutoTimer() { if (autoTimer !== null) { clearTimeout(autoTimer); autoTimer = null; } }
+    function scheduleAuto() {
+      clearAutoTimer();
+      if (destroyed || document.hidden || paused || dragging || o.autoPlay === false || reducedMotion()) return;
+      autoTimer = setTimeout(function () {
+        autoTimer = null;
+        if (!document.hidden && !paused && !dragging) { index = nextIndex(index, 4, 1); paint(true); }
+        scheduleAuto();
+      }, 8000);
+    }
+    function go(i, animate) { index = clamp(i, 0, 3); paint(animate !== false); scheduleAuto(); }
 
     function goTarget(target, detail) {
       if (routeClick(target, o.navigate, o.onNavigate, detail)) return;
@@ -1424,11 +1483,11 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       btn.appendChild(el('p', 'pwa-slide-kicker', '🎁 Giveaway'));
       var g = data && data.giveaway;
       if (failed && !data) {
-        btn.appendChild(el('p', 'pwa-slide-title', 'Giveaway'));
-        btn.appendChild(el('p', 'pwa-slide-sub', 'Data belum kebaca. Tap untuk cek langsung.'));
+        btn.appendChild(el('p', 'pwa-slide-title', 'Lagi nggak kebaca'));
+        btn.appendChild(el('p', 'pwa-slide-sub', 'Tap buat cek langsung.'));
       } else if (!g) {
-        btn.appendChild(el('p', 'pwa-slide-title', 'Belum ada giveaway'));
-        btn.appendChild(el('p', 'pwa-slide-sub', 'Yang berikutnya muncul di sini. Kamu juga bisa bikin sendiri.'));
+        btn.appendChild(el('p', 'pwa-slide-title', 'Belum ada giveaway aktif'));
+        btn.appendChild(el('p', 'pwa-slide-sub', 'Yang baru bakal muncul di sini.'));
       } else {
         btn.appendChild(el('p', 'pwa-slide-big', text(g.prize) || text(g.title) || 'Giveaway aktif'));
         if (g.prize && g.title) btn.appendChild(el('p', 'pwa-slide-title', text(g.title)));
@@ -1450,14 +1509,14 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       var host = url ? slideButton('post', 'Buka postingan terbaru di channel', { url: url }) : el('div');
       host.appendChild(el('p', 'pwa-slide-kicker', '🪂 Postingan Terbaru'));
       if (failed && !data) {
-        host.appendChild(el('p', 'pwa-slide-title', 'Dari channel'));
-        host.appendChild(el('p', 'pwa-slide-sub', 'Data belum kebaca. Coba lagi sebentar.'));
+        host.appendChild(el('p', 'pwa-slide-title', 'Lagi nggak kebaca'));
+        host.appendChild(el('p', 'pwa-slide-sub', 'Tap buat cek langsung.'));
       } else if (!p || !text(p.title)) {
-        host.appendChild(el('p', 'pwa-slide-title', 'Postingan berikutnya muncul di sini'));
-        host.appendChild(el('p', 'pwa-slide-sub', 'Garapan terbaru dari channel, langsung kelihatan.'));
+        host.appendChild(el('p', 'pwa-slide-title', 'Belum ada postingan baru'));
+        host.appendChild(el('p', 'pwa-slide-sub', 'Garapan terbaru bakal muncul di sini.'));
       } else {
         host.appendChild(el('p', 'pwa-slide-title', text(p.title)));
-        if (url) host.appendChild(el('div', 'pwa-tap-hint', 'Tap untuk baca di channel ›'));
+        if (url) host.appendChild(el('div', 'pwa-tap-hint', 'Baca di channel ›'));
       }
       b.appendChild(host);
     }
@@ -1484,21 +1543,20 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       var wrap = el('div', 'pwa-halves');
       var fee = data && data.fee, rp = data && data.redPacket;
       if (failed && !data) {
-        wrap.appendChild(half('fee', 'Fee Gratis', false, 'Cek langsung', 'Data belum kebaca'));
-        wrap.appendChild(half('red-packet', 'Red Packet', false, 'Cek langsung', 'Data belum kebaca'));
+        wrap.appendChild(half('fee', 'Fee Gratis', false, 'Lagi nggak kebaca', 'Tap buat cek langsung.'));
+        wrap.appendChild(half('red-packet', 'Red Packet', false, 'Lagi nggak kebaca', 'Tap buat cek langsung.'));
       } else {
         var feeOpen = !!(fee && fee.open);
         wrap.appendChild(half('fee', 'Fee Gratis', feeOpen,
-          feeOpen ? 'Buka · sisa ' + text(fee.remaining != null ? fee.remaining : '?') + ' slot' : 'Lagi tutup',
+          feeOpen ? 'Dibuka · sisa ' + text(fee.remaining != null ? fee.remaining : '?') + ' slot' : 'Belum dibuka',
           feeOpen
-            ? (fee.amountBnb != null ? text(fee.amountBnb) + ' BNB per orang' : 'Siapa cepat dia dapat')
-            : 'Ronde berikutnya diumumkan di channel'));
+            ? text(fee.amountBnb != null ? fee.amountBnb : '?') + ' BNB per orang'
+            : 'Ronde baru diumumkan di channel.'));
         var rpOn = !!(rp && rp.active);
         var sisaRp = rp && formatRemaining(rp.expiresAt);
         wrap.appendChild(half('red-packet', 'Red Packet', rpOn,
-          rpOn ? 'Ada · sisa ' + text(rp.remaining != null ? rp.remaining : '?') +
-              (rp.total != null ? '/' + text(rp.total) : '') + ' amplop' : 'Belum ada amplop',
-          rpOn ? [text(rp.currency), sisaRp].filter(Boolean).join(' · ') : 'Muncul pas admin sebar'));
+          rpOn ? 'Sisa ' + text(rp.remaining != null ? rp.remaining : '?') + ' dari ' + text(rp.total != null ? rp.total : '?') : 'Belum ada packet',
+          rpOn ? [text(rp.currency), sisaRp].filter(Boolean).join(' · ') : 'Yang baru bakal muncul di sini.'));
       }
       b.appendChild(wrap);
     }
@@ -1538,7 +1596,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       if (e.target.closest && e.target.closest('.pwa-dots')) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, moved: false,
         lastX: e.clientX, lastT: performance.now(), velocity: 0 };
-      paused = true;
+      paused = true; clearAutoTimer();
     });
     root.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
@@ -1557,11 +1615,12 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       if (!drag || (e && e.pointerId !== drag.id)) return;
       var d = drag; drag = null; dragging = false; paused = false;
       if (d.moved) {
-        go(swipeTarget({ index: index, count: 4, dx: d.dx, velocity: d.velocity,
-          width: root.clientWidth }), true);
+        index = swipeTarget({ index: index, count: 4, dx: d.dx, velocity: d.velocity,
+          width: root.clientWidth }); paint(true);
         clearTimeout(suppressTimer);
         suppressTimer = setTimeout(function () { suppressClick = false; }, 400);
       }
+      scheduleAuto();
     }
     root.addEventListener('pointerup', endDrag);
     root.addEventListener('pointercancel', endDrag);
@@ -1569,26 +1628,22 @@ input[type=datetime-local].fee-input{color-scheme:dark}
     root.addEventListener('click', function (e) {
       if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
     }, true);
-    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') paused = true; });
-    root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) paused = false; });
-    root.addEventListener('focusin', function () { paused = true; });
-    root.addEventListener('focusout', function () { paused = false; });
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { paused = true; clearAutoTimer(); } });
+    root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) { paused = false; scheduleAuto(); } });
+    root.addEventListener('focusin', function () { paused = true; clearAutoTimer(); });
+    root.addEventListener('focusout', function () { paused = false; scheduleAuto(); });
 
     renderPasar(); renderData(); paint(false);
     refresh(); refreshPrices();
 
-    var autoTimer = setInterval(function () {
-      if (shouldAutoAdvance({ autoPlay: o.autoPlay, reducedMotion: reducedMotion(),
-        paused: paused, dragging: dragging, hidden: document.hidden, count: 4 })) {
-        index = nextIndex(index, 4, 1); paint(true);
-      }
-    }, 4000);
+    scheduleAuto();
     var refreshTimer = setInterval(function () {
       if (!document.hidden && !dragging) { refresh(); refreshPrices(); }
     }, 60000);
     function onVisible() {
       if (!document.hidden && Date.now() - lastFetch > 15000) { refresh(); refreshPrices(); }
       paint(false);
+      if (document.hidden) clearAutoTimer(); else scheduleAuto();
     }
     document.addEventListener('visibilitychange', onVisible);
     global.addEventListener('resize', onVisible);
@@ -1599,7 +1654,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       refresh: function () { refresh(); refreshPrices(); },
       goTo: go,
       index: function () { return index; },
-      destroy: function () { destroyed = true; clearInterval(autoTimer);
+      destroy: function () { destroyed = true; clearAutoTimer();
         clearInterval(refreshTimer); document.removeEventListener('visibilitychange', onVisible);
         global.removeEventListener('resize', onVisible); }
     };
@@ -1637,6 +1692,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 
     /* ----- Panel Pasar (dibangun dulu, diisi DOM Market lama) ----- */
     var CLOSED = 62;
+    var panelClip = el('div'); panelClip.id = 'pwa-pasar-clip'; panelClip.hidden = true;
+    document.body.appendChild(panelClip);
     var panel = el('section', 'pwa-pasar');
     panel.setAttribute('data-pencari-panel', 'pasar');
     var handle = el('div', 'pwa-pasar-handle');
@@ -1653,21 +1710,46 @@ input[type=datetime-local].fee-input{color-scheme:dark}
     var placeholder = el('p', 'pwa-empty', 'Pasar lagi disiapkan.');
     panelBody.appendChild(placeholder);
     panel.appendChild(handle); panel.appendChild(panelBody);
-    root.appendChild(panel);
+    /* Panel dipasang sebagai anak body, bukan di dalam .halaman.
+       .halaman.aktif memakai animasi transform; fixed descendant di dalamnya
+       dapat berubah containing-block selama animasi dan menyebabkan panel
+       sempat menyempit/bergeser. Portal juga mencegah panel ikut layout Alat. */
+    panelClip.appendChild(panel);
 
-    var panelOpen = false, lastPasarRefresh = 0;
+    var panelOpen = false, lastPasarRefresh = 0, pageLocked = false, panelVisibleHeight = CLOSED;
+    function viewportHeight() {
+      var vv = global.visualViewport;
+      return vv && vv.height ? Math.min(global.innerHeight, vv.height) : global.innerHeight;
+    }
     function openHeight() {
-      return Math.max(300, Math.min(global.innerHeight * 0.74, global.innerHeight - 84));
+      var area = panelClip.clientHeight || viewportHeight();
+      return Math.max(CLOSED + 1, Math.min(area * 0.74, area));
+    }
+    function lockPage(lock) {
+      if (lock && !pageLocked) {
+        pageLocked = true;
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        document.body.style.overscrollBehavior = 'none';
+      } else if (!lock && pageLocked) {
+        pageLocked = false; document.documentElement.style.overflow = '';
+        document.body.style.overflow = ''; document.body.style.overscrollBehavior = '';
+      }
     }
     function setPanelHeight(h, animate) {
-      panel.classList.toggle('pwa-anim', !!animate && !reducedMotion());
-      panel.style.height = Math.round(h) + 'px';
-      var pct = Math.round(clamp((h - CLOSED) / Math.max(1, openHeight() - CLOSED), 0, 1) * 100);
+      var oh = openHeight();
+      panelVisibleHeight = h;
+      panel.style.height = Math.round(oh) + 'px';
+      panel.classList.toggle('pwa-snap', !!animate && !reducedMotion());
+      if (!animate) panel.style.transition = 'none'; else panel.style.transition = '';
+      panel.style.transform = 'translate3d(0,' + Math.round(oh - h) + 'px,0)';
+      var pct = Math.round(clamp((h - CLOSED) / Math.max(1, oh - CLOSED), 0, 1) * 100);
       handle.setAttribute('aria-valuenow', String(pct));
       handle.setAttribute('aria-valuetext', pct >= 100 ? 'Terbuka' : pct <= 0 ? 'Tertutup' : 'Terbuka ' + pct + ' persen');
     }
     function setPasarOpen(open, opts) {
       panelOpen = !!open;
+      lockPage(panelOpen);
       panelHint.textContent = panelOpen ? 'Tarik ke bawah untuk menutup' : 'Tarik ke atas';
       setPanelHeight(panelOpen ? openHeight() : CLOSED, !(opts && opts.instant));
       /* Data lama tidak dimuat ulang berkali-kali: refresh paling sering
@@ -1682,8 +1764,9 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 
     var pdrag = null;
     handle.addEventListener('pointerdown', function (e) {
+      if (panelClip.hidden || !panelClip.classList.contains('is-visible')) return;
       pdrag = { id: e.pointerId, y: e.clientY,
-        h: panel.getBoundingClientRect().height, lastY: e.clientY,
+        h: panelOpen ? openHeight() : CLOSED, lastY: e.clientY,
         lastT: performance.now(), velocity: 0, moved: false };
       try { handle.setPointerCapture(e.pointerId); } catch (err) {}
       e.preventDefault();
@@ -1701,7 +1784,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       if (!pdrag || (e && e.pointerId !== pdrag.id)) return;
       var d = pdrag; pdrag = null;
       if (!d.moved) return; // pencet saja tidak membuka apa-apa: ini panel tarik
-      var hasil = snapPanel({ height: panel.getBoundingClientRect().height,
+      var hasil = snapPanel({ height: panelVisibleHeight,
         closed: CLOSED, open: openHeight(), velocity: d.velocity });
       setPasarOpen(hasil === 'open');
     }
@@ -1712,7 +1795,26 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       else if (e.key === 'ArrowDown' || e.key === 'Home') { e.preventDefault(); setPasarOpen(false); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPasarOpen(!panelOpen); }
     });
-    global.addEventListener('resize', function () { if (panelOpen) setPanelHeight(openHeight(), false); });
+    function refreshPanelGeometry() {
+      var nav = document.querySelector('.nav');
+      if (nav) {
+        var nr = nav.getBoundingClientRect();
+        /* Jarak tepat dari tepi bawah layout viewport ke tepi atas nav.
+           Tidak ditambah safe-area lagi: ukuran rect nav sudah mencakup
+           posisi aktual nav setelah safe area/address bar diterapkan. */
+        /* nav.getBoundingClientRect() dan innerHeight sama-sama koordinat layout viewport.
+           visualViewport dipakai sebagai pemicu ukur ulang, bukan dicampur sebagai origin koordinat. */
+        var bottomGap = Math.max(0, global.innerHeight - nr.top);
+        document.documentElement.style.setProperty('--pwa-nav-offset', bottomGap + 'px');
+      }
+      setPanelHeight(panelOpen ? openHeight() : CLOSED, false);
+    }
+    global.addEventListener('resize', refreshPanelGeometry, { passive: true });
+    global.addEventListener('orientationchange', refreshPanelGeometry, { passive: true });
+    if (global.visualViewport) {
+      global.visualViewport.addEventListener('resize', refreshPanelGeometry, { passive: true });
+      global.visualViewport.addEventListener('scroll', refreshPanelGeometry, { passive: true });
+    }
 
     function attachMarket(node) {
       if (!node) return false;
@@ -1730,8 +1832,12 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       Object.keys(screens).forEach(function (k) {
         screens[k].style.display = k === name ? '' : 'none';
       });
-      panel.style.display = name === 'alat' ? '' : 'none'; // satu layar jelas per alat
-      if (name !== 'alat') setPasarOpen(false, { instant: true });
+      var mainAlatActive = name === 'alat' && !!document.getElementById('hal-alat') &&
+        document.getElementById('hal-alat').classList.contains('aktif');
+      panelClip.hidden = !mainAlatActive;
+      panelClip.classList.toggle('is-visible', mainAlatActive);
+      if (name === 'alat') refreshPanelGeometry();
+      setPasarOpen(false, { instant: true });
       if (name === 'admin' && !adminLoaded) loadAdmin();
       try { global.scrollTo(0, 0); } catch (e) {}
     }
@@ -2021,14 +2127,17 @@ input[type=datetime-local].fee-input{color-scheme:dark}
         });
     }
 
-    show('alat');
+    /* Inisialisasi pasif: jangan panggil show('alat') sebelum router memilih halaman awal. */
+    Object.keys(screens).forEach(function (k) { screens[k].style.display = k === 'alat' ? '' : 'none'; });
+    panelClip.hidden = true; panelClip.classList.remove('is-visible');
+    setPasarOpen(false, { instant: true });
 
     return {
       show: show,
       /* Untuk klik slide Pasar: patcher membuka tab Alat, lalu panggil ini —
          panel Pasar langsung kebuka, bukan cuma sampai halaman Alat. */
-      openPasar: function () { show('alat'); setPasarOpen(true); },
-      closePasar: function () { setPasarOpen(false); },
+      openPasar: function () { show('alat'); panelClip.hidden = false; panelClip.classList.add('is-visible'); refreshPanelGeometry(); setPasarOpen(true); },
+      closePasar: function () { setPasarOpen(false, { instant: true }); panelClip.classList.remove('is-visible'); panelClip.hidden = true; },
       setPasarOpen: setPasarOpen,
       isPasarOpen: function () { return panelOpen; },
       attachMarket: attachMarket,
