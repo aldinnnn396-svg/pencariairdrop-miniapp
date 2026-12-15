@@ -862,6 +862,30 @@ input[type=datetime-local].fee-input{color-scheme:dark}
   .pwa-slide-art { width:66px; height:58px; }
 }
 
+/* Indikator widget: override eksplisit untuk reset .strip button global
+   (padding 13px, border antar-button, dan font ikut terbawa sebelumnya). */
+#home-ticker .pwa-widget .pwa-dots {
+  left:50%; right:auto; bottom:5px; transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  width:max-content; margin:0; padding:0; line-height:0; font-size:0;
+}
+#home-ticker .pwa-widget .pwa-dots .pwa-dot,
+#home-ticker .pwa-widget .pwa-dots .pwa-dot[aria-current="true"] {
+  appearance:none; -webkit-appearance:none; display:block;
+  width:6px; min-width:0; max-width:6px; height:6px; min-height:0; max-height:6px;
+  margin:0; padding:0; flex:none; line-height:0; font-size:0;
+  border:0; border-left:0; border-radius:99px; box-shadow:none;
+  background:rgba(232,182,76,.34); cursor:pointer;
+}
+#home-ticker .pwa-widget .pwa-dots .pwa-dot[aria-current="true"] {
+  width:18px; max-width:18px; height:6px; max-height:6px; background:#e8b64c;
+}
+/* RESMI tetap berada di dalam gutter konten beranda, tidak ikut terdorong. */
+#hal-channel > .label { display:block; position:relative; left:0; box-sizing:border-box; width:100%; max-width:100%; margin:24px 0 9px; padding:0 0 0 3px; text-indent:0; overflow:visible; }
+/* Handle panel selalu berada di atas nav dan terlihat saat panel tertutup. */
+.pwa-pasar { z-index:45; }
+.pwa-pasar-handle { position:relative; z-index:1; flex:0 0 62px; min-height:62px; visibility:visible; }
+
 </style>
 </head><body><div class="wrap pwa-page-safe-bottom">
 
@@ -1360,6 +1384,9 @@ input[type=datetime-local].fee-input{color-scheme:dark}
         return { symbol: sym,
           priceText: text(r.priceText != null ? r.priceText : (r.price != null ? r.price : r.text)) || '—',
           changeText: text(chg),
+          /* Pertahankan URL logo Market lama sampai tahap render; sebelumnya
+             normalizePrices membuang properti image sehingga logo tak pernah tampil. */
+          logo: text(r.logo || r.image || r.img || ''),
           up: typeof r.up === 'boolean' ? r.up
             : (typeof chg === 'number' ? chg >= 0 : /^\+/.test(text(chg).trim()) ? true
               : /^-/.test(text(chg).trim()) ? false : null) };
@@ -2089,7 +2116,14 @@ async function muat(){
    <div class="mcard"><small>₿ DOMINASI BTC</small><b>${d.market_cap_percentage.btc.toFixed(1)}%</b><small>ETH ${d.market_cap_percentage.eth.toFixed(1)}%</small></div>
    <div class="mcard"><small>😱 FEAR & GREED</small><b>${fg?fg.value+" / 100":"-"}</b><small>${fg?fg.value_classification:""}</small><div class="gauge"><i style="left:${fg?fg.value:50}%"></i></div></div>`;
   fgData=fg||fgData;
-  if(Array.isArray(c)&&c.length){c.forEach(x=>x.cg_harga=x.current_price);koinData=c;terapkanLive();tampilMarket();tampilHome(fgData);}
+  if(Array.isArray(c)&&c.length){
+   c.forEach(x=>x.cg_harga=x.current_price);
+   koinData=c; terapkanLive(); tampilMarket();
+   /* Dorong harga + logo segera setelah data Market lama siap, termasuk
+      bila request selesai setelah render widget pertama. */
+   if(widget)widget.setPrices(hargaWidgetLama());
+   tampilHome(fgData);
+  }
   muatLive();
  }catch(e){document.getElementById("harga").innerHTML='<div class="box">Data market lagi nggak bisa diambil, coba lagi sebentar.</div>'}
 }
