@@ -442,20 +442,6 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 }
 
 
-/* FIX POSISI PANEL PASAR: portal ke body menghilangkan containing block dari animasi .halaman.
-   --pwa-nav-offset adalah jarak aktual viewport-bottom ke nav-top; jangan tambah safe-area dua kali. */
-.pwa-pasar {
-  position:fixed !important; left:0 !important; right:0 !important; width:100% !important;
-  bottom:var(--pwa-nav-offset, 0px) !important;
-  margin:0 !important; box-sizing:border-box !important;
-  transform:translate3d(0, calc(100% - 62px), 0);
-  transform-origin:bottom center;
-  z-index:1200 !important;
-}
-.pwa-pasar[style*="display: none"] { display:none !important; }
-.pwa-pasar-handle { flex:0 0 62px !important; height:62px !important; min-height:62px !important; }
-.pwa-pasar-body { min-height:0 !important; overflow-y:auto !important; overscroll-behavior:contain !important; }
-
 </style><style>
 </style><style>
 /* Red Packet + Dompet v2 CSS (verbatim package). */
@@ -789,25 +775,28 @@ input[type=datetime-local].fee-input{color-scheme:dark}
   letter-spacing: .08em; color: #191204; background: #f5c542; border-radius: 99px; padding: 4px 9px; }
 .pwa-empty { font-size: 13px; color: #cbbd97; text-align: center; padding: 14px 6px; line-height: 1.5; }
 
-/* ---------- Panel Pasar: ditarik beneran, bukan tombol ----------
-   Nempel paling bawah halaman Alat. Patcher: set --pwa-nav-offset setinggi
-   menu bawah Mini App (mis. 68px) supaya panel duduk tepat di atasnya. */
+/* ---------- Panel Pasar: satu host terklip pada batas aktual navigasi ---------- */
+#pwa-pasar-clip[hidden] { display:none !important; }
+#pwa-pasar-clip {
+  position:fixed; inset:0 0 var(--pwa-nav-offset, 0px) 0;
+  overflow:hidden; isolation:isolate; z-index:1200;
+  pointer-events:none; contain:layout paint;
+}
 .pwa-pasar {
-  position: fixed; left: 0; right: 0; z-index: 120;
-  bottom: calc(var(--pwa-nav-offset, 0px) + env(safe-area-inset-bottom, 0px));
-  height: min(74vh, calc(100dvh - 84px));
-  min-height: 300px; max-height: calc(100dvh - 84px);
-  transform: translate3d(0, calc(100% - 62px), 0);
-  transition: none; will-change: transform;
-  background: #0b1422; background-image: linear-gradient(180deg,#111d30 0%,#0a1220 100%);
-  border: 1px solid rgba(190,205,225,.22); border-bottom:0;
-  border-radius: 22px 22px 0 0; box-shadow: 0 -14px 36px rgba(0,0,0,.68);
-  display: flex; flex-direction: column; overflow: hidden; isolation:isolate;
+  position:absolute; left:0; right:0; bottom:0; width:100%;
+  height:min(74vh, 100%); min-height:0; max-height:100%;
+  margin:0; box-sizing:border-box;
+  transform:translate3d(0, calc(100% - 62px), 0);
+  transform-origin:bottom center; transition:none; will-change:transform; pointer-events:auto;
+  background:#0b1422; background-image:linear-gradient(180deg,#111d30 0%,#0a1220 100%);
+  border:1px solid rgba(190,205,225,.22); border-bottom:0;
+  border-radius:22px 22px 0 0; box-shadow:0 -14px 36px rgba(0,0,0,.68);
+  display:flex; flex-direction:column; overflow:hidden; isolation:isolate;
   backface-visibility:hidden; contain:layout paint style;
 }
-.pwa-pasar.pwa-snap { transition: transform .32s cubic-bezier(.22,.8,.3,1); }
-.pwa-pasar-handle { position:relative; z-index:2; flex:0 0 62px; min-height:62px; cursor:grab; touch-action:none;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+.pwa-pasar.pwa-snap { transition:transform .32s cubic-bezier(.22,.8,.3,1); }
+.pwa-pasar-handle { position:relative; z-index:2; flex:0 0 62px; width:100%; height:62px; min-height:62px;
+  cursor:grab; touch-action:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
   -webkit-user-select:none; user-select:none; background:#111c2d; }
 .pwa-pasar-handle:active { cursor:grabbing; }
 .pwa-pasar-handle:focus-visible { outline:2px solid #aebed2; outline-offset:-2px; }
@@ -815,8 +804,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 .pwa-pasar-label { font-size:14px; font-weight:800; letter-spacing:.04em; color:#edf2f8; }
 .pwa-pasar-hint { font-size:10px; color:#9aaac0; margin-top:-3px; }
 .pwa-pasar-body { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y;
-  -webkit-overflow-scrolling:touch; padding:2px 14px calc(16px + env(safe-area-inset-bottom,0px));
-  background:#0b1422; }
+  -webkit-overflow-scrolling:touch; padding:2px 14px calc(16px + env(safe-area-inset-bottom,0px)); background:#0b1422; }
+.nav { z-index:1300; }
 /* Perbaikan kecil yang boleh dipakai patcher bila cocok dengan struktur lama:
    1) tagline "Garapan instan" di atas parasut; 2) isi tidak ketutup menu bawah. */
 .pwa-tagline-fix { position: relative; z-index: 2; }
@@ -902,8 +891,6 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 /* RESMI tetap berada di dalam gutter konten beranda, tidak ikut terdorong. */
 #hal-channel > .label { display:block; position:relative; left:0; box-sizing:border-box; width:100%; max-width:100%; margin:24px 0 9px; padding:0 0 0 3px; text-indent:0; overflow:visible; }
 /* Handle panel selalu berada di atas nav dan terlihat saat panel tertutup. */
-.pwa-pasar { z-index:120; }
-.pwa-pasar-handle { visibility:visible; }
 
 
 /* Gunmetal + silver visual pass: presentation only; no data or feature logic. */
@@ -930,8 +917,6 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 .pwa-result-main { color:#e5edf6; }
 .pwa-admin { border-top-color:rgba(190,207,229,.18); }
 .pwa-admin-ava,.pwa-owner-badge { color:#172233; background:linear-gradient(120deg,#8798ad,#edf2f7 48%,#9eafc3); }
-.pwa-pasar { background:#0b1422; background-image:linear-gradient(180deg,#111d30,#0a1220); border-top-color:rgba(190,207,229,.28); }
-.pwa-pasar-body { background:#0b1422; }
 .pwa-market-content { color:#e7edf5; }
 .pwa-market-content .mkt,.pwa-market-content .ex { background:#0b1422; }
 .pwa-market-content .ex { border-color:rgba(190,207,229,.18); }
@@ -1707,6 +1692,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 
     /* ----- Panel Pasar (dibangun dulu, diisi DOM Market lama) ----- */
     var CLOSED = 62;
+    var panelClip = el('div'); panelClip.id = 'pwa-pasar-clip'; panelClip.hidden = true;
+    document.body.appendChild(panelClip);
     var panel = el('section', 'pwa-pasar');
     panel.setAttribute('data-pencari-panel', 'pasar');
     var handle = el('div', 'pwa-pasar-handle');
@@ -1727,8 +1714,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
        .halaman.aktif memakai animasi transform; fixed descendant di dalamnya
        dapat berubah containing-block selama animasi dan menyebabkan panel
        sempat menyempit/bergeser. Portal juga mencegah panel ikut layout Alat. */
-    panel.style.display = 'none';
-    document.body.appendChild(panel);
+    panelClip.appendChild(panel);
 
     var panelOpen = false, lastPasarRefresh = 0, pageLocked = false, panelVisibleHeight = CLOSED;
     function viewportHeight() {
@@ -1736,8 +1722,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       return vv && vv.height ? Math.min(global.innerHeight, vv.height) : global.innerHeight;
     }
     function openHeight() {
-      var vh = viewportHeight();
-      return Math.max(CLOSED + 1, Math.min(vh * 0.74, vh - CLOSED - 12));
+      var area = panelClip.clientHeight || viewportHeight();
+      return Math.max(CLOSED + 1, Math.min(area * 0.74, area));
     }
     function lockPage(lock) {
       if (lock && !pageLocked) {
@@ -1778,6 +1764,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 
     var pdrag = null;
     handle.addEventListener('pointerdown', function (e) {
+      if (panelClip.hidden || !panelClip.classList.contains('is-visible')) return;
       pdrag = { id: e.pointerId, y: e.clientY,
         h: panelOpen ? openHeight() : CLOSED, lastY: e.clientY,
         lastT: performance.now(), velocity: 0, moved: false };
@@ -1815,6 +1802,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
         /* Jarak tepat dari tepi bawah layout viewport ke tepi atas nav.
            Tidak ditambah safe-area lagi: ukuran rect nav sudah mencakup
            posisi aktual nav setelah safe area/address bar diterapkan. */
+        /* nav.getBoundingClientRect() dan innerHeight sama-sama koordinat layout viewport.
+           visualViewport dipakai sebagai pemicu ukur ulang, bukan dicampur sebagai origin koordinat. */
         var bottomGap = Math.max(0, global.innerHeight - nr.top);
         document.documentElement.style.setProperty('--pwa-nav-offset', bottomGap + 'px');
       }
@@ -1843,11 +1832,12 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       Object.keys(screens).forEach(function (k) {
         screens[k].style.display = k === name ? '' : 'none';
       });
-      panel.style.display = name === 'alat' ? 'flex' : 'none'; // panel hanya hidup pada layar utama Alat
-      if (name === 'alat') {
-        refreshPanelGeometry();
-        setPasarOpen(false, { instant: true });
-      } else setPasarOpen(false, { instant: true });
+      var mainAlatActive = name === 'alat' && !!document.getElementById('hal-alat') &&
+        document.getElementById('hal-alat').classList.contains('aktif');
+      panelClip.hidden = !mainAlatActive;
+      panelClip.classList.toggle('is-visible', mainAlatActive);
+      if (name === 'alat') refreshPanelGeometry();
+      setPasarOpen(false, { instant: true });
       if (name === 'admin' && !adminLoaded) loadAdmin();
       try { global.scrollTo(0, 0); } catch (e) {}
     }
@@ -2137,14 +2127,17 @@ input[type=datetime-local].fee-input{color-scheme:dark}
         });
     }
 
-    show('alat');
+    /* Inisialisasi pasif: jangan panggil show('alat') sebelum router memilih halaman awal. */
+    Object.keys(screens).forEach(function (k) { screens[k].style.display = k === 'alat' ? '' : 'none'; });
+    panelClip.hidden = true; panelClip.classList.remove('is-visible');
+    setPasarOpen(false, { instant: true });
 
     return {
       show: show,
       /* Untuk klik slide Pasar: patcher membuka tab Alat, lalu panggil ini —
          panel Pasar langsung kebuka, bukan cuma sampai halaman Alat. */
-      openPasar: function () { show('alat'); panel.style.display = 'flex'; refreshPanelGeometry(); setPasarOpen(true); },
-      closePasar: function () { setPasarOpen(false, { instant: true }); panel.style.display = 'none'; },
+      openPasar: function () { show('alat'); panelClip.hidden = false; panelClip.classList.add('is-visible'); refreshPanelGeometry(); setPasarOpen(true); },
+      closePasar: function () { setPasarOpen(false, { instant: true }); panelClip.classList.remove('is-visible'); panelClip.hidden = true; },
       setPasarOpen: setPasarOpen,
       isPasarOpen: function () { return panelOpen; },
       attachMarket: attachMarket,
