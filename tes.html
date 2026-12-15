@@ -593,92 +593,277 @@ input[type=datetime-local].fee-input{color-scheme:dark}
   .rp2-btn:active,.rp2-ghost:active{transform:none}
 }
 
-</style><style>
+</style>
+<style>
+/* Pencari Airdrop — Widget Beranda + Alat (komponen bersih, 2026-12-15)
+   Hitam-emas, ringan, tanpa aset eksternal. Semua class berawalan pwa-
+   supaya tidak bentrok dengan gaya Mini App yang sudah jalan.
+   Scope: Dompet TETAP ikon beranda sebelah Red Packet (tidak ada di sini).
+   Alat hanya Jadi Rupiah, Buat QR, Admin Resmi, panel Pasar tarik di bawah.
+   Market tidak punya ikon lagi — Pasar hidup di panel tarik + slide widget. */
 
-  #pradar-root{box-sizing:border-box;max-width:560px;margin:0 auto;padding:14px 14px 28px;
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eaf2ff;
-    background:linear-gradient(180deg,#0a1630 0%,#0d1d42 100%);border-radius:18px}
-  #pradar-root *,#pradar-root *::before,#pradar-root *::after{box-sizing:border-box}
-  #pradar-root[hidden]{display:none}
-  .pradar-head{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
-  .pradar-head-ico{font-size:26px;line-height:1}
-  .pradar-title{font-size:20px;font-weight:800;letter-spacing:.2px;margin:0}
-  .pradar-sub{font-size:12.5px;color:#9db8e8;margin:2px 0 0}
-  .pradar-tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(147,183,255,.18);
-    border-radius:12px;padding:4px;margin:0 0 12px}
-  .pradar-tab{flex:1;border:0;cursor:pointer;padding:9px 4px;border-radius:9px;font-size:13px;font-weight:700;
-    background:transparent;color:#b9cdee}
-  .pradar-tab[aria-selected="true"]{background:#2563eb;color:#fff}
-  .pradar-card{background:rgba(255,255,255,.055);border:1px solid rgba(147,183,255,.18);
-    border-radius:14px;padding:13px 14px;margin:0 0 12px}
-  .pradar-how-title{font-size:13.5px;font-weight:800;margin:0 0 7px;color:#cfe2ff}
-  .pradar-how{margin:0;padding:0 0 0 18px;font-size:12.8px;line-height:1.55;color:#c3d5f5}
-  .pradar-how li{margin:0 0 4px}
-  .pradar-how li:last-child{margin-bottom:0}
-  .pradar-label{display:block;font-size:13px;font-weight:750;margin:12px 0 5px;color:#dbe8ff}
-  .pradar-label:first-of-type{margin-top:0}
-  .pradar-hint{font-size:11.8px;line-height:1.45;color:#93aed9;margin:4px 0 0}
-  .pradar-input,.pradar-textarea{width:100%;border:1px solid rgba(147,183,255,.28);border-radius:10px;
-    background:#0a1733;color:#eaf2ff;font:inherit;font-size:14px;padding:10px 11px;outline:none}
-  .pradar-input:focus,.pradar-textarea:focus{border-color:#3b82f6}
-  .pradar-textarea{resize:vertical;min-height:84px;line-height:1.5}
-  .pradar-file{width:100%;font-size:13px;color:#c3d5f5;padding:9px 10px;border:1px dashed rgba(147,183,255,.4);
-    border-radius:10px;background:rgba(37,99,235,.08)}
-  .pradar-preview{display:block;max-width:100%;max-height:280px;border-radius:10px;margin:9px auto 0;
-    border:1px solid rgba(147,183,255,.25)}
-  .pradar-btn{display:inline-block;border:0;cursor:pointer;border-radius:10px;padding:10px 14px;
-    font:inherit;font-size:13.5px;font-weight:800;background:#2563eb;color:#fff}
-  .pradar-btn:disabled{opacity:.55;cursor:not-allowed}
-  .pradar-btn-ghost{background:rgba(255,255,255,.08);color:#dbe8ff;border:1px solid rgba(147,183,255,.3)}
-  .pradar-btn-ok{background:#15803d}
-  .pradar-btn-bad{background:#b91c1c}
-  .pradar-btn-full{width:100%;padding:12px 14px;font-size:14.5px;margin-top:14px}
-  .pradar-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .pradar-row .pradar-btn{flex:1}
-  .pradar-msg{font-size:12.8px;line-height:1.5;border-radius:10px;padding:9px 11px;margin:0 0 12px}
-  .pradar-msg-err{background:rgba(185,28,28,.16);border:1px solid rgba(248,113,113,.45);color:#fecaca}
-  .pradar-msg-ok{background:rgba(21,128,61,.16);border:1px solid rgba(74,222,128,.4);color:#bbf7d0}
-  .pradar-msg-info{background:rgba(37,99,235,.14);border:1px solid rgba(96,165,250,.4);color:#bfdbfe}
-  .pradar-empty{text-align:center;color:#93aed9;font-size:13px;line-height:1.6;padding:22px 10px}
-  .pradar-section-title{font-size:13.5px;font-weight:800;color:#cfe2ff;margin:14px 0 8px}
-  .pradar-item{width:100%;text-align:left;cursor:pointer;background:rgba(255,255,255,.055);
-    border:1px solid rgba(147,183,255,.18);border-radius:13px;padding:11px 13px;margin:0 0 9px;color:#eaf2ff;font:inherit}
-  .pradar-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-  .pradar-item-name{font-size:14.5px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
-  .pradar-item-meta{font-size:12px;color:#9db8e8;line-height:1.55;margin-top:4px;overflow-wrap:anywhere}
-  .pradar-badge{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px}
-  .pradar-badge-pending{background:rgba(217,119,6,.22);color:#fcd34d}
-  .pradar-badge-approved{background:rgba(21,128,61,.25);color:#86efac}
-  .pradar-badge-rejected{background:rgba(185,28,28,.25);color:#fca5a5}
-  .pradar-link{color:#7db4ff;font-size:12.8px;line-height:1.5;overflow-wrap:anywhere;word-break:break-all}
-  .pradar-kv{font-size:13px;line-height:1.6;color:#d5e3fb;margin:0 0 8px;overflow-wrap:anywhere;white-space:pre-wrap}
-  .pradar-kv b{color:#93aed9;font-weight:750}
-  .pradar-shot{display:block;max-width:100%;border-radius:11px;margin:8px auto 0;
-    border:1px solid rgba(147,183,255,.28)}
-  .pradar-modal{position:fixed;inset:0;z-index:9999;background:rgba(3,8,23,.78);
-    display:flex;align-items:flex-end;justify-content:center;padding:0}
-  .pradar-modal[hidden]{display:none}
-  .pradar-sheet{background:#101a2c;color:#eaf2ff;width:100%;max-width:560px;max-height:92vh;overflow:auto;
-    border-radius:18px 18px 0 0;border:1px solid rgba(147,183,255,.25);padding:16px 16px 26px;
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .pradar-sheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-  .pradar-sheet-title{font-size:17px;font-weight:800;line-height:1.35;margin:0;overflow-wrap:anywhere}
-  .pradar-close{flex:0 0 auto;border:0;cursor:pointer;width:32px;height:32px;border-radius:50%;
-    background:rgba(255,255,255,.1);color:#dbe8ff;font-size:16px;line-height:1}
+.pwa-widget, .pwa-alat { box-sizing: border-box; font-family: inherit; color: #f4ecd8; }
+.pwa-widget *, .pwa-alat * { box-sizing: border-box; }
+
+/* ---------- Widget geser (mengisi kotak harga lama, ukuran tidak diubah) ---------- */
+.pwa-widget {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  border-radius: inherit; background: #0c0b09; touch-action: pan-y;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.pwa-track { display: flex; height: 100%; will-change: transform; }
+.pwa-track.pwa-anim { transition: transform .38s cubic-bezier(.22,.8,.3,1); }
+.pwa-slide {
+  position: relative; flex: 0 0 100%; min-width: 100%; height: 100%;
+  overflow: hidden; padding: 14px 16px 24px;
+  background:
+    radial-gradient(120% 140% at 88% -10%, rgba(232,182,76,.22), rgba(232,182,76,0) 55%),
+    linear-gradient(135deg, #181410 0%, #0c0b09 58%, #110e08 100%);
+}
+.pwa-slide-art { position: absolute; right: 4px; bottom: 6px; width: 108px; height: 94px;
+  pointer-events: none; z-index: 0; }
+.pwa-slide-body { position: relative; z-index: 1; max-width: calc(100% - 76px); height: 100%; }
+.pwa-slide-kicker { font-size: 10px; font-weight: 800; letter-spacing: .15em;
+  text-transform: uppercase; color: #e8b64c; margin: 0 0 5px; }
+.pwa-slide-title { font-size: 16px; font-weight: 800; line-height: 1.25; margin: 0; color: #fff7e0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pwa-slide-sub { font-size: 12px; line-height: 1.45; color: #cbbd97; margin: 5px 0 0; }
+.pwa-slide-big { font-size: 19px; font-weight: 800; color: #f5c542; margin: 4px 0 0; line-height: 1.2; }
+.pwa-tap-hint { font-size: 11px; font-weight: 800; color: #e8b64c; margin-top: 7px; }
+/* Seluruh slide (atau tiap separuh Fee/Red Packet) adalah target klik besar. */
+.pwa-slide-btn { display: block; width: 100%; height: 100%; padding: 0; border: 0;
+  background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.pwa-slide-btn:active { opacity: .82; }
+.pwa-slide-btn:focus-visible, .pwa-half:focus-visible, .pwa-dot:focus-visible {
+  outline: 2px solid #f5c542; outline-offset: 2px; border-radius: 10px; }
+
+.pwa-prices { display: flex; gap: 14px; margin-top: 8px; }
+.pwa-price { min-width: 0; }
+.pwa-price-sym { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #cbbd97; }
+.pwa-price-val { font-size: 14px; font-weight: 800; color: #fff7e0; white-space: nowrap; margin-top: 2px; }
+.pwa-price-chg { font-size: 11px; font-weight: 700; margin-top: 1px; color: #cbbd97; }
+.pwa-up { color: #3ecf8e !important; }
+.pwa-down { color: #ff6b6b !important; }
+
+.pwa-halves { display: flex; gap: 10px; margin-top: 7px; }
+.pwa-half { flex: 1 1 0; min-width: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  padding: 9px 11px; border-radius: 13px; background: #1c1710;
+  border: 1px solid rgba(232,182,76,.22); }
+.pwa-half:active { background: #2a2113; }
+.pwa-half-label { font-size: 10px; font-weight: 800; letter-spacing: .09em;
+  text-transform: uppercase; color: #cbbd97; white-space: nowrap; }
+.pwa-half-val { font-size: 13px; font-weight: 800; color: #fff7e0; margin-top: 3px; line-height: 1.3; }
+.pwa-half-sub { font-size: 11px; color: #cbbd97; margin-top: 1px; line-height: 1.35; }
+.pwa-open-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #3ecf8e; margin-right: 5px; vertical-align: 1px; }
+.pwa-closed-dot { background: #6f6450; }
+
+.pwa-dots { position: absolute; left: 16px; bottom: 8px; z-index: 2; display: flex; gap: 5px; }
+.pwa-dot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 99px;
+  background: rgba(232,182,76,.30); cursor: pointer; }
+.pwa-dot[aria-current="true"] { width: 18px; background: #e8b64c; }
+
+/* ---------- Halaman Alat ---------- */
+.pwa-alat { position: relative; padding: 4px 0 calc(88px + env(safe-area-inset-bottom, 0px));
+  -webkit-tap-highlight-color: transparent; }
+.pwa-alat-head { margin: 2px 2px 14px; }
+.pwa-alat-title { font-size: 21px; font-weight: 800; margin: 0; color: #fff7e0; }
+.pwa-alat-sub { font-size: 12px; color: #cbbd97; margin: 3px 0 0; }
+
+.pwa-menu { display: flex; align-items: center; gap: 13px; width: 100%; text-align: left;
+  font: inherit; color: inherit; cursor: pointer; padding: 16px; margin: 0 0 11px; min-height: 76px;
+  border-radius: 19px; border: 1px solid rgba(232,182,76,.20);
+  background: radial-gradient(90% 160% at 100% 0%, rgba(232,182,76,.13), rgba(232,182,76,0) 55%),
+    linear-gradient(160deg, #181410, #0e0c09); }
+.pwa-menu:active { border-color: rgba(232,182,76,.55); }
+.pwa-menu-ico { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 15px; display: grid;
+  place-items: center; font-size: 23px; background: rgba(232,182,76,.13);
+  border: 1px solid rgba(232,182,76,.28); }
+.pwa-menu-name { font-size: 16px; font-weight: 800; color: #fff7e0; }
+.pwa-menu-desc { font-size: 12px; color: #cbbd97; margin-top: 2px; line-height: 1.4; }
+.pwa-menu-arrow { margin-left: auto; color: #e8b64c; font-size: 20px; font-weight: 800; }
+
+.pwa-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 4px;
+  border: 0; background: none; font: inherit; font-size: 14px; font-weight: 800;
+  color: #e8b64c; cursor: pointer; }
+.pwa-tool-head { text-align: center; margin: 2px 8px 16px; }
+.pwa-tool-ico { width: 62px; height: 62px; margin: 0 auto 10px; border-radius: 20px; display: grid;
+  place-items: center; font-size: 30px; background: radial-gradient(120% 120% at 30% 20%,
+    rgba(245,197,66,.30), rgba(232,182,76,.08)); border: 1px solid rgba(232,182,76,.38); }
+.pwa-tool-title { font-size: 21px; font-weight: 800; margin: 0; color: #fff7e0; }
+.pwa-tool-sub { font-size: 13px; color: #cbbd97; margin: 5px auto 0; line-height: 1.5; max-width: 300px; }
+
+.pwa-card { background: linear-gradient(160deg, #171410, #0e0c09);
+  border: 1px solid rgba(232,182,76,.20); border-radius: 20px; padding: 16px; margin: 0 0 12px; }
+.pwa-label { display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: #cbbd97; margin: 0 0 8px; }
+.pwa-input { width: 100%; min-width: 0; min-height: 54px; padding: 13px 14px; border-radius: 14px;
+  font: inherit; font-size: 16px; color: #fff7e0; background: #0a0908;
+  border: 1px solid rgba(232,182,76,.30); outline: none; }
+.pwa-input::placeholder { color: #7d715a; font-size: 14px; }
+.pwa-input:focus { border-color: #e8b64c; box-shadow: 0 0 0 3px rgba(232,182,76,.15); }
+.pwa-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.pwa-chip { min-height: 40px; padding: 8px 13px; border-radius: 99px; cursor: pointer; font: inherit;
+  font-size: 13px; font-weight: 700; color: #e8d9ae; background: rgba(232,182,76,.08);
+  border: 1px solid rgba(232,182,76,.26); }
+.pwa-chip:active { background: rgba(232,182,76,.22); color: #fff7e0; }
+.pwa-btn { width: 100%; min-height: 54px; margin-top: 13px; padding: 13px 16px; border: 0;
+  border-radius: 14px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 800;
+  color: #191204; background: linear-gradient(160deg, #f7cd55, #d99a26);
+  box-shadow: 0 8px 22px rgba(217,154,38,.22); }
+.pwa-btn[disabled] { opacity: .55; cursor: default; box-shadow: none; }
+.pwa-btn-ghost { width: 100%; min-height: 48px; margin-top: 10px; padding: 11px 14px; cursor: pointer;
+  border-radius: 14px; font: inherit; font-size: 14px; font-weight: 800; color: #e8b64c;
+  background: rgba(232,182,76,.07); border: 1px solid rgba(232,182,76,.35); text-decoration: none;
+  display: flex; align-items: center; justify-content: center; }
+.pwa-loading { display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 20px 0 6px; font-size: 13px; color: #cbbd97; }
+.pwa-spin { width: 20px; height: 20px; border-radius: 50%; flex: 0 0 20px;
+  border: 3px solid rgba(232,182,76,.22); border-top-color: #f5c542; animation: pwa-spin .8s linear infinite; }
+@keyframes pwa-spin { to { transform: rotate(360deg); } }
+.pwa-error { margin-top: 12px; padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.5;
+  color: #ffd2c4; background: rgba(255,107,107,.10); border: 1px solid rgba(255,107,107,.30); }
+.pwa-warn { display: flex; gap: 8px; font-size: 12px; line-height: 1.55; color: #cbbd97; margin: 12px 2px 0; }
+
+/* Hasil Jadi Rupiah: satu angka besar, sisanya kecil dan jelas. */
+.pwa-result { margin-top: 14px; text-align: center; padding: 20px 16px 16px; border-radius: 20px;
+  border: 1px solid rgba(232,182,76,.42);
+  background: radial-gradient(110% 150% at 50% -20%, rgba(245,197,66,.20), rgba(232,182,76,0) 60%),
+    linear-gradient(165deg, #1a150d, #0d0b08); }
+.pwa-result-kicker { font-size: 10px; font-weight: 800; letter-spacing: .15em;
+  text-transform: uppercase; color: #cbbd97; }
+.pwa-result-main { font-size: 27px; font-weight: 800; color: #f5c542; line-height: 1.25;
+  margin-top: 7px; overflow-wrap: anywhere; }
+.pwa-result-rows { margin-top: 15px; border-top: 1px solid rgba(232,182,76,.16); }
+.pwa-result-row { display: flex; justify-content: space-between; gap: 14px; padding: 9px 2px 0;
+  font-size: 13px; }
+.pwa-result-row span:first-child { color: #978a6c; text-align: left; }
+.pwa-result-row span:last-child { color: #fff7e0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+
+/* Buat QR */
+.pwa-themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 4px; }
+.pwa-theme { min-height: 74px; padding: 8px 2px 7px; border-radius: 15px; cursor: pointer; font: inherit;
+  color: #cbbd97; background: #0a0908; border: 1px solid rgba(232,182,76,.20);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.pwa-theme[aria-checked="true"] { border-color: #f5c542; color: #fff7e0;
+  box-shadow: 0 0 0 3px rgba(232,182,76,.15); }
+.pwa-theme-swatch { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); }
+.pwa-theme-name { font-size: 10px; font-weight: 800; line-height: 1.15; }
+.pwa-qr-frame { margin-top: 14px; padding: 18px 16px 14px; border-radius: 20px; text-align: center;
+  border: 1px solid rgba(232,182,76,.42);
+  background: radial-gradient(110% 140% at 50% -20%, rgba(245,197,66,.18), rgba(232,182,76,0) 60%),
+    linear-gradient(165deg, #1a150d, #0d0b08); }
+.pwa-qr-white { display: inline-block; background: #fff; border-radius: 16px; padding: 10px; line-height: 0; }
+.pwa-qr-img { display: block; width: min(232px, 72vw); height: auto; border-radius: 8px; }
+.pwa-qr-content-label { font-size: 10px; font-weight: 800; letter-spacing: .13em;
+  text-transform: uppercase; color: #978a6c; margin-top: 13px; }
+.pwa-qr-content { font-size: 13px; font-weight: 700; color: #fff7e0; margin-top: 4px;
+  overflow-wrap: anywhere; line-height: 1.45; }
+.pwa-qr-note { font-size: 11px; color: #978a6c; margin-top: 5px; }
+
+/* Admin Resmi */
+.pwa-admin { display: flex; align-items: center; gap: 11px; min-height: 64px; padding: 10px 2px;
+  border-top: 1px solid rgba(232,182,76,.12); text-decoration: none; color: inherit; }
+.pwa-admin:first-of-type { border-top: 0; }
+.pwa-admin-ava { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 17px; font-weight: 800; color: #191204;
+  background: linear-gradient(160deg, #f5c542, #c98f1d); }
+.pwa-admin-name { font-size: 15px; font-weight: 800; color: #fff7e0; }
+.pwa-admin-user { font-size: 13px; color: #e8b64c; margin-top: 1px; }
+.pwa-owner-badge { margin-left: auto; flex: 0 0 auto; font-size: 10px; font-weight: 800;
+  letter-spacing: .08em; color: #191204; background: #f5c542; border-radius: 99px; padding: 4px 9px; }
+.pwa-empty { font-size: 13px; color: #cbbd97; text-align: center; padding: 14px 6px; line-height: 1.5; }
+
+/* ---------- Panel Pasar: ditarik beneran, bukan tombol ----------
+   Nempel paling bawah halaman Alat. Patcher: set --pwa-nav-offset setinggi
+   menu bawah Mini App (mis. 68px) supaya panel duduk tepat di atasnya. */
+.pwa-pasar {
+  position: var(--pwa-pasar-position, fixed);
+  left: 0; right: 0; z-index: 40;
+  bottom: calc(var(--pwa-nav-offset, 0px) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, #1c1710, #0c0b09 20%);
+  border-top: 1px solid rgba(232,182,76,.40);
+  border-radius: 22px 22px 0 0; box-shadow: 0 -14px 36px rgba(0,0,0,.58);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.pwa-pasar.pwa-anim { transition: height .34s cubic-bezier(.22,.8,.3,1); }
+.pwa-pasar-handle { flex: 0 0 62px; cursor: grab; touch-action: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  -webkit-user-select: none; user-select: none; }
+.pwa-pasar-handle:active { cursor: grabbing; }
+.pwa-pasar-handle:focus-visible { outline: 2px solid #f5c542; outline-offset: -2px; }
+.pwa-pasar-grip { width: 46px; height: 5px; border-radius: 99px; background: rgba(232,182,76,.70); }
+.pwa-pasar-label { font-size: 14px; font-weight: 800; letter-spacing: .04em; color: #fff7e0; }
+.pwa-pasar-hint { font-size: 10px; color: #978a6c; margin-top: -3px; }
+.pwa-pasar-body { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 2px 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+/* Perbaikan kecil yang boleh dipakai patcher bila cocok dengan struktur lama:
+   1) tagline "Garapan instan" di atas parasut; 2) isi tidak ketutup menu bawah. */
+.pwa-tagline-fix { position: relative; z-index: 2; }
+.pwa-decor-fix { z-index: 0; pointer-events: none; }
+.pwa-page-safe-bottom {
+  padding-bottom: calc(var(--pwa-nav-offset, 68px) + env(safe-area-inset-bottom, 0px) + 18px) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-track.pwa-anim, .pwa-pasar.pwa-anim { transition: none; }
+  .pwa-spin { animation-duration: 1.6s; }
+}
+@media (max-width: 340px) {
+  .pwa-slide-art { width: 86px; height: 76px; }
+  .pwa-slide-body { max-width: calc(100% - 60px); }
+  .pwa-prices { gap: 10px; }
+  .pwa-price-val { font-size: 13px; }
+  .pwa-result-main { font-size: 23px; }
+}
 
 
-.psec{margin:12px 0;padding:12px;border:1px solid rgba(148,184,255,.22);border-radius:16px;background:rgba(10,22,48,.55)}
-.psec h4{margin:0 0 4px;font-size:14px}.psec p{margin:0 0 10px;font-size:12px;opacity:.72;line-height:1.45}
-.psec-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.psec button{padding:10px;border-radius:12px;border:1px solid rgba(148,184,255,.28);background:transparent;color:inherit;font:inherit;font-weight:700}
-.psec button[aria-pressed="true"]{background:#2f6fed;border-color:#2f6fed;color:#fff}
-.psec button:disabled{opacity:.45}
-.psec-flag{display:block;margin-top:4px;font-size:11px;color:#f5c86b;line-height:1.4}
-.psec-claim{padding:8px 0;border-top:1px solid rgba(148,184,255,.14);font-size:12px}
-.psec-claim code{word-break:break-all;opacity:.75}
+/* Integrasi Mini App: tinggi ticker lama dipertahankan (3 tombol x padding/line-height lama). */
+#home-ticker.strip { display:block; height:74px; padding:0; overflow:hidden; }
+#pencari-widget-beranda { width:100%; height:100%; }
+.home-tag { position:relative; z-index:2; max-width:100%; overflow-wrap:normal; }
+#market-content { width:100%; }
+#market-content > h2:nth-of-type(2) { display:none; }
+#market-content .mkt { margin-bottom:12px; }
+#market-content .ex { width:100%; }
+.wrap.pwa-page-safe-bottom {
+  padding-bottom:calc(var(--pwa-nav-offset, 68px) + env(safe-area-inset-bottom, 0px) + 58px) !important;
+}
+.pwa-price-sym { display:flex; align-items:center; gap:4px; }
+.pwa-price-logo { width:14px; height:14px; object-fit:contain; border-radius:50%; background:#fff; flex:0 0 14px; }
+#hal-alat { padding-bottom:0; }
+.pwa-market-content { padding-bottom:18px; }
+/* Kompresi konten widget agar empat slide tetap terbaca pada tinggi ticker lama. */
+.pwa-slide { padding:4px 10px 16px; }
+.pwa-slide-body { height:auto; max-width:calc(100% - 58px); overflow:hidden; }
+.pwa-slide-kicker { font-size:8px; line-height:1.15; margin-bottom:2px; letter-spacing:.1em; }
+.pwa-slide-title { font-size:12px; line-height:1.15; }
+.pwa-slide-sub { font-size:9px; line-height:1.15; margin-top:2px; }
+.pwa-slide-big { font-size:14px; line-height:1.1; margin-top:2px; }
+.pwa-tap-hint { display:none; }
+.pwa-prices { gap:7px; margin-top:3px; }
+.pwa-price-sym { font-size:8px; gap:3px; }
+.pwa-price-logo { width:11px; height:11px; flex-basis:11px; }
+.pwa-price-val { font-size:11px; margin-top:1px; }
+.pwa-price-chg { font-size:8px; margin-top:0; }
+.pwa-halves { gap:6px; margin-top:3px; }
+.pwa-half { padding:5px 6px; border-radius:9px; }
+.pwa-half-label { font-size:8px; letter-spacing:.03em; }
+.pwa-half-val { font-size:9px; line-height:1.1; margin-top:2px; }
+.pwa-half-sub { font-size:8px; line-height:1.1; margin-top:1px; }
+.pwa-dots { left:10px; bottom:4px; gap:4px; }
+.pwa-dot { width:5px; height:5px; }
+.pwa-dot[aria-current="true"] { width:14px; }
+.pwa-slide-art { width:76px; height:66px; right:2px; bottom:0; }
+@media (max-width:340px) {
+  .pwa-slide-body { max-width:calc(100% - 54px); }
+  .pwa-prices { gap:5px; }
+  .pwa-price-val { font-size:10px; }
+  .pwa-slide-art { width:66px; height:58px; }
+}
 
 </style>
-</head><body><div class="wrap">
+</head><body><div class="wrap pwa-page-safe-bottom">
 
 <div class="halaman aktif" id="hal-channel">
 <header class="home-head">
@@ -689,9 +874,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 <p class="home-tag">Airdrop gratis • Testnet • Garapan instan</p>
 
 <section class="panel strip" id="home-ticker" aria-label="Harga live">
-<button data-go="market"><small>BTC</small><b>—</b><span>—</span></button>
-<button data-go="market"><small>ETH</small><b>—</b><span>—</span></button>
-<button data-go="market"><small>BNB</small><b>—</b><span>—</span></button>
+<div id="pencari-widget-beranda" style="width:100%;height:100%"></div>
 </section>
 
 <a class="home-cta" href="https://t.me/Pencariairdrop6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Masuk Channel</a>
@@ -699,11 +882,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 <div class="cepat">
 <a href="https://t.me/Pencariairdrop6"><span class="bulat w-biru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Channel</a>
 <a href="https://t.me/EARNOBROLAN"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Grup</a>
-<button data-go="market"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Market</button>
 <button data-go="panduan"><span class="bulat w-silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>Panduan</button>
-<button data-go="radar"><span class="bulat w-biru">🛰</span>Radar</button>
  <button data-go="giveaway"><span class="bulat ga-cepat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>Giveaway</button>
-<button data-go="undang"><span class="bulat w-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>Undang</button>
 <button data-go="aktif"><span class="bulat w-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>Teraktif</button>
 
  <button type="button" data-go="redpacket"><span class="bulat" style="color:#ffd782;background:rgba(201,24,54,.16);border-color:rgba(255,211,130,.35)">🧧</span>Red Packet</button>
@@ -727,7 +907,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 </section>
 
 </div>
-<div class="halaman" id="hal-market"><h2>🌍 MARKET TERKINI <small id="waktu" style="color:#72849c;font-family:Inter;letter-spacing:0"></small></h2>
+<div id="market-content" class="pwa-market-content" hidden><h2>🌍 MARKET TERKINI <small id="waktu" style="color:#72849c;font-family:Inter;letter-spacing:0"></small></h2>
 <div class="mkt" id="global"><div class="box">Mengambil data market…</div></div>
 <h2>📊 MARKET</h2>
 <section class="ex">
@@ -743,6 +923,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 </section>
 
 </div>
+<div class="halaman" id="hal-alat"><div id="pencari-alat"></div></div>
 <div class="halaman" id="hal-panduan">
 <header class="p-judul"><h1>Panduan</h1><p>Mulai dari nol, bahasa sederhana.</p></header>
 <input class="p-cari" id="cari-panduan" type="search" placeholder="Cari panduan…  contoh: EVM" autocomplete="off">
@@ -847,74 +1028,6 @@ input[type=datetime-local].fee-input{color-scheme:dark}
  <button class="ga-kembali" type="button" data-go="channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali</button>
  <div id="dompet-root" data-pencari-page="dompet"></div>
 </div>
-<section id="pradar-root" hidden aria-label="Radar Member">
-  <button type="button" id="pradar-home" class="pradar-btn pradar-btn-ghost" style="margin:0 0 12px">‹ Kembali ke Home</button>
-  <div class="pradar-head">
-    <div class="pradar-head-ico" aria-hidden="true">🛰</div>
-    <div>
-      <h2 class="pradar-title">Radar Member</h2>
-      <p class="pradar-sub">Setor garapan yang beneran cair, pakai link referral kamu.</p>
-    </div>
-  </div>
-
-  <div id="pradar-msg" hidden></div>
-
-  <div class="pradar-tabs" role="tablist">
-    <button type="button" class="pradar-tab" id="pradar-tab-setor" role="tab" aria-selected="true">Setor Garapan</button>
-    <button type="button" class="pradar-tab" id="pradar-tab-mine" role="tab" aria-selected="false">Garapan Saya</button>
-    <button type="button" class="pradar-tab" id="pradar-tab-admin" role="tab" aria-selected="false" hidden>Antrean</button>
-  </div>
-
-  <div id="pradar-panel-setor">
-    <div class="pradar-card">
-      <p class="pradar-how-title">Cara kerja Radar</p>
-      <ol class="pradar-how">
-        <li>Kamu setor garapan + link referral kamu + screenshot bukti cair kamu sendiri.</li>
-        <li>Admin saring dulu, tidak otomatis tayang.</li>
-        <li>Kalau jelas/instan dan beneran cair, admin posting ke channel pakai link referral kamu + nama kamu. Reward kamu dari referral itu, bukan uang dari Pencari Airdrop.</li>
-        <li>1 antrean per orang. Link dobel, screenshot palsu, deposit, atau minta seed phrase ditolak. Tutup data pribadi di screenshot.</li>
-      </ol>
-    </div>
-
-    <div id="pradar-form-note" hidden></div>
-
-    <form id="pradar-form" class="pradar-card" novalidate>
-      <label class="pradar-label" for="pradar-name">Nama garapan *</label>
-      <input class="pradar-input" id="pradar-name" type="text" maxlength="80" autocomplete="off"
-             placeholder="Contoh: Nama aplikasi / event-nya">
-
-      <label class="pradar-label" for="pradar-referral">Link referral kamu *</label>
-      <input class="pradar-input" id="pradar-referral" type="url" maxlength="1000" autocomplete="off"
-             inputmode="url" placeholder="https://…">
-      <p class="pradar-hint">Harus link referral kamu sendiri dan diawali https:// — link inilah yang dipakai kalau disetujui.</p>
-
-      <label class="pradar-label" for="pradar-reward">Reward *</label>
-      <input class="pradar-input" id="pradar-reward" type="text" maxlength="120" autocomplete="off"
-             placeholder="Contoh: 0,5 USDT instan">
-
-      <label class="pradar-label" for="pradar-steps">Langkah *</label>
-      <textarea class="pradar-textarea" id="pradar-steps" maxlength="1000"
-                placeholder="Tulis singkat langkahnya, satu langkah per baris."></textarea>
-
-      <label class="pradar-label" for="pradar-screenshot">Screenshot bukti cair kamu sendiri *</label>
-      <input class="pradar-file" id="pradar-screenshot" type="file" accept="image/jpeg,image/png,image/webp,image/*">
-      <p class="pradar-hint">Bukti cair dari akun kamu sendiri, bukan punya orang lain. Tutup data pribadi dulu
-        (nama lengkap, nomor HP, email, nomor rekening/e-wallet, alamat). Gambar dikecilkan otomatis di HP kamu.
-        Kalau foto HEIC tidak bisa dibuka browser, ubah dulu jadi JPG.</p>
-      <div id="pradar-preview-wrap"></div>
-      <p class="pradar-hint" id="pradar-shot-info"></p>
-
-      <button type="submit" class="pradar-btn pradar-btn-full" id="pradar-submit">Setor ke Admin</button>
-    </form>
-  </div>
-
-  <div id="pradar-panel-mine" hidden></div>
-  <div id="pradar-panel-admin" hidden></div>
-
-  <div class="pradar-modal" id="pradar-modal" hidden>
-    <div class="pradar-sheet" id="pradar-sheet" role="dialog" aria-modal="true"></div>
-  </div>
-</section>
 <div class="halaman" id="hal-admin">
 <header class="home-head">
 <img src="logo.jpg" alt="Pencari Airdrop">
@@ -941,10 +1054,968 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 </div>
 <nav class="nav">
 <button class="aktif" data-hal="channel"><i>🪂</i>Channel</button>
-<button data-hal="market"><i>📊</i>Market</button>
+<button data-hal="alat"><i>🧰</i>Alat</button>
 <button data-hal="fee"><i>⛽</i>Fee</button>
 <button data-hal="panduan"><i>🛡️</i>Panduan</button>
 <button data-hal="admin"><i>🎧</i>Bantuan</button></nav>
+<script>
+/* Pencari Airdrop — Widget Beranda + Alat (komponen bersih, 2026-12-15)
+ *
+ * Ditulis dari nol. Tanpa aset eksternal, tanpa secret, tanpa penyimpanan
+ * input. Semua teks dari API dipasang dengan textContent (tidak pernah
+ * innerHTML), jadi teks kiriman server tidak bisa menjadi kode.
+ *
+ * Scope persis:
+ *  - Widget geser 4 slide di kotak harga beranda, tiap slide bisa diklik.
+ *  - Halaman Alat: Jadi Rupiah, Buat QR, Admin Resmi, panel Pasar tarik.
+ *  - Dompet TIDAK ada di sini: Dompet tetap ikon beranda sebelah Red Packet.
+ *  - Market tidak punya ikon lagi: Pasar hidup di panel tarik + slide widget.
+ *
+ * Sambungan yang harus diisi patcher (lihat PROMPT-PATCH.txt):
+ *  1. getPrices / setPrices  -> data harga BTC/ETH/BNB yang SUDAH ada.
+ *     Komponen ini sengaja TIDAK membuat sumber harga baru.
+ *  2. navigate               -> fungsi tab/halaman lama.
+ *  3. marketNode             -> DOM Market lama, dipindah utuh ke panel.
+ */
+(function (global) {
+  'use strict';
+
+  /* ---------------- Logika murni (bisa dites tanpa browser) ---------------- */
+
+  var QR_THEMES = ['polos', 'navy', 'emas', 'ungu']; // 'emas' = Hitam Emas
+  var SLIDE_TARGETS = ['pasar', 'giveaway', 'post', 'fee-red-packet'];
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function wrapIndex(i, n) { return ((i % n) + n) % n; }
+
+  function nextIndex(i, n, dir) { return wrapIndex(i + (dir == null ? 1 : dir), n); }
+
+  function shouldAutoAdvance(s) {
+    return !!(s && s.autoPlay !== false && !s.reducedMotion && !s.paused &&
+      !s.dragging && !s.hidden && s.count > 1);
+  }
+
+  /* Gerak lebih dari ambang ini = swipe, klik sesudahnya dibatalkan. */
+  function isSwipeMove(dx, dy) { return Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy || 0); }
+
+  /* Tujuan sesudah swipe: jarak cukup ATAU kibasan cepat. Swipe tidak
+     memutar melewati ujung (yang memutar hanya geser-sendiri). */
+  function swipeTarget(s) {
+    var threshold = Math.min(48, (s.width || 320) * 0.18);
+    var fast = Math.abs(s.velocity || 0) > 0.35; // px per ms
+    if (s.dx <= -threshold || (fast && s.velocity < 0 && s.dx < -8)) {
+      return clamp(s.index + 1, 0, s.count - 1);
+    }
+    if (s.dx >= threshold || (fast && s.velocity > 0 && s.dx > 8)) {
+      return clamp(s.index - 1, 0, s.count - 1);
+    }
+    return s.index;
+  }
+
+  /* Panel dilepas: kibasan cepat menang, selain itu posisi terdekat.
+     velocity = perubahan tinggi px/ms (positif = sedang membuka). */
+  function snapPanel(s) {
+    if (Math.abs(s.velocity || 0) > 0.35) return s.velocity > 0 ? 'open' : 'closed';
+    return (s.height - s.closed) >= (s.open - s.closed) / 2 ? 'open' : 'closed';
+  }
+
+  function parseTime(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return v < 1e12 ? v * 1000 : v;
+    var n = Number(v);
+    if (/^\d+$/.test(String(v).trim()) && isFinite(n)) return n < 1e12 ? n * 1000 : n;
+    var t = Date.parse(v);
+    return isFinite(t) ? t : null;
+  }
+
+  function formatRemaining(endsAt, now) {
+    var t = parseTime(endsAt);
+    if (t == null) return null;
+    var ms = t - (now == null ? Date.now() : now);
+    if (ms <= 0) return 'Sebentar lagi ditutup';
+    var m = Math.floor(ms / 60000);
+    if (m < 1) return 'Sisa kurang dari 1 menit';
+    if (m < 60) return 'Sisa ' + m + ' menit';
+    var h = Math.floor(m / 60);
+    if (h < 24) return 'Sisa ' + h + ' jam' + (m % 60 ? ' ' + (m % 60) + ' menit' : '');
+    var d = Math.floor(h / 24);
+    return 'Sisa ' + d + ' hari' + (h % 24 ? ' ' + (h % 24) + ' jam' : '');
+  }
+
+  function safeUsername(v) {
+    var u = String(v == null ? '' : v).trim().replace(/^@/, '');
+    return /^[A-Za-z0-9_]{3,32}$/.test(u) ? u : null;
+  }
+
+  function safeHttpsUrl(v) {
+    try {
+      var u = new URL(String(v == null ? '' : v).trim());
+      return u.protocol === 'https:' ? u.href : null;
+    } catch (e) { return null; }
+  }
+
+  /* Dipakai tes; di DOM semua data tetap lewat textContent. */
+  function escapeText(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* Tolak yang jelas-jelas rahasia sebelum dikirim; server tetap penjaga akhir.
+     Isinya tidak pernah ditampilkan ulang di pesan error. */
+  function looksLikeSecret(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (/^(0x)?[a-fA-F0-9]{64}$/.test(s)) return true;              // private key hex
+    var words = s.toLowerCase().split(/\s+/).filter(Boolean);
+    if (words.length >= 12 && words.every(function (w) { return /^[a-z]{2,10}$/.test(w); })) return true;
+    return false;
+  }
+
+  /* Routing klik widget: satu tempat, supaya gampang dites.
+     'fee' dan 'red-packet' adalah dua separuh slide ke-4 yang terpisah. */
+  function routeClick(target, navigate, onNavigate, detail) {
+    var key = { 'pasar': 'pasar', 'giveaway': 'giveaway', 'post': 'post',
+      'fee': 'fee', 'red-packet': 'redPacket' }[target];
+    if (!key) return false;
+    if (navigate && typeof navigate[key] === 'function') { navigate[key](detail || {}); return true; }
+    if (typeof onNavigate === 'function') { onNavigate(target, detail || {}); return true; }
+    return false;
+  }
+
+  var logic = { clamp: clamp, wrapIndex: wrapIndex, nextIndex: nextIndex,
+    shouldAutoAdvance: shouldAutoAdvance, isSwipeMove: isSwipeMove,
+    swipeTarget: swipeTarget, snapPanel: snapPanel, parseTime: parseTime,
+    formatRemaining: formatRemaining, safeUsername: safeUsername,
+    safeHttpsUrl: safeHttpsUrl, escapeText: escapeText,
+    looksLikeSecret: looksLikeSecret, routeClick: routeClick,
+    QR_THEMES: QR_THEMES, SLIDE_TARGETS: SLIDE_TARGETS };
+
+  if (typeof document === 'undefined') { // Node: cukup logikanya untuk tes
+    if (typeof module !== 'undefined' && module.exports) module.exports = { logic: logic };
+    return;
+  }
+
+  /* ---------------- Pembantu DOM ---------------- */
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = String(text);
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function text(v) { return v == null ? '' : String(v); }
+  function reducedMotion() {
+    return !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function initDataOf(o) {
+    try {
+      if (typeof o.initData === 'function') return o.initData() || '';
+      if (o.initData) return o.initData;
+      var tg = global.Telegram && global.Telegram.WebApp;
+      return (tg && tg.initData) || '';
+    } catch (e) { return ''; }
+  }
+  function api(o, path, init) {
+    init = init || {};
+    var headers = { 'x-telegram-init-data': initDataOf(o) };
+    if (init.body != null) headers['content-type'] = 'application/json';
+    var f = o.fetch || global.fetch;
+    return f(String(o.apiBase || '').replace(/\/+$/, '') + path,
+      { method: init.method || 'GET', headers: headers,
+        body: init.body != null ? JSON.stringify(init.body) : undefined });
+  }
+  function openExternal(o, url) {
+    if (typeof o.openUrl === 'function') { o.openUrl(url); return; }
+    var tg = global.Telegram && global.Telegram.WebApp;
+    try {
+      if (tg && /^https:\/\/t\.me\//.test(url) && tg.openTelegramLink) { tg.openTelegramLink(url); return; }
+      if (tg && tg.openLink) { tg.openLink(url); return; }
+    } catch (e) { /* lanjut ke cara biasa */ }
+    global.open(url, '_blank', 'noopener,noreferrer');
+  }
+  function errorText(data, fallback) {
+    var e = data && (data.error || data.message);
+    return (typeof e === 'string' && e.trim()) ? e.trim() : fallback;
+  }
+
+  /* Gambar tiap slide: SVG inline statis (tanpa data), satu gaya hitam-emas.
+     Parasut, koin, kotak hadiah, amplop — gambar sendiri, ringan, dan
+     duduk di kanan bawah supaya tidak menutup tulisan. */
+  var GOLD = '#e8b64c', GOLD2 = '#f5c542', DARK = '#241b0c';
+  function art(kind) {
+    var s = '';
+    if (kind === 'koin') {
+      s = '<circle cx="66" cy="34" r="24" fill="' + GOLD2 + '"/>' +
+        '<circle cx="66" cy="34" r="18.5" fill="none" stroke="' + DARK + '" stroke-width="2" opacity=".55"/>' +
+        '<text x="66" y="42" text-anchor="middle" font-size="21" font-weight="800" fill="' + DARK + '">₿</text>' +
+        '<circle cx="34" cy="62" r="16" fill="' + GOLD + '"/>' +
+        '<circle cx="34" cy="62" r="11.5" fill="none" stroke="' + DARK + '" stroke-width="1.6" opacity=".5"/>' +
+        '<circle cx="86" cy="72" r="11" fill="#c98f1d"/>' +
+        '<path d="M8 82 L34 58 L52 70 L82 40" fill="none" stroke="' + GOLD2 + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
+    } else if (kind === 'hadiah') {
+      s = '<rect x="26" y="40" width="58" height="44" rx="6" fill="' + DARK + '" stroke="' + GOLD + '" stroke-width="2.5"/>' +
+        '<rect x="20" y="30" width="70" height="14" rx="5" fill="' + GOLD + '"/>' +
+        '<rect x="50" y="30" width="10" height="54" fill="' + GOLD2 + '"/>' +
+        '<path d="M55 30 C38 30 34 12 45 10 C54 8 56 20 55 30 C54 20 56 8 65 10 C76 12 72 30 55 30Z" fill="none" stroke="' + GOLD2 + '" stroke-width="4"/>' +
+        '<circle cx="14" cy="20" r="3" fill="' + GOLD2 + '"/><circle cx="96" cy="16" r="2.5" fill="' + GOLD + '"/>' +
+        '<circle cx="100" cy="58" r="3" fill="' + GOLD2 + '"/>';
+    } else if (kind === 'parasut') {
+      s = '<path d="M14 42 A41 34 0 0 1 96 42 L82 42 A27 22 0 0 0 68 34 A14 12 0 0 1 42 34 A27 22 0 0 0 28 42Z" fill="' + GOLD + '"/>' +
+        '<path d="M55 8 L55 34 M34 14 L42 36 M76 14 L68 36" stroke="' + DARK + '" stroke-width="2" opacity=".45"/>' +
+        '<path d="M18 44 L48 68 M92 44 L62 68 M42 38 L52 68 M68 38 L58 68" stroke="' + GOLD2 + '" stroke-width="1.8" opacity=".8"/>' +
+        '<rect x="42" y="68" width="26" height="18" rx="4" fill="' + DARK + '" stroke="' + GOLD2 + '" stroke-width="2.5"/>' +
+        '<rect x="51" y="68" width="8" height="18" fill="' + GOLD2 + '"/>';
+    } else { // amplop
+      s = '<rect x="18" y="26" width="72" height="52" rx="8" fill="#7c1d12" stroke="' + GOLD + '" stroke-width="2.5"/>' +
+        '<path d="M20 30 L54 56 L88 30" fill="none" stroke="' + GOLD2 + '" stroke-width="3" stroke-linejoin="round"/>' +
+        '<circle cx="54" cy="57" r="11" fill="' + GOLD2 + '"/>' +
+        '<text x="54" y="63" text-anchor="middle" font-size="13" font-weight="800" fill="' + DARK + '">Rp</text>' +
+        '<circle cx="96" cy="18" r="8" fill="' + GOLD + '"/><circle cx="12" cy="84" r="6" fill="#c98f1d"/>';
+    }
+    var d = el('div', 'pwa-slide-art');
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<svg viewBox="0 0 110 94" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
+    return d;
+  }
+
+  /* ---------------- Widget beranda ---------------- */
+
+  function mountWidget(o) {
+    o = o || {};
+    var root = o.root;
+    if (!root) throw new Error('mountWidget: root wajib diisi');
+    clear(root);
+    root.classList.add('pwa-widget');
+    root.setAttribute('data-pencari-widget', 'beranda');
+
+    var track = el('div', 'pwa-track');
+    var kinds = ['koin', 'hadiah', 'parasut', 'amplop'];
+    var bodies = [], slides = [];
+    kinds.forEach(function (k, i) {
+      var slide = el('section', 'pwa-slide');
+      slide.setAttribute('data-slide', SLIDE_TARGETS[i]);
+      slide.appendChild(art(k));
+      var body = el('div', 'pwa-slide-body');
+      slide.appendChild(body);
+      track.appendChild(slide);
+      slides.push(slide); bodies.push(body);
+    });
+    root.appendChild(track);
+
+    var dots = el('div', 'pwa-dots');
+    var dotBtns = kinds.map(function (_, i) {
+      var b = el('button', 'pwa-dot');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Slide ' + (i + 1) + ' dari 4');
+      b.addEventListener('click', function () { go(i, true); });
+      dots.appendChild(b);
+      return b;
+    });
+    root.appendChild(dots);
+
+    var index = clamp(o.initialIndex || 0, 0, 3);
+    var paused = false, dragging = false, suppressClick = false, suppressTimer = null;
+    var prices = null, data = null, failed = false, lastFetch = 0, dataAt = 0, destroyed = false;
+
+    function paint(animate, extraPx) {
+      track.classList.toggle('pwa-anim', !!animate && !reducedMotion());
+      var w = root.clientWidth || 1;
+      track.style.transform = 'translateX(' + (-index * w + (extraPx || 0)) + 'px)';
+      dotBtns.forEach(function (b, i) { b.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+      slides.forEach(function (s, i) { s.setAttribute('aria-hidden', i === index ? 'false' : 'true'); });
+    }
+    function go(i, animate) { index = clamp(i, 0, 3); paint(animate !== false); }
+
+    function goTarget(target, detail) {
+      if (routeClick(target, o.navigate, o.onNavigate, detail)) return;
+      if (target === 'post' && detail && detail.url) openExternal(o, detail.url);
+    }
+    function slideButton(target, label, detail) {
+      var b = el('button', 'pwa-slide-btn');
+      b.type = 'button';
+      b.setAttribute('data-target', target);
+      b.setAttribute('aria-label', label);
+      b.addEventListener('click', function () { goTarget(target, detail); });
+      return b;
+    }
+
+    /* --- Slide 1: Pasar (harga dari Mini App lama, bukan sumber baru) --- */
+    function normalizePrices(input) {
+      var rows = [];
+      if (Array.isArray(input)) rows = input;
+      else if (input && typeof input === 'object') {
+        rows = Object.keys(input).map(function (k) {
+          var v = input[k] || {};
+          return typeof v === 'object' ? Object.assign({ symbol: k }, v) : { symbol: k, priceText: v };
+        });
+      }
+      return ['BTC', 'ETH', 'BNB'].map(function (sym) {
+        var r = rows.filter(function (x) {
+          return text(x && (x.symbol || x.sym || x.name)).toUpperCase() === sym;
+        })[0];
+        if (!r) return { symbol: sym, priceText: '—', changeText: '' };
+        var chg = r.changeText != null ? r.changeText : (r.change != null ? r.change : '');
+        return { symbol: sym,
+          priceText: text(r.priceText != null ? r.priceText : (r.price != null ? r.price : r.text)) || '—',
+          changeText: text(chg),
+          up: typeof r.up === 'boolean' ? r.up
+            : (typeof chg === 'number' ? chg >= 0 : /^\+/.test(text(chg).trim()) ? true
+              : /^-/.test(text(chg).trim()) ? false : null) };
+      });
+    }
+    function renderPasar() {
+      var b = bodies[0]; clear(b);
+      var btn = slideButton('pasar', 'Buka Pasar di halaman Alat');
+      btn.appendChild(el('p', 'pwa-slide-kicker', '📈 Pasar'));
+      var wrap = el('div', 'pwa-prices');
+      normalizePrices(prices).forEach(function (r) {
+        var c = el('div', 'pwa-price');
+        var sym = el('div', 'pwa-price-sym');
+        if (r.logo) {
+          var logo = el('img', 'pwa-price-logo');
+          logo.src = r.logo; logo.alt = ''; logo.loading = 'lazy';
+          sym.appendChild(logo);
+        }
+        sym.appendChild(document.createTextNode(r.symbol));
+        c.appendChild(sym);
+        c.appendChild(el('div', 'pwa-price-val', r.priceText));
+        var ch = el('div', 'pwa-price-chg' + (r.up === true ? ' pwa-up' : r.up === false ? ' pwa-down' : ''), r.changeText || ' ');
+        c.appendChild(ch);
+        wrap.appendChild(c);
+      });
+      btn.appendChild(wrap);
+      btn.appendChild(el('div', 'pwa-tap-hint', 'Tap untuk buka Pasar ›'));
+      b.appendChild(btn);
+    }
+
+    /* --- Slide 2: Giveaway --- */
+    function renderGiveaway() {
+      var b = bodies[1]; clear(b);
+      var btn = slideButton('giveaway', 'Buka halaman Giveaway');
+      btn.appendChild(el('p', 'pwa-slide-kicker', '🎁 Giveaway'));
+      var g = data && data.giveaway;
+      if (failed && !data) {
+        btn.appendChild(el('p', 'pwa-slide-title', 'Giveaway'));
+        btn.appendChild(el('p', 'pwa-slide-sub', 'Data belum kebaca. Tap untuk cek langsung.'));
+      } else if (!g) {
+        btn.appendChild(el('p', 'pwa-slide-title', 'Belum ada giveaway'));
+        btn.appendChild(el('p', 'pwa-slide-sub', 'Yang berikutnya muncul di sini. Kamu juga bisa bikin sendiri.'));
+      } else {
+        btn.appendChild(el('p', 'pwa-slide-big', text(g.prize) || text(g.title) || 'Giveaway aktif'));
+        if (g.prize && g.title) btn.appendChild(el('p', 'pwa-slide-title', text(g.title)));
+        var bits = [];
+        var sisa = formatRemaining(g.endsAt);
+        if (sisa) bits.push(sisa);
+        if (g.participants != null) bits.push(text(g.participants) + ' ikut');
+        if (g.winners != null) bits.push(text(g.winners) + ' pemenang');
+        if (bits.length) btn.appendChild(el('p', 'pwa-slide-sub', bits.join(' · ')));
+      }
+      b.appendChild(btn);
+    }
+
+    /* --- Slide 3: Postingan Terbaru --- */
+    function renderPost() {
+      var b = bodies[2]; clear(b);
+      var p = data && data.latestPost;
+      var url = p && safeHttpsUrl(p.url);
+      var host = url ? slideButton('post', 'Buka postingan terbaru di channel', { url: url }) : el('div');
+      host.appendChild(el('p', 'pwa-slide-kicker', '🪂 Postingan Terbaru'));
+      if (failed && !data) {
+        host.appendChild(el('p', 'pwa-slide-title', 'Dari channel'));
+        host.appendChild(el('p', 'pwa-slide-sub', 'Data belum kebaca. Coba lagi sebentar.'));
+      } else if (!p || !text(p.title)) {
+        host.appendChild(el('p', 'pwa-slide-title', 'Postingan berikutnya muncul di sini'));
+        host.appendChild(el('p', 'pwa-slide-sub', 'Garapan terbaru dari channel, langsung kelihatan.'));
+      } else {
+        host.appendChild(el('p', 'pwa-slide-title', text(p.title)));
+        if (url) host.appendChild(el('div', 'pwa-tap-hint', 'Tap untuk baca di channel ›'));
+      }
+      b.appendChild(host);
+    }
+
+    /* --- Slide 4: Fee & Red Packet, dua separuh diklik terpisah --- */
+    function half(target, label, open, value, sub) {
+      var b = el('button', 'pwa-half');
+      b.type = 'button';
+      b.setAttribute('data-target', target);
+      b.setAttribute('aria-label', label);
+      var lab = el('div', 'pwa-half-label');
+      lab.appendChild(el('span', 'pwa-open-dot' + (open ? '' : ' pwa-closed-dot')));
+      lab.appendChild(document.createTextNode(label));
+      b.appendChild(lab);
+      b.appendChild(el('div', 'pwa-half-val', value));
+      if (sub) b.appendChild(el('div', 'pwa-half-sub', sub));
+      b.addEventListener('click', function () { goTarget(target, {}); });
+      return b;
+    }
+    function renderFeeRed() {
+      var b = bodies[3]; clear(b);
+      b.style.maxWidth = 'calc(100% - 46px)';
+      b.appendChild(el('p', 'pwa-slide-kicker', '⚡ Fee & Red Packet'));
+      var wrap = el('div', 'pwa-halves');
+      var fee = data && data.fee, rp = data && data.redPacket;
+      if (failed && !data) {
+        wrap.appendChild(half('fee', 'Fee Gratis', false, 'Cek langsung', 'Data belum kebaca'));
+        wrap.appendChild(half('red-packet', 'Red Packet', false, 'Cek langsung', 'Data belum kebaca'));
+      } else {
+        var feeOpen = !!(fee && fee.open);
+        wrap.appendChild(half('fee', 'Fee Gratis', feeOpen,
+          feeOpen ? 'Buka · sisa ' + text(fee.remaining != null ? fee.remaining : '?') + ' slot' : 'Lagi tutup',
+          feeOpen
+            ? (fee.amountBnb != null ? text(fee.amountBnb) + ' BNB per orang' : 'Siapa cepat dia dapat')
+            : 'Ronde berikutnya diumumkan di channel'));
+        var rpOn = !!(rp && rp.active);
+        var sisaRp = rp && formatRemaining(rp.expiresAt);
+        wrap.appendChild(half('red-packet', 'Red Packet', rpOn,
+          rpOn ? 'Ada · sisa ' + text(rp.remaining != null ? rp.remaining : '?') +
+              (rp.total != null ? '/' + text(rp.total) : '') + ' amplop' : 'Belum ada amplop',
+          rpOn ? [text(rp.currency), sisaRp].filter(Boolean).join(' · ') : 'Muncul pas admin sebar'));
+      }
+      b.appendChild(wrap);
+    }
+
+    function renderData() { renderGiveaway(); renderPost(); renderFeeRed(); }
+
+    function refresh() {
+      lastFetch = Date.now();
+      return api(o, '/widget').then(function (r) { return r.json(); }).then(function (d) {
+        if (destroyed) return;
+        if (!d || d.ok === false) throw new Error('widget');
+        data = d; dataAt = Date.now(); failed = false; renderData();
+      }).catch(function () {
+        if (destroyed) return;
+        failed = true;
+        /* Tanpa cache tersimpan. Data di memori yang sudah basi (>2 menit)
+           dibuang, supaya status hadiah lama tidak tampil sebagai pasti. */
+        if (data && Date.now() - dataAt > 120000) data = null;
+        if (!data) renderData(); // beranda tetap rapi
+      });
+    }
+    function refreshPrices() {
+      /* getPrices WAJIB mengembalikan data lama yang sudah ada di memori.
+         Komponen ini tidak pernah fetch harga; patcher jangan menyambungkan
+         fungsi yang menembak jaringan di sini. */
+      if (typeof o.getPrices !== 'function') return;
+      try {
+        Promise.resolve(o.getPrices()).then(function (rows) {
+          if (!destroyed && rows) { prices = rows; renderPasar(); }
+        }).catch(function () { /* harga lama gagal: slide tetap rapi */ });
+      } catch (e) { /* sama */ }
+    }
+
+    /* Swipe jari: track ikut jari, dan gerak > 8px membatalkan klik. */
+    var drag = null;
+    root.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('.pwa-dots')) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, moved: false,
+        lastX: e.clientX, lastT: performance.now(), velocity: 0 };
+      paused = true;
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && !isSwipeMove(dx, dy)) return;
+      if (!drag.moved) { drag.moved = true; dragging = true; suppressClick = true;
+        try { root.setPointerCapture(e.pointerId); } catch (err) {} }
+      var now = performance.now();
+      if (now > drag.lastT) drag.velocity = (e.clientX - drag.lastX) / (now - drag.lastT);
+      drag.lastX = e.clientX; drag.lastT = now; drag.dx = dx;
+      var extra = dx;
+      if ((index === 0 && dx > 0) || (index === 3 && dx < 0)) extra = dx * 0.35; // tahanan ujung
+      paint(false, extra);
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var d = drag; drag = null; dragging = false; paused = false;
+      if (d.moved) {
+        go(swipeTarget({ index: index, count: 4, dx: d.dx, velocity: d.velocity,
+          width: root.clientWidth }), true);
+        clearTimeout(suppressTimer);
+        suppressTimer = setTimeout(function () { suppressClick = false; }, 400);
+      }
+    }
+    root.addEventListener('pointerup', endDrag);
+    root.addEventListener('pointercancel', endDrag);
+    /* Klik sesudah swipe dibatalkan di fase capture, sebelum sampai tombol. */
+    root.addEventListener('click', function (e) {
+      if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') paused = true; });
+    root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+
+    renderPasar(); renderData(); paint(false);
+    refresh(); refreshPrices();
+
+    var autoTimer = setInterval(function () {
+      if (shouldAutoAdvance({ autoPlay: o.autoPlay, reducedMotion: reducedMotion(),
+        paused: paused, dragging: dragging, hidden: document.hidden, count: 4 })) {
+        index = nextIndex(index, 4, 1); paint(true);
+      }
+    }, 4000);
+    var refreshTimer = setInterval(function () {
+      if (!document.hidden && !dragging) { refresh(); refreshPrices(); }
+    }, 60000);
+    function onVisible() {
+      if (!document.hidden && Date.now() - lastFetch > 15000) { refresh(); refreshPrices(); }
+      paint(false);
+    }
+    document.addEventListener('visibilitychange', onVisible);
+    global.addEventListener('resize', onVisible);
+
+    return {
+      /* Patcher boleh mendorong harga lama tiap kali kode lama memperbaruinya. */
+      setPrices: function (rows) { prices = rows; renderPasar(); },
+      refresh: function () { refresh(); refreshPrices(); },
+      goTo: go,
+      index: function () { return index; },
+      destroy: function () { destroyed = true; clearInterval(autoTimer);
+        clearInterval(refreshTimer); document.removeEventListener('visibilitychange', onVisible);
+        global.removeEventListener('resize', onVisible); }
+    };
+  }
+
+  /* ---------------- Halaman Alat ---------------- */
+
+  function loadingNode(msg) {
+    var d = el('div', 'pwa-loading');
+    d.appendChild(el('span', 'pwa-spin'));
+    d.appendChild(el('span', null, msg));
+    return d;
+  }
+  function toolHead(ico, title, sub) {
+    var h = el('div', 'pwa-tool-head');
+    h.appendChild(el('div', 'pwa-tool-ico', ico));
+    h.appendChild(el('h2', 'pwa-tool-title', title));
+    h.appendChild(el('p', 'pwa-tool-sub', sub));
+    return h;
+  }
+
+  function mountAlat(o) {
+    o = o || {};
+    var root = o.root;
+    if (!root) throw new Error('mountAlat: root wajib diisi');
+    clear(root);
+    root.classList.add('pwa-alat');
+    root.setAttribute('data-pencari-page', 'alat');
+
+    var screens = {};
+    ['alat', 'rupiah', 'qr', 'admin'].forEach(function (name) {
+      var s = el('div'); s.setAttribute('data-alat-screen', name);
+      screens[name] = s; root.appendChild(s);
+    });
+
+    /* ----- Panel Pasar (dibangun dulu, diisi DOM Market lama) ----- */
+    var CLOSED = 62;
+    var panel = el('section', 'pwa-pasar');
+    panel.setAttribute('data-pencari-panel', 'pasar');
+    var handle = el('div', 'pwa-pasar-handle');
+    handle.tabIndex = 0;
+    handle.setAttribute('role', 'slider');
+    handle.setAttribute('aria-label', 'Panel Pasar. Tarik ke atas untuk membuka, tarik ke bawah untuk menutup.');
+    handle.setAttribute('aria-valuemin', '0');
+    handle.setAttribute('aria-valuemax', '100');
+    handle.appendChild(el('div', 'pwa-pasar-grip'));
+    handle.appendChild(el('div', 'pwa-pasar-label', '📈 Pasar'));
+    var panelHint = el('div', 'pwa-pasar-hint', 'Tarik ke atas');
+    handle.appendChild(panelHint);
+    var panelBody = el('div', 'pwa-pasar-body');
+    var placeholder = el('p', 'pwa-empty', 'Pasar lagi disiapkan.');
+    panelBody.appendChild(placeholder);
+    panel.appendChild(handle); panel.appendChild(panelBody);
+    root.appendChild(panel);
+
+    var panelOpen = false, lastPasarRefresh = 0;
+    function openHeight() {
+      return Math.max(300, Math.min(global.innerHeight * 0.74, global.innerHeight - 84));
+    }
+    function setPanelHeight(h, animate) {
+      panel.classList.toggle('pwa-anim', !!animate && !reducedMotion());
+      panel.style.height = Math.round(h) + 'px';
+      var pct = Math.round(clamp((h - CLOSED) / Math.max(1, openHeight() - CLOSED), 0, 1) * 100);
+      handle.setAttribute('aria-valuenow', String(pct));
+      handle.setAttribute('aria-valuetext', pct >= 100 ? 'Terbuka' : pct <= 0 ? 'Tertutup' : 'Terbuka ' + pct + ' persen');
+    }
+    function setPasarOpen(open, opts) {
+      panelOpen = !!open;
+      panelHint.textContent = panelOpen ? 'Tarik ke bawah untuk menutup' : 'Tarik ke atas';
+      setPanelHeight(panelOpen ? openHeight() : CLOSED, !(opts && opts.instant));
+      /* Data lama tidak dimuat ulang berkali-kali: refresh paling sering
+         sekali semenit, buka-tutup panel sesudah itu tanpa request. */
+      if (panelOpen && typeof o.onPasarOpen === 'function' &&
+          Date.now() - lastPasarRefresh > 60000) {
+        lastPasarRefresh = Date.now();
+        try { o.onPasarOpen(); } catch (e) { /* refresh harga lama gagal: panel tetap kebuka */ }
+      }
+    }
+    setPanelHeight(CLOSED, false);
+
+    var pdrag = null;
+    handle.addEventListener('pointerdown', function (e) {
+      pdrag = { id: e.pointerId, y: e.clientY,
+        h: panel.getBoundingClientRect().height, lastY: e.clientY,
+        lastT: performance.now(), velocity: 0, moved: false };
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    handle.addEventListener('pointermove', function (e) {
+      if (!pdrag || e.pointerId !== pdrag.id) return;
+      var dy = pdrag.y - e.clientY; // tarik ke atas = membuka
+      if (Math.abs(dy) > 3) pdrag.moved = true;
+      var now = performance.now();
+      if (now > pdrag.lastT) pdrag.velocity = (pdrag.lastY - e.clientY) / (now - pdrag.lastT);
+      pdrag.lastY = e.clientY; pdrag.lastT = now;
+      setPanelHeight(clamp(pdrag.h + dy, CLOSED, openHeight()), false); // ikut jari
+    });
+    function endPanelDrag(e) {
+      if (!pdrag || (e && e.pointerId !== pdrag.id)) return;
+      var d = pdrag; pdrag = null;
+      if (!d.moved) return; // pencet saja tidak membuka apa-apa: ini panel tarik
+      var hasil = snapPanel({ height: panel.getBoundingClientRect().height,
+        closed: CLOSED, open: openHeight(), velocity: d.velocity });
+      setPasarOpen(hasil === 'open');
+    }
+    handle.addEventListener('pointerup', endPanelDrag);
+    handle.addEventListener('pointercancel', endPanelDrag);
+    handle.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' || e.key === 'End') { e.preventDefault(); setPasarOpen(true); }
+      else if (e.key === 'ArrowDown' || e.key === 'Home') { e.preventDefault(); setPasarOpen(false); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPasarOpen(!panelOpen); }
+    });
+    global.addEventListener('resize', function () { if (panelOpen) setPanelHeight(openHeight(), false); });
+
+    function attachMarket(node) {
+      if (!node) return false;
+      if (placeholder.parentNode) placeholder.parentNode.removeChild(placeholder);
+      node.removeAttribute('hidden');
+      if (node.style && node.style.display === 'none') node.style.display = '';
+      panelBody.appendChild(node); // memindah DOM lama utuh, listener lamanya ikut
+      return true;
+    }
+    if (o.marketNode) attachMarket(o.marketNode);
+
+    /* ----- Navigasi di dalam Alat ----- */
+    var adminLoaded = false;
+    function show(name) {
+      Object.keys(screens).forEach(function (k) {
+        screens[k].style.display = k === name ? '' : 'none';
+      });
+      panel.style.display = name === 'alat' ? '' : 'none'; // satu layar jelas per alat
+      if (name !== 'alat') setPasarOpen(false, { instant: true });
+      if (name === 'admin' && !adminLoaded) loadAdmin();
+      try { global.scrollTo(0, 0); } catch (e) {}
+    }
+    function backButton() {
+      var b = el('button', 'pwa-back', '‹  Alat');
+      b.type = 'button';
+      b.addEventListener('click', function () { show('alat'); });
+      return b;
+    }
+
+    /* ----- Layar Alat: tiga alat, tidak lebih ----- */
+    (function buildHome() {
+      var s = screens.alat;
+      var head = el('div', 'pwa-alat-head');
+      head.appendChild(el('h2', 'pwa-alat-title', '🧰 Alat'));
+      head.appendChild(el('p', 'pwa-alat-sub', 'Alat cepat buat garapan. Pasar ada di bawah — tarik aja.'));
+      s.appendChild(head);
+      [['rupiah', '💱', 'Jadi Rupiah', 'Ketik jumlah koin, langsung tahu rupiahnya.'],
+       ['qr', '🔗', 'Buat QR', 'Link atau alamat jadi kode QR siap sebar.'],
+       ['admin', '👥', 'Admin Resmi', 'Cek admin asli sebelum percaya siapa pun.']
+      ].forEach(function (m) {
+        var b = el('button', 'pwa-menu');
+        b.type = 'button';
+        b.setAttribute('data-alat-open', m[0]);
+        b.appendChild(el('span', 'pwa-menu-ico', m[1]));
+        var mid = el('span');
+        mid.appendChild(el('div', 'pwa-menu-name', m[2]));
+        mid.appendChild(el('div', 'pwa-menu-desc', m[3]));
+        b.appendChild(mid);
+        b.appendChild(el('span', 'pwa-menu-arrow', '›'));
+        b.addEventListener('click', function () { show(m[0]); });
+        s.appendChild(b);
+      });
+    })();
+
+    /* ----- 💱 Jadi Rupiah: harga persis API, tidak dihitung ulang ----- */
+    (function buildRupiah() {
+      var s = screens.rupiah;
+      s.appendChild(backButton());
+      s.appendChild(toolHead('💱', 'Jadi Rupiah',
+        'Ketik apa adanya. Contoh: 0,001 BNB — atau kebalikannya, Rp50.000 ke BNB.'));
+      var card = el('div', 'pwa-card');
+      var label = el('label', 'pwa-label', 'Mau hitung apa?');
+      var input = el('input', 'pwa-input');
+      input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false;
+      input.placeholder = '0,001 BNB';
+      input.setAttribute('enterkeyhint', 'go');
+      label.appendChild(input);
+      card.appendChild(label);
+      var chips = el('div', 'pwa-chips');
+      ['0,001 BNB', 'Rp50.000 ke BNB', '10 USDT', '0,1 SOL'].forEach(function (c) {
+        var b = el('button', 'pwa-chip', c);
+        b.type = 'button';
+        b.addEventListener('click', function () { input.value = c; submit(); });
+        chips.appendChild(b);
+      });
+      card.appendChild(chips);
+      var btn = el('button', 'pwa-btn', 'Hitung');
+      btn.type = 'button';
+      card.appendChild(btn);
+      var out = el('div'); out.setAttribute('aria-live', 'polite');
+      card.appendChild(out);
+      s.appendChild(card);
+      s.appendChild(el('p', 'pwa-warn',
+        '🪂 Harga diambil langsung pas kamu hitung. Kalau harganya lagi tidak bisa dipastikan, kami bilang terus terang — bukan dikarang.'));
+
+      var busy = false;
+      function submit() {
+        var value = input.value.trim();
+        if (busy) return;
+        clear(out);
+        if (!value) { out.appendChild(el('div', 'pwa-error', 'Isi dulu ya. Contoh: 0,001 BNB')); input.focus(); return; }
+        busy = true; btn.disabled = true; btn.textContent = 'Menghitung…';
+        out.appendChild(loadingNode('Ambil harga terbaru…'));
+        api(o, '/alat/rupiah', { method: 'POST', body: { text: value } })
+          .then(function (r) { return r.json().catch(function () { return null; }); })
+          .then(function (d) {
+            clear(out);
+            if (!d || d.ok === false || d.error || !text(d.utama)) {
+              out.appendChild(el('div', 'pwa-error',
+                errorText(d, 'Belum kebaca. Coba format seperti 0,001 BNB atau Rp50.000 ke BNB.')));
+              return;
+            }
+            var box = el('div', 'pwa-result');
+            box.appendChild(el('div', 'pwa-result-kicker', value + '  ='));
+            box.appendChild(el('div', 'pwa-result-main', text(d.utama)));
+            var rows = el('div', 'pwa-result-rows');
+            [['Harga satuan', d.hargaSatu], ['Koin', d.koin], ['Diperbarui', d.updateWib]]
+              .forEach(function (r) {
+                if (!text(r[1])) return;
+                var row = el('div', 'pwa-result-row');
+                row.appendChild(el('span', null, r[0]));
+                row.appendChild(el('span', null, text(r[1])));
+                rows.appendChild(row);
+              });
+            if (rows.firstChild) box.appendChild(rows);
+            var copy = el('button', 'pwa-btn-ghost', '📋 Salin hasil');
+            copy.type = 'button';
+            copy.addEventListener('click', function () {
+              var done = function () { copy.textContent = 'Tersalin ✓';
+                setTimeout(function () { copy.textContent = '📋 Salin hasil'; }, 1600); };
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text(d.utama)).then(done).catch(function () {});
+              } else {
+                var ta = el('textarea'); ta.value = text(d.utama);
+                ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) {}
+                document.body.removeChild(ta);
+              }
+            });
+            box.appendChild(copy);
+            out.appendChild(box);
+          })
+          .catch(function () {
+            clear(out);
+            out.appendChild(el('div', 'pwa-error', 'Koneksi lagi gangguan. Coba lagi sebentar ya.'));
+          })
+          .then(function () { busy = false; btn.disabled = false; btn.textContent = 'Hitung'; });
+      }
+      btn.addEventListener('click', submit);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+      screens.rupiah._submit = submit; screens.rupiah._input = input;
+    })();
+
+    /* ----- 🔗 Buat QR: tanpa logo/tulisan di gambar, input tidak disimpan ----- */
+    (function buildQr() {
+      var s = screens.qr;
+      s.appendChild(backButton());
+      s.appendChild(toolHead('🔗', 'Buat QR',
+        'Tempel link atau alamat wallet, pilih warna, jadi kode QR bersih siap sebar.'));
+      var card = el('div', 'pwa-card');
+      var label = el('label', 'pwa-label', 'Link atau alamat');
+      var input = el('input', 'pwa-input');
+      input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false;
+      input.placeholder = 'https://… atau alamat wallet';
+      label.appendChild(input);
+      card.appendChild(label);
+      var chips = el('div', 'pwa-chips');
+      var contoh = el('button', 'pwa-chip', 'Contoh: link channel');
+      contoh.type = 'button';
+      contoh.addEventListener('click', function () { input.value = 'https://t.me/Pencariairdrop6'; input.focus(); });
+      chips.appendChild(contoh);
+      card.appendChild(chips);
+
+      card.appendChild(el('span', 'pwa-label', 'Warna'));
+      var tema = 'polos';
+      var themes = el('div', 'pwa-themes');
+      themes.setAttribute('role', 'radiogroup');
+      themes.setAttribute('aria-label', 'Warna QR');
+      [['polos', 'Polos', 'linear-gradient(160deg,#ffffff,#d9d9d9)'],
+       ['navy', 'Navy', 'linear-gradient(160deg,#1d3a6e,#0b1730)'],
+       ['emas', 'Hitam Emas', 'linear-gradient(160deg,#2a2110,#0c0b09 60%,#e8b64c 160%)'],
+       ['ungu', 'Ungu', 'linear-gradient(160deg,#5b2a86,#241033)']
+      ].forEach(function (t) {
+        var b = el('button', 'pwa-theme');
+        b.type = 'button';
+        b.setAttribute('role', 'radio');
+        b.setAttribute('data-tema', t[0]);
+        b.setAttribute('aria-checked', t[0] === tema ? 'true' : 'false');
+        var sw = el('span', 'pwa-theme-swatch'); sw.style.background = t[2];
+        b.appendChild(sw);
+        b.appendChild(el('span', 'pwa-theme-name', t[1]));
+        b.addEventListener('click', function () {
+          tema = t[0];
+          Array.prototype.forEach.call(themes.children, function (c) {
+            c.setAttribute('aria-checked', c.getAttribute('data-tema') === tema ? 'true' : 'false');
+          });
+        });
+        themes.appendChild(b);
+      });
+      card.appendChild(themes);
+      var btn = el('button', 'pwa-btn', 'Buat QR');
+      btn.type = 'button';
+      card.appendChild(btn);
+      var out = el('div'); out.setAttribute('aria-live', 'polite');
+      card.appendChild(out);
+      s.appendChild(card);
+      s.appendChild(el('p', 'pwa-warn',
+        '🔒 Jangan pernah masukkan seed phrase atau private key — ke sini atau ke mana pun. Isianmu tidak disimpan.'));
+
+      var busy = false, objectUrl = null;
+      function submit() {
+        var value = input.value.trim();
+        if (busy) return;
+        clear(out);
+        if (!value) { out.appendChild(el('div', 'pwa-error', 'Tempel link atau alamatnya dulu ya.')); input.focus(); return; }
+        if (looksLikeSecret(value)) {
+          input.value = '';
+          out.appendChild(el('div', 'pwa-error',
+            'Itu kelihatan seperti seed phrase / private key, jadi ditolak dan dihapus dari kotak. Jangan pernah bagikan itu ke siapa pun.'));
+          return;
+        }
+        busy = true; btn.disabled = true; btn.textContent = 'Membuat…';
+        out.appendChild(loadingNode('Menggambar QR…'));
+        api(o, '/alat/qr', { method: 'POST', body: { text: value, tema: tema } })
+          .then(function (r) {
+            var type = (r.headers && r.headers.get && r.headers.get('content-type')) || '';
+            if (r.ok && /image\//.test(type)) return r.blob().then(function (b) { return { blob: b }; });
+            return r.json().catch(function () { return null; }).then(function (d) { return { data: d }; });
+          })
+          .then(function (res) {
+            clear(out);
+            if (!res.blob) {
+              out.appendChild(el('div', 'pwa-error',
+                errorText(res.data, 'QR belum bisa dibuat. Pastikan isinya link https atau alamat wallet yang benar.')));
+              return;
+            }
+            if (objectUrl) URL.revokeObjectURL(objectUrl);
+            objectUrl = URL.createObjectURL(res.blob);
+            var frame = el('div', 'pwa-qr-frame');
+            var white = el('div', 'pwa-qr-white');
+            var img = el('img', 'pwa-qr-img');
+            img.src = objectUrl; img.alt = 'Kode QR hasil buatanmu';
+            white.appendChild(img);
+            frame.appendChild(white);
+            frame.appendChild(el('div', 'pwa-qr-content-label', 'Isi QR ini persis'));
+            frame.appendChild(el('div', 'pwa-qr-content', value)); // textContent: aman
+            frame.appendChild(el('div', 'pwa-qr-note', 'Cek lagi hurufnya sebelum disebar.'));
+            var dl = el('a', 'pwa-btn-ghost', '⬇️ Unduh / simpan QR');
+            dl.href = objectUrl; dl.download = 'kode-qr.png';
+            frame.appendChild(dl);
+            var again = el('button', 'pwa-btn-ghost', 'Buat yang lain');
+            again.type = 'button';
+            again.addEventListener('click', function () { clear(out); input.value = ''; input.focus(); });
+            frame.appendChild(again);
+            out.appendChild(frame);
+          })
+          .catch(function () {
+            clear(out);
+            out.appendChild(el('div', 'pwa-error', 'Koneksi lagi gangguan. Coba lagi sebentar ya.'));
+          })
+          .then(function () { busy = false; btn.disabled = false; btn.textContent = 'Buat QR'; });
+      }
+      btn.addEventListener('click', submit);
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+      screens.qr._submit = submit; screens.qr._input = input;
+    })();
+
+    /* ----- 👥 Admin Resmi ----- */
+    var adminOut;
+    (function buildAdmin() {
+      var s = screens.admin;
+      s.appendChild(backButton());
+      s.appendChild(toolHead('👥', 'Admin Resmi',
+        'Yang asli cuma yang di daftar ini. Tap nama untuk buka Telegram-nya.'));
+      var card = el('div', 'pwa-card');
+      adminOut = el('div'); adminOut.setAttribute('aria-live', 'polite');
+      card.appendChild(adminOut);
+      s.appendChild(card);
+      s.appendChild(el('p', 'pwa-warn',
+        '🛡 Admin asli tidak pernah minta seed phrase, OTP, atau transfer duluan. Yang minta begitu, itu penipu — walau foto dan namanya mirip.'));
+    })();
+    function loadAdmin() {
+      adminLoaded = true;
+      clear(adminOut);
+      adminOut.appendChild(loadingNode('Ambil daftar admin…'));
+      api(o, '/alat/admin')
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (d) {
+          clear(adminOut);
+          var list = (d && Array.isArray(d.admins)) ? d.admins : null;
+          if (!list) { adminLoaded = false;
+            adminOut.appendChild(el('div', 'pwa-error', errorText(d, 'Daftar admin belum kebaca. Coba lagi sebentar.'))); return; }
+          var rows = list.map(function (a) { return { a: a, u: safeUsername(a && a.username) }; })
+            .filter(function (r) { return r.u; });
+          if (!rows.length) { adminOut.appendChild(el('p', 'pwa-empty', 'Daftar admin lagi disiapkan.')); return; }
+          rows.sort(function (x, y) { return (y.a.owner ? 1 : 0) - (x.a.owner ? 1 : 0); });
+          rows.forEach(function (r) {
+            var a = el('a', 'pwa-admin');
+            a.href = 'https://t.me/' + r.u;
+            a.addEventListener('click', function (e) {
+              if (global.Telegram && global.Telegram.WebApp) { e.preventDefault(); openExternal(o, a.href); }
+            });
+            a.appendChild(el('span', 'pwa-admin-ava', (text(r.a.name) || r.u).trim().charAt(0).toUpperCase() || '?'));
+            var mid = el('span');
+            mid.appendChild(el('div', 'pwa-admin-name', text(r.a.name) || r.u));
+            mid.appendChild(el('div', 'pwa-admin-user', '@' + r.u));
+            a.appendChild(mid);
+            if (r.a.owner) a.appendChild(el('span', 'pwa-owner-badge', 'OWNER'));
+            adminOut.appendChild(a);
+          });
+        })
+        .catch(function () {
+          adminLoaded = false; clear(adminOut);
+          adminOut.appendChild(el('div', 'pwa-error', 'Koneksi lagi gangguan. Coba lagi sebentar ya.'));
+        });
+    }
+
+    show('alat');
+
+    return {
+      show: show,
+      /* Untuk klik slide Pasar: patcher membuka tab Alat, lalu panggil ini —
+         panel Pasar langsung kebuka, bukan cuma sampai halaman Alat. */
+      openPasar: function () { show('alat'); setPasarOpen(true); },
+      closePasar: function () { setPasarOpen(false); },
+      setPasarOpen: setPasarOpen,
+      isPasarOpen: function () { return panelOpen; },
+      attachMarket: attachMarket,
+      pasarBody: panelBody,
+      _screens: screens
+    };
+  }
+
+  var exported = { mountWidget: mountWidget, mountAlat: mountAlat, logic: logic };
+  global.PencariWidgetAlat = exported;
+  if (typeof module !== 'undefined' && module.exports) module.exports = exported;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>
 const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
 document.getElementById("salin").onclick=async e=>{try{await navigator.clipboard.writeText("VNKRTH");e.target.textContent="✓ Disalin"}catch(_){e.target.textContent="VNKRTH"}};
@@ -953,10 +2024,22 @@ const hargaFmt=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:v<1?4:2,ma
 function spark(a,naik){if(!a||a.length<2)return "";const w=56,h=15,mn=Math.min(...a),mx=Math.max(...a),d=a.filter((_,i)=>i%6==0).map((v,i,arr)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/((mx-mn)||1)*h).toFixed(1)}`).join(" ");
  return `<svg class="spark" width="${w}" height="${h}"><polyline points="${d}" fill="none" stroke="${naik?"#34d399":"#fb7185"}" stroke-width="2"/></svg>`}
 
+const FEE_API="https://pencari-fee-gratis.aldinnnn396.workers.dev";
 let koinData=[],modeMarket="top",liveHarga={},fgData=null,liveJalan=false;
+let alat=null, widget=null;
 /* Harga live Binance (detik ini); CoinGecko cuma market cap/logo/sparkline/global. */
 const PAIR_LIVE=new Set("BTC ETH USDC BNB XRP SOL TRX HYPE ZEC DOGE USDS LINK ADA USDE XLM BCH NEAR LTC XAUT RLUSD AVAX SUI UNI GRAM USD1 HBAR SHIB TAO U QNT PAXG PEPE DOT POL ICP FIL APT ARB OP INJ ATOM ETC VET STX IMX RENDER FET WLD BONK FLOKI SEI JUP PYTH ENA ONDO TRUMP ASTER WLFI MON".split(" "));
 const jamWIB=()=>new Date().toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+function hargaWidgetLama(){
+ const singkat=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:v>=1000?0:2,maximumFractionDigits:v>=1000?0:2});
+ return ["BTC","ETH","BNB"].map(sym=>{
+  const x=koinData.find(k=>String(k.symbol).toUpperCase()===sym)||liveHarga[sym];
+  if(!x)return {symbol:sym,priceText:"—",changeText:""};
+  const p=Number(x.price_change_percentage_24h)||0;
+  const logo=(koinData.find(k=>String(k.symbol).toUpperCase()===sym)||{}).image||"";
+  return {symbol:sym,priceText:singkat(Number(x.current_price)),changeText:(p>=0?"▲ ":"▼ ")+Math.abs(p).toFixed(2)+"%",up:p>=0,logo:logo};
+ });
+}
 function terapkanLive(){koinData.forEach(x=>{const l=liveHarga[x.symbol.toUpperCase()];
  /* Beda >25% dari CoinGecko = kemungkinan simbol beda koin, jangan dipakai. */
  if(l&&(!x.cg_harga||Math.abs(l.current_price-x.cg_harga)/x.cg_harga<.25)){x.current_price=l.current_price;x.price_change_percentage_24h=l.price_change_percentage_24h;}});}
@@ -969,7 +2052,7 @@ async function muatLive(){
   d.forEach(t=>{const harga=+t.lastPrice;
    if(harga>0&&Date.now()-t.closeTime<900000)liveHarga[t.symbol.slice(0,-4)]={current_price:harga,price_change_percentage_24h:+t.priceChangePercent};});
   terapkanLive();
-  if(document.getElementById("hal-market").classList.contains("aktif")&&koinData.length)tampilMarket();
+  if(alat&&alat.isPasarOpen()&&document.getElementById("hal-alat").classList.contains("aktif")&&koinData.length)tampilMarket();
   tampilHome(fgData);
   document.getElementById("waktu").textContent="● LIVE "+jamWIB()+" WIB";
  }catch(e){ if(koinData.length)document.getElementById("waktu").textContent="CoinGecko "+jamWIB().slice(0,5)+" WIB"; }
@@ -1012,13 +2095,9 @@ async function muat(){
 }
 
 function tampilHome(fg){
- const singkat=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:v>=1000?0:2,maximumFractionDigits:v>=1000?0:2});
- document.getElementById("home-ticker").innerHTML=["btc","eth","bnb"].map(sym=>{
-  const x=koinData.find(k=>k.symbol===sym)||liveHarga[sym.toUpperCase()]; if(!x) return "";
-  const p=x.price_change_percentage_24h||0;
-  return `<button data-go="market"><small>${sym.toUpperCase()}</small><b>${singkat(x.current_price)}</b><span class="${p>=0?"up":"down"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(2)}%</span></button>`}).join("");
  if(fg) document.getElementById("home-fg").innerHTML=
   `<div><small>FEAR & GREED</small><b>${fg.value} · ${fg.value_classification}</b></div><div class="gauge"><i style="left:${fg.value}%"></i></div>`;
+ if(widget)widget.setPrices(hargaWidgetLama());
  pasangGo();
 }
 document.getElementById("cari-panduan").oninput=e=>{
@@ -1033,45 +2112,44 @@ document.getElementById("cari-panduan").oninput=e=>{
  document.getElementById("panduan-kosong").style.display=ada?"none":"block";
 };
 function bukaTab(nama){
- if(nama==="radar"){
+ if(nama==="market")return; // halaman Market mandiri sudah tidak tersedia
+ if(nama!=="alat"&&alat)alat.closePasar();
+ if(nama==="redpacket" || nama==="dompet"){
   document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
   document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal==="channel"));
+  const isDompet=nama==="dompet";
+  const pageId=isDompet?"hal-dompet":"hal-redpacket";
+  const rootId=isDompet?"dompet-root":"red-packet-root";
+  document.getElementById(pageId).classList.add("aktif");
   if(tg?.BackButton)tg.BackButton.show();
   window.scrollTo({top:0});
-  if(window.PencariRadar&&typeof window.PencariRadar.open==="function")window.PencariRadar.open();
+  const key=isDompet?"__dompetV2Mount":"__redPacketV2Mount";
+  const mount=isDompet?window.mountDompet:window.mountRedPacket;
+  if(!window[key]){
+   window[key]=mount({
+    root:document.getElementById(rootId),
+    apiBase:"https://pencari-fee-gratis.aldinnnn396.workers.dev",
+    initData:window.Telegram?.WebApp?.initData||""
+   });
+  } else if(typeof window[key].refresh==="function"){
+   window[key].refresh();
+  }
   return;
  }
-  if(nama==="redpacket" || nama==="dompet"){
-   if(window.PencariRadar&&document.getElementById("pradar-root")&&!document.getElementById("pradar-root").hidden)window.PencariRadar.close();
-   document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
-   document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal==="channel"));
-   const isDompet=nama==="dompet";
-   const pageId=isDompet?"hal-dompet":"hal-redpacket";
-   const rootId=isDompet?"dompet-root":"red-packet-root";
-   document.getElementById(pageId).classList.add("aktif");
-   if(tg?.BackButton)tg.BackButton.show();
-   window.scrollTo({top:0});
-   const key=isDompet?"__dompetV2Mount":"__redPacketV2Mount";
-   const mount=isDompet?window.mountDompet:window.mountRedPacket;
-   if(!window[key]){
-    window[key]=mount({
-     root:document.getElementById(rootId),
-     apiBase:"https://pencari-fee-gratis.aldinnnn396.workers.dev",
-     initData:window.Telegram?.WebApp?.initData||""
-    });
-   } else if(typeof window[key].refresh==="function"){
-    window[key].refresh();
-   }
-   return;
-  }
- if(window.PencariRadar&&document.getElementById("pradar-root")&&!document.getElementById("pradar-root").hidden)window.PencariRadar.close();
  document.querySelectorAll(".halaman").forEach(x=>x.classList.remove("aktif"));
  /* Giveaway bukan tab bawah: dibuka dari ikon di home, jadi Channel yang menyala. */
  const tabBawah=["giveaway","aktif","undang"].includes(nama)?"channel":nama;
  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("aktif",x.dataset.hal===tabBawah));
- document.getElementById("hal-"+nama).classList.add("aktif");
- if(tg?.BackButton){if(["giveaway","aktif","undang"].includes(nama))tg.BackButton.show();else tg.BackButton.hide();}
- window.scrollTo({top:0}); if(nama==="market"){if(!koinData.length)muat();else{tampilMarket();muatLive();}} if(nama==="fee") feeMuat(); if(nama==="giveaway") gaMuat(); if(nama==="aktif") lbMuat(); if(nama==="undang") udMuat();
+ const page=document.getElementById("hal-"+nama);
+ if(!page)return;
+ page.classList.add("aktif");
+ if(tg?.BackButton){if(["giveaway","aktif","undang","alat"].includes(nama))tg.BackButton.show();else tg.BackButton.hide();}
+ window.scrollTo({top:0});
+ if(nama==="alat"&&alat)alat.show("alat");
+ if(nama==="fee") feeMuat();
+ if(nama==="giveaway") gaMuat();
+ if(nama==="aktif") lbMuat();
+ if(nama==="undang") udMuat();
 }
 tg?.BackButton?.onClick(()=>bukaTab("channel"));
 function pasangGo(){
@@ -1083,13 +2161,43 @@ function pasangGo(){
   .forEach(b=>b.onclick=()=>bukaTab("dompet"));
 }
 pasangGo();
+/* Ukur tinggi menu bawah asli, bukan memakai angka perkiraan. */
+const navBawah=document.querySelector(".nav");
+const ukurNavOffset=()=>{
+ const navOffset=Math.ceil(window.innerHeight-navBawah.getBoundingClientRect().top);
+ document.documentElement.style.setProperty("--pwa-nav-offset",navOffset+"px");
+};
+ukurNavOffset();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ukurNavOffset);
+window.addEventListener("resize",ukurNavOffset);
+
+/* Root Alat dan widget masing-masing dipasang satu kali. DOM Market lama
+   dipindah utuh ke panel agar logo, filter, data, dan listener lamanya tetap hidup. */
+alat=window.PencariWidgetAlat.mountAlat({
+ root:document.getElementById("pencari-alat"),
+ apiBase:FEE_API,
+ initData:()=>window.Telegram?.WebApp?.initData||"",
+ marketNode:document.getElementById("market-content"),
+ onPasarOpen:()=>{if(!koinData.length)muat();else{tampilMarket();muatLive();}}
+});
+widget=window.PencariWidgetAlat.mountWidget({
+ root:document.getElementById("pencari-widget-beranda"),
+ apiBase:FEE_API,
+ initData:()=>window.Telegram?.WebApp?.initData||"",
+ getPrices:()=>hargaWidgetLama(),
+ navigate:{
+  pasar:()=>{bukaTab("alat");alat.openPasar();},
+  giveaway:()=>bukaTab("giveaway"),
+  fee:()=>bukaTab("fee"),
+  redPacket:()=>bukaTab("redpacket")
+ }
+});
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>bukaTab(b.dataset.hal));
 muat(); muatLive(); setInterval(muat,120000); setInterval(muatLive,8000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)muatLive();});
 
 /* Fee Gratis: status live dari Worker; klaim hanya jalan kalau server membuka. */
-const FEE_API="https://pencari-fee-gratis.aldinnnn396.workers.dev";
- window.PencariRadarConfig={apiBase:FEE_API};
+
  window.PencariKeamananConfig={apiBase:FEE_API};
 const feeEl=id=>document.getElementById(id);
 let feeTugasBeres=false,feeKirim=false,feeMuatJalan=false;
@@ -1704,7 +2812,7 @@ function gaForm(s,daftar,box){
  const m=String(mentah).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
  if(m){gaPilih=m[0];bukaTab("giveaway");}
  else if(!params.has("ga")&&params.get("tab")==="fee"){bukaTab("fee");}
- else if(!params.has("ga")&&params.get("tab")==="radar"){window.__bukaRadarAwal=true;}}
+ }
 /* Data sudah diambil dari <head>; render sekarang juga. */
 gaMuat(); /* fetch-nya sudah jalan dari <head> */
 /* Member Teraktif: ikon saja di home, podium + top 20 di halamannya
@@ -1950,613 +3058,7 @@ document.addEventListener("visibilitychange",()=>{
 })();
 
 </script>
-<script>
 
-(function () {
-  "use strict";
-
-  /* ===== KONFIGURASI =====
-     RADAR_API_BASE: pakai API base Mini App yang SUDAH ADA.
-     Set window.PencariRadarConfig = { apiBase: API_BASE_YANG_SUDAH_ADA }
-     sebelum script ini, atau ganti placeholder di bawah dengan variabel itu.
-     Jangan hardcode secret/token. */
-  var RADAR_API_BASE = (window.PencariRadarConfig && window.PencariRadarConfig.apiBase) || "__RADAR_API_BASE__";
-
-  var MAX_SHOT_BYTES = 650 * 1024;    // batas server (decoded)
-  var TARGET_SHOT_BYTES = 500 * 1024; // target kompresi di HP
-  var STATUS_LABEL = { pending: "Menunggu", approved: "Disetujui", rejected: "Ditolak" };
-
-  var state = {
-    loaded: false, loading: false, isAdmin: false, username: null,
-    mine: [], queue: [], history: [], tab: "setor",
-    clientRequestId: null, shot: null, submitting: false, acting: false,
-    detailObjectUrl: null
-  };
-
-  function $(id) { return document.getElementById(id); }
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = String(text); // selalu textContent: isi user tidak pernah jadi HTML
-    return n;
-  }
-  function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
-  function tg() { return (window.Telegram && window.Telegram.WebApp) || null; }
-  function initData() { var t = tg(); return (t && t.initData) || ""; }
-  function apiBase() { return String(RADAR_API_BASE || "").replace(/\/+$/, ""); }
-
-  function newUuid() {
-    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
-    var b = new Uint8Array(16);
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
-    else for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
-    b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
-    var h = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
-    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
-  }
-
-  function showMsg(kind, text) {
-    var m = $("pradar-msg");
-    if (!text) { m.hidden = true; m.textContent = ""; m.className = ""; return; }
-    m.className = "pradar-msg pradar-msg-" + kind;
-    m.textContent = text;
-    m.hidden = false;
-  }
-
-  function apiFetch(path, options) {
-    options = options || {};
-    var headers = { "x-telegram-init-data": initData() };
-    if (options.json) headers["Content-Type"] = "application/json";
-    return fetch(apiBase() + path, {
-      method: options.method || "GET",
-      headers: headers,
-      body: options.json ? JSON.stringify(options.json) : undefined
-    });
-  }
-
-  function readError(res) {
-    return res.json().catch(function () { return null; }).then(function (j) {
-      if (j && typeof j.error === "string" && j.error) return j.error;
-      if (res.status === 401) return "Sesi Telegram tidak terbaca. Tutup lalu buka lagi Mini App dari Telegram.";
-      if (res.status === 403) return "Halaman ini khusus admin.";
-      if (res.status === 409) return "Link ini sudah pernah disetor / masih ada di antrean.";
-      return "Server menjawab " + res.status + ". Coba lagi sebentar lagi.";
-    });
-  }
-
-  function apiJson(path, options) {
-    if (!apiBase() || apiBase() === "__RADAR_API_BASE__") {
-      return Promise.reject(new Error("API base Radar belum disambungkan ke API base Mini App yang sudah ada."));
-    }
-    return apiFetch(path, options).then(function (res) {
-      if (!res.ok) return readError(res).then(function (msg) { throw new Error(msg); });
-      return res.json();
-    }).catch(function (e) {
-      if (e instanceof TypeError) throw new Error("Koneksi gagal. Cek internet lalu coba lagi.");
-      throw e;
-    });
-  }
-
-  function fmtDate(v) {
-    if (!v) return "";
-    var d = new Date(v);
-    if (isNaN(d.getTime())) return String(v);
-    try { return d.toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
-    catch (e) { return d.toLocaleString(); }
-  }
-
-  /* ===== TAB ===== */
-  function setTab(tab) {
-    if (tab === "admin" && !state.isAdmin) tab = "setor";
-    state.tab = tab;
-    ["setor", "mine", "admin"].forEach(function (t) {
-      $("pradar-panel-" + t).hidden = t !== tab;
-      $("pradar-tab-" + t).setAttribute("aria-selected", t === tab ? "true" : "false");
-    });
-  }
-
-  /* ===== MUAT DATA ===== */
-  function load() {
-    if (state.loading) return Promise.resolve();
-    state.loading = true;
-    showMsg("info", "Memuat Radar…");
-    return apiJson("/radar").then(function (data) {
-      state.isAdmin = !!data.isAdmin;
-      state.username = data.username || null;
-      state.mine = Array.isArray(data.mine) ? data.mine : [];
-      $("pradar-tab-admin").hidden = !state.isAdmin;
-      if (!state.isAdmin) { state.queue = []; state.history = []; return null; }
-      return apiJson("/radar/admin").then(function (a) {
-        state.queue = Array.isArray(a.queue) ? a.queue : [];
-        state.history = Array.isArray(a.history) ? a.history : [];
-      });
-    }).then(function () {
-      state.loaded = true;
-      showMsg(null, "");
-      renderAll();
-    }).catch(function (e) {
-      showMsg("err", e.message || "Radar gagal dimuat.");
-      renderAll();
-    }).then(function () { state.loading = false; });
-  }
-
-  function renderAll() { renderFormNote(); renderMine(); renderAdmin(); setTab(state.tab); }
-
-  function renderFormNote() {
-    var n = $("pradar-form-note");
-    var text = "";
-    if (state.loaded && !state.username) {
-      text = "Akun Telegram kamu belum punya username. Pasang username dulu di pengaturan Telegram, " +
-             "lalu buka lagi Mini App ini — nama kamu yang nanti ditampilkan kalau garapanmu disetujui.";
-    } else if (state.mine.some(function (i) { return i.status === "pending"; })) {
-      text = "Kamu masih punya 1 garapan yang menunggu disaring admin. Tunggu hasilnya dulu ya, " +
-             "baru bisa setor lagi (1 antrean per orang).";
-    }
-    n.hidden = !text;
-    n.className = text ? "pradar-msg pradar-msg-info" : "";
-    n.textContent = text;
-    updateSubmitBtn();
-  }
-
-  function hasPending() {
-    return state.mine.some(function (i) { return i.status === "pending"; });
-  }
-
-  function updateSubmitBtn() {
-    var b = $("pradar-submit");
-    if (!b) return;
-    var pending = hasPending();
-    b.disabled = state.submitting || pending;
-    b.textContent = state.submitting ? "Mengirim…"
-      : pending ? "Menunggu Hasil Admin"
-      : "Setor ke Admin";
-  }
-
-  /* ===== SCREENSHOT: pratinjau + kompresi di HP =====
-     Terima JPEG/PNG/WebP (dan gambar lain yang bisa dibuka browser).
-     Digambar ulang ke canvas, sisi terpanjang maks 1600px supaya tulisan
-     tetap terbaca, lalu JPEG dengan kualitas diturunkan bertahap sampai
-     <= ~500KB. Kalau masih kebesaran, ukuran diturunkan bertahap. */
-  function decodeImage(file) {
-    if (window.createImageBitmap) {
-      return createImageBitmap(file).catch(function () { return decodeViaImg(file); });
-    }
-    return decodeViaImg(file);
-  }
-  function decodeViaImg(file) {
-    return new Promise(function (resolve, reject) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
-      img.src = url;
-    });
-  }
-  function canvasBlob(canvas, quality) {
-    return new Promise(function (resolve) { canvas.toBlob(resolve, "image/jpeg", quality); });
-  }
-  function drawScaled(src, maxDim) {
-    var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
-    if (!w || !h) throw new Error("decode");
-    var scale = Math.min(1, maxDim / Math.max(w, h));
-    var c = document.createElement("canvas");
-    c.width = Math.max(1, Math.round(w * scale));
-    c.height = Math.max(1, Math.round(h * scale));
-    var ctx = c.getContext("2d");
-    ctx.fillStyle = "#ffffff"; // PNG transparan jangan jadi hitam
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(src, 0, 0, c.width, c.height);
-    return c;
-  }
-  function compress(src) {
-    var dims = [1600, 1280, 1080, 900, 720];
-    var qualities = [0.88, 0.82, 0.76, 0.7, 0.64, 0.58, 0.52];
-    var best = null;
-    function tryDim(di) {
-      if (di >= dims.length) return Promise.resolve(best);
-      var canvas = drawScaled(src, dims[di]);
-      function tryQ(qi) {
-        if (qi >= qualities.length) return tryDim(di + 1);
-        return canvasBlob(canvas, qualities[qi]).then(function (blob) {
-          if (!blob) return tryDim(di + 1);
-          if (!best || blob.size < best.size) best = blob;
-          if (blob.size <= TARGET_SHOT_BYTES) return blob;
-          return tryQ(qi + 1);
-        });
-      }
-      return tryQ(0);
-    }
-    return tryDim(0);
-  }
-  function blobToBase64(blob) {
-    return new Promise(function (resolve, reject) {
-      var r = new FileReader();
-      r.onload = function () { resolve(String(r.result).split(",")[1] || ""); };
-      r.onerror = function () { reject(new Error("Gambar gagal dibaca. Coba pilih lagi.")); };
-      r.readAsDataURL(blob);
-    });
-  }
-  function clearShot() {
-    if (state.shot && state.shot.objectUrl) URL.revokeObjectURL(state.shot.objectUrl);
-    state.shot = null;
-    clear($("pradar-preview-wrap"));
-    $("pradar-shot-info").textContent = "";
-  }
-  function onFileChosen() {
-    var input = $("pradar-screenshot");
-    var file = input.files && input.files[0];
-    clearShot();
-    if (!file) return;
-    if (!/^image\//.test(file.type || "")) {
-      input.value = "";
-      showMsg("err", "File itu bukan gambar. Pilih screenshot JPG, PNG, atau WebP.");
-      return;
-    }
-    $("pradar-shot-info").textContent = "Menyiapkan gambar…";
-    decodeImage(file).then(compress).then(function (blob) {
-      if (!blob) throw new Error("Gambar gagal diproses. Coba screenshot lain.");
-      if (blob.size > MAX_SHOT_BYTES) {
-        throw new Error("Gambar masih terlalu besar setelah dikecilkan. Potong screenshot-nya lalu coba lagi.");
-      }
-      return blobToBase64(blob).then(function (b64) {
-        state.shot = { mime: "image/jpeg", data: b64, bytes: blob.size, objectUrl: URL.createObjectURL(blob) };
-        var img = el("img", "pradar-preview");
-        img.alt = "Pratinjau screenshot bukti cair";
-        img.src = state.shot.objectUrl;
-        $("pradar-preview-wrap").appendChild(img);
-        $("pradar-shot-info").textContent =
-          "Siap dikirim (" + Math.max(1, Math.round(blob.size / 1024)) + " KB). " +
-          "Cek lagi: data pribadi sudah tertutup?";
-        showMsg(null, "");
-      });
-    }).catch(function (e) {
-      input.value = "";
-      clearShot();
-      showMsg("err", (e && e.message === "decode")
-        ? "Browser tidak bisa membuka gambar itu. Kalau ini foto HEIC, ubah dulu jadi JPG lalu pilih lagi."
-        : ((e && e.message) || "Gambar gagal diproses."));
-    });
-  }
-
-  /* ===== KIRIM ===== */
-  function validate(v) {
-    if (hasPending()) return "Kamu masih punya 1 garapan yang menunggu admin. Tunggu hasilnya dulu ya.";
-    if (v.name.length < 3 || v.name.length > 80) return "Nama garapan harus 3–80 karakter.";
-    if (!v.referralUrl || v.referralUrl.length > 1000) return "Link referral kamu wajib diisi (maks 1000 karakter).";
-    var u;
-    try { u = new URL(v.referralUrl); } catch (e) { return "Link referral tidak valid. Salin link lengkapnya ya."; }
-    if (u.protocol !== "https:") return "Link referral harus diawali https://";
-    if (!v.reward || v.reward.length > 120) return "Reward wajib diisi (maks 120 karakter).";
-    if (v.steps.length < 10 || v.steps.length > 1000) return "Langkah harus 10–1000 karakter.";
-    if (!state.shot) return "Screenshot bukti cair kamu sendiri wajib dipilih.";
-    if (state.loaded && !state.username) return "Pasang username Telegram dulu, lalu buka lagi Mini App ini.";
-    return "";
-  }
-
-  function onSubmit(ev) {
-    ev.preventDefault();
-    if (state.submitting) return; // dobel ketuk tidak mengirim dua kali
-    var v = {
-      name: $("pradar-name").value.trim(),
-      referralUrl: $("pradar-referral").value.trim(),
-      reward: $("pradar-reward").value.trim(),
-      steps: $("pradar-steps").value.trim()
-    };
-    var problem = validate(v);
-    if (problem) { showMsg("err", problem); return; }
-
-    /* clientRequestId dibuat SEKALI per formulir dan dipertahankan kalau
-       kiriman gagal / diulang / dobel ketuk, supaya server tahu ini kiriman
-       yang sama. Baru diganti setelah berhasil (formulir baru). */
-    if (!state.clientRequestId) state.clientRequestId = newUuid();
-
-    state.submitting = true;
-    updateSubmitBtn();
-    showMsg("info", "Mengirim ke admin…");
-    apiJson("/radar/submit", {
-      method: "POST",
-      json: {
-        clientRequestId: state.clientRequestId,
-        name: v.name,
-        referralUrl: v.referralUrl,
-        reward: v.reward,
-        steps: v.steps,
-        screenshotMime: state.shot.mime,
-        screenshotData: state.shot.data
-      }
-    }).then(function (data) {
-      state.clientRequestId = newUuid(); // formulir berikutnya = kiriman baru
-      $("pradar-form").reset();
-      clearShot();
-      var okText = data && data.duplicateTap
-        ? "Garapan ini sudah terkirim sebelumnya dan sedang menunggu admin. Tidak perlu kirim lagi."
-        : "Terkirim ✅ Admin saring dulu ya — hasilnya bisa kamu cek di Garapan Saya.";
-      return load().then(function () { setTab("mine"); showMsg("ok", okText); });
-    }).catch(function (e) {
-      /* clientRequestId SENGAJA tidak diganti di sini: coba lagi = kiriman sama. */
-      showMsg("err", e.message || "Gagal mengirim. Coba lagi.");
-    }).then(function () {
-      state.submitting = false;
-      updateSubmitBtn();
-    });
-  }
-
-  /* ===== DAFTAR ===== */
-  function badge(status) {
-    var s = STATUS_LABEL[status] ? status : "pending";
-    return el("span", "pradar-badge pradar-badge-" + s, STATUS_LABEL[s]);
-  }
-  function itemCard(item, showOwner) {
-    var b = el("button", "pradar-item");
-    b.type = "button";
-    var top = el("div", "pradar-item-top");
-    top.appendChild(el("div", "pradar-item-name", item.name || "(tanpa nama)"));
-    top.appendChild(badge(item.status));
-    b.appendChild(top);
-    var meta = [];
-    if (item.reward) meta.push("Reward: " + item.reward);
-    if (showOwner && item.username) meta.push("dari @" + String(item.username).replace(/^@/, ""));
-    if (item.createdAt) meta.push(fmtDate(item.createdAt));
-    b.appendChild(el("div", "pradar-item-meta", meta.join(" · ")));
-    if (item.status === "rejected" && item.rejectionReason) {
-      b.appendChild(el("div", "pradar-item-meta", "Alasan: " + item.rejectionReason));
-    }
-    b.addEventListener("click", function () { openDetail(item); });
-    return b;
-  }
-  function renderMine() {
-    var p = $("pradar-panel-mine");
-    clear(p);
-    if (!state.loaded) { p.appendChild(el("div", "pradar-empty", "Memuat…")); return; }
-    if (!state.mine.length) {
-      p.appendChild(el("div", "pradar-empty",
-        "Belum ada garapan yang kamu setor.\nPunya garapan yang beneran cair? Setor di tab Setor Garapan."));
-      p.firstChild.style.whiteSpace = "pre-line";
-      return;
-    }
-    state.mine.forEach(function (i) { p.appendChild(itemCard(i, false)); });
-  }
-  function renderAdmin() {
-    var p = $("pradar-panel-admin");
-    clear(p);
-    if (!state.isAdmin) return;
-    p.appendChild(el("p", "pradar-section-title", "Menunggu disaring (" + state.queue.length + ")"));
-    if (!state.queue.length) p.appendChild(el("div", "pradar-empty", "Antrean kosong."));
-    state.queue.forEach(function (i) { p.appendChild(itemCard(i, true)); });
-    p.appendChild(el("p", "pradar-section-title", "Riwayat (" + state.history.length + ")"));
-    if (!state.history.length) p.appendChild(el("div", "pradar-empty", "Belum ada riwayat."));
-    state.history.forEach(function (i) { p.appendChild(itemCard(i, true)); });
-  }
-
-  /* ===== SALIN + BUKA LINK ===== */
-  function copyText(text, btn) {
-    function done() {
-      var old = btn.textContent;
-      btn.textContent = "Tersalin ✅";
-      setTimeout(function () { btn.textContent = old; }, 1600);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
-    } else fallback();
-    function fallback() {
-      var t = el("textarea");
-      t.value = text;
-      t.style.position = "fixed"; t.style.opacity = "0";
-      document.body.appendChild(t);
-      t.select();
-      try { document.execCommand("copy"); done(); } catch (e) { /* user bisa salin manual */ }
-      document.body.removeChild(t);
-    }
-  }
-  function safeHttps(url) {
-    try { return new URL(String(url)).protocol === "https:"; } catch (e) { return false; }
-  }
-  function openReferral(url) {
-    if (!safeHttps(url)) return;
-    var t = tg();
-    if (t && typeof t.openLink === "function") t.openLink(url);
-    else window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  /* ===== DETAIL ===== */
-  function closeDetail() {
-    $("pradar-modal").hidden = true;
-    clear($("pradar-sheet"));
-    if (state.detailObjectUrl) { URL.revokeObjectURL(state.detailObjectUrl); state.detailObjectUrl = null; }
-  }
-  function kv(label, value) {
-    var p = el("p", "pradar-kv");
-    p.appendChild(el("b", null, label + ": "));
-    p.appendChild(document.createTextNode(value == null ? "" : String(value)));
-    return p;
-  }
-  function loadScreenshot(item, wrap) {
-    wrap.appendChild(el("p", "pradar-hint", "Memuat screenshot…"));
-    /* Gambar privat: diambil pakai header auth, lalu blob + object URL.
-       initData tidak pernah ditaruh di URL. */
-    apiFetch("/radar/screenshot?id=" + encodeURIComponent(item.id)).then(function (res) {
-      if (!res.ok) return readError(res).then(function (m) { throw new Error(m); });
-      return res.blob();
-    }).then(function (blob) {
-      clear(wrap);
-      if (state.detailObjectUrl) URL.revokeObjectURL(state.detailObjectUrl);
-      state.detailObjectUrl = URL.createObjectURL(blob);
-      var img = el("img", "pradar-shot");
-      img.alt = "Screenshot bukti cair";
-      img.src = state.detailObjectUrl;
-      wrap.appendChild(img);
-    }).catch(function (e) {
-      clear(wrap);
-      wrap.appendChild(el("p", "pradar-hint", "Screenshot gagal dimuat: " + (e.message || "coba lagi.")));
-    });
-  }
-
-  function openDetail(item) {
-    var sheet = $("pradar-sheet");
-    clear(sheet);
-    if (state.detailObjectUrl) { URL.revokeObjectURL(state.detailObjectUrl); state.detailObjectUrl = null; }
-
-    var top = el("div", "pradar-sheet-top");
-    var left = el("div");
-    left.appendChild(el("h3", "pradar-sheet-title", item.name || "(tanpa nama)"));
-    left.appendChild(badge(item.status));
-    top.appendChild(left);
-    var close = el("button", "pradar-close", "✕");
-    close.type = "button";
-    close.setAttribute("aria-label", "Tutup");
-    close.addEventListener("click", closeDetail);
-    top.appendChild(close);
-    sheet.appendChild(top);
-
-    if (item.username) sheet.appendChild(kv("Dari", "@" + String(item.username).replace(/^@/, "")));
-    sheet.appendChild(kv("Reward", item.reward || "-"));
-    sheet.appendChild(kv("Langkah", item.steps || "-"));
-    if (item.createdAt) sheet.appendChild(kv("Disetor", fmtDate(item.createdAt)));
-    if (item.status === "rejected" && item.rejectionReason) {
-      sheet.appendChild(kv("Alasan ditolak", item.rejectionReason));
-    }
-
-    /* Link referral persis seperti disetor — ditampilkan apa adanya. */
-    sheet.appendChild(el("p", "pradar-section-title", "Link referral"));
-    if (safeHttps(item.referralUrl)) {
-      var a = el("a", "pradar-link", item.referralUrl);
-      a.href = item.referralUrl;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.addEventListener("click", function (ev) {
-        var t = tg();
-        if (t && typeof t.openLink === "function") { ev.preventDefault(); t.openLink(item.referralUrl); }
-      });
-      sheet.appendChild(a);
-      var linkRow = el("div", "pradar-row");
-      var openBtn = el("button", "pradar-btn pradar-btn-ghost", "Buka Link");
-      openBtn.type = "button";
-      openBtn.addEventListener("click", function () { openReferral(item.referralUrl); });
-      var copyBtn = el("button", "pradar-btn pradar-btn-ghost", "Salin Link");
-      copyBtn.type = "button";
-      copyBtn.addEventListener("click", function () { copyText(String(item.referralUrl), copyBtn); });
-      linkRow.appendChild(openBtn);
-      linkRow.appendChild(copyBtn);
-      sheet.appendChild(linkRow);
-    } else {
-      sheet.appendChild(el("p", "pradar-kv", String(item.referralUrl || "-") + "  (bukan https, tidak bisa diketuk)"));
-    }
-
-    sheet.appendChild(el("p", "pradar-section-title", "Screenshot bukti cair"));
-    var shotWrap = el("div");
-    sheet.appendChild(shotWrap);
-    loadScreenshot(item, shotWrap);
-
-    /* Draft posting: hanya ada untuk admin pada garapan yang disetujui. */
-    if (state.isAdmin && item.status === "approved" && typeof item.draft === "string" && item.draft) {
-      sheet.appendChild(el("p", "pradar-section-title", "Draft posting channel"));
-      var draft = el("textarea", "pradar-textarea");
-      draft.readOnly = true;
-      draft.rows = 8;
-      draft.value = item.draft;
-      sheet.appendChild(draft);
-      var draftRow = el("div", "pradar-row");
-      var copyDraft = el("button", "pradar-btn", "Salin Draft");
-      copyDraft.type = "button";
-      copyDraft.addEventListener("click", function () { copyText(draft.value, copyDraft); });
-      draftRow.appendChild(copyDraft);
-      sheet.appendChild(draftRow);
-      sheet.appendChild(el("p", "pradar-hint",
-        "Posting manual ya — bot tidak posting sendiri. Cek lagi link-nya sebelum tayang."));
-    }
-
-    /* Aksi admin: hanya untuk yang masih menunggu. */
-    if (state.isAdmin && item.status === "pending") {
-      sheet.appendChild(el("p", "pradar-section-title", "Keputusan admin"));
-      var note = el("div");
-      sheet.appendChild(note);
-      var reasonLabel = el("label", "pradar-label", "Alasan (wajib kalau ditolak)");
-      reasonLabel.htmlFor = "pradar-reason";
-      sheet.appendChild(reasonLabel);
-      var reason = el("textarea", "pradar-textarea");
-      reason.id = "pradar-reason";
-      reason.maxLength = 300;
-      reason.placeholder = "Contoh: screenshot bukan bukti cair / butuh deposit / link dobel";
-      sheet.appendChild(reason);
-
-      var row = el("div", "pradar-row");
-      var approve = el("button", "pradar-btn pradar-btn-ok", "Setujui");
-      var reject = el("button", "pradar-btn pradar-btn-bad", "Tolak");
-      approve.type = "button"; reject.type = "button";
-      row.appendChild(approve);
-      row.appendChild(reject);
-      sheet.appendChild(row);
-
-      function act(action) {
-        if (state.acting) return;
-        var why = reason.value.trim();
-        if (action === "reject" && (why.length < 3 || why.length > 300)) {
-          clear(note);
-          note.appendChild(el("div", "pradar-msg pradar-msg-err", "Isi alasan penolakan dulu (3–300 karakter)."));
-          return;
-        }
-        state.acting = true;
-        approve.disabled = true; reject.disabled = true;
-        approve.textContent = action === "approve" ? "Menyetujui…" : "Setujui";
-        reject.textContent = action === "reject" ? "Menolak…" : "Tolak";
-        var body = { id: item.id, action: action };
-        if (action === "reject") body.reason = why;
-        apiJson("/radar/action", { method: "POST", json: body }).then(function (data) {
-          return load().then(function () {
-            setTab("admin");
-            if (data && data.item) openDetail(data.item); // tampilkan hasil + draft kalau disetujui
-            else closeDetail();
-            showMsg("ok", action === "approve" ? "Disetujui ✅ Draft posting ada di detail ini." : "Ditolak. Alasannya terlihat oleh penyetor.");
-          });
-        }).catch(function (e) {
-          clear(note);
-          note.appendChild(el("div", "pradar-msg pradar-msg-err", e.message || "Aksi gagal. Coba lagi."));
-        }).then(function () {
-          state.acting = false;
-          approve.disabled = false; reject.disabled = false;
-          approve.textContent = "Setujui"; reject.textContent = "Tolak";
-        });
-      }
-      approve.addEventListener("click", function () { act("approve"); });
-      reject.addEventListener("click", function () { act("reject"); });
-    }
-
-    $("pradar-modal").hidden = false;
-  }
-
-  /* ===== PASANG + BUKA ===== */
-  var wired = false;
-  function wire() {
-    if (wired) return;
-    wired = true;
-    $("pradar-home").addEventListener("click", function () { if (typeof window.bukaTab === "function") window.bukaTab("channel"); else close(); });
-    $("pradar-tab-setor").addEventListener("click", function () { setTab("setor"); });
-    $("pradar-tab-mine").addEventListener("click", function () { setTab("mine"); });
-    $("pradar-tab-admin").addEventListener("click", function () { setTab("admin"); });
-    $("pradar-form").addEventListener("submit", onSubmit);
-    $("pradar-screenshot").addEventListener("change", onFileChosen);
-    $("pradar-modal").addEventListener("click", function (ev) {
-      if (ev.target === $("pradar-modal")) closeDetail();
-    });
-    if (!state.clientRequestId) state.clientRequestId = newUuid();
-  }
-
-  function open() {
-    wire();
-    $("pradar-root").hidden = false;
-    var t = tg();
-    if (t && typeof t.ready === "function") { try { t.ready(); } catch (e) {} }
-    return load();
-  }
-  function close() { closeDetail(); $("pradar-root").hidden = true; }
-
-  window.PencariRadar = { open: open, init: open, close: close, reload: load };
-})();
-
-</script>
-<script>
-if(window.__bukaRadarAwal&&window.PencariRadar&&typeof window.bukaTab==="function")bukaTab("radar");
-</script>
 <script>
 /* Red Packet + Dompet v2 JS (verbatim package). */
 // Red Packet + Dompet v2 — komponen bersih Mini App Pencari Airdrop.
