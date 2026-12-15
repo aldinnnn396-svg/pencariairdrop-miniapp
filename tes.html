@@ -441,6 +441,21 @@ input[type=datetime-local].fee-input{color-scheme:dark}
  #hal-giveaway .ga-new-guard{font-size:10px}
 }
 
+
+/* FIX POSISI PANEL PASAR: portal ke body menghilangkan containing block dari animasi .halaman.
+   --pwa-nav-offset adalah jarak aktual viewport-bottom ke nav-top; jangan tambah safe-area dua kali. */
+.pwa-pasar {
+  position:fixed !important; left:0 !important; right:0 !important; width:100% !important;
+  bottom:var(--pwa-nav-offset, 0px) !important;
+  margin:0 !important; box-sizing:border-box !important;
+  transform:translate3d(0, calc(100% - 62px), 0);
+  transform-origin:bottom center;
+  z-index:1200 !important;
+}
+.pwa-pasar[style*="display: none"] { display:none !important; }
+.pwa-pasar-handle { flex:0 0 62px !important; height:62px !important; min-height:62px !important; }
+.pwa-pasar-body { min-height:0 !important; overflow-y:auto !important; overscroll-behavior:contain !important; }
+
 </style><style>
 </style><style>
 /* Red Packet + Dompet v2 CSS (verbatim package). */
@@ -1708,11 +1723,21 @@ input[type=datetime-local].fee-input{color-scheme:dark}
     var placeholder = el('p', 'pwa-empty', 'Pasar lagi disiapkan.');
     panelBody.appendChild(placeholder);
     panel.appendChild(handle); panel.appendChild(panelBody);
-    root.appendChild(panel);
+    /* Panel dipasang sebagai anak body, bukan di dalam .halaman.
+       .halaman.aktif memakai animasi transform; fixed descendant di dalamnya
+       dapat berubah containing-block selama animasi dan menyebabkan panel
+       sempat menyempit/bergeser. Portal juga mencegah panel ikut layout Alat. */
+    panel.style.display = 'none';
+    document.body.appendChild(panel);
 
     var panelOpen = false, lastPasarRefresh = 0, pageLocked = false, panelVisibleHeight = CLOSED;
+    function viewportHeight() {
+      var vv = global.visualViewport;
+      return vv && vv.height ? Math.min(global.innerHeight, vv.height) : global.innerHeight;
+    }
     function openHeight() {
-      return Math.max(300, Math.min(global.innerHeight * 0.74, global.innerHeight - 84));
+      var vh = viewportHeight();
+      return Math.max(CLOSED + 1, Math.min(vh * 0.74, vh - CLOSED - 12));
     }
     function lockPage(lock) {
       if (lock && !pageLocked) {
@@ -1783,7 +1808,24 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       else if (e.key === 'ArrowDown' || e.key === 'Home') { e.preventDefault(); setPasarOpen(false); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPasarOpen(!panelOpen); }
     });
-    global.addEventListener('resize', function () { setPanelHeight(panelOpen ? openHeight() : CLOSED, false); });
+    function refreshPanelGeometry() {
+      var nav = document.querySelector('.nav');
+      if (nav) {
+        var nr = nav.getBoundingClientRect();
+        /* Jarak tepat dari tepi bawah layout viewport ke tepi atas nav.
+           Tidak ditambah safe-area lagi: ukuran rect nav sudah mencakup
+           posisi aktual nav setelah safe area/address bar diterapkan. */
+        var bottomGap = Math.max(0, global.innerHeight - nr.top);
+        document.documentElement.style.setProperty('--pwa-nav-offset', bottomGap + 'px');
+      }
+      setPanelHeight(panelOpen ? openHeight() : CLOSED, false);
+    }
+    global.addEventListener('resize', refreshPanelGeometry, { passive: true });
+    global.addEventListener('orientationchange', refreshPanelGeometry, { passive: true });
+    if (global.visualViewport) {
+      global.visualViewport.addEventListener('resize', refreshPanelGeometry, { passive: true });
+      global.visualViewport.addEventListener('scroll', refreshPanelGeometry, { passive: true });
+    }
 
     function attachMarket(node) {
       if (!node) return false;
@@ -1801,8 +1843,11 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       Object.keys(screens).forEach(function (k) {
         screens[k].style.display = k === name ? '' : 'none';
       });
-      panel.style.display = name === 'alat' ? '' : 'none'; // satu layar jelas per alat
-      if (name !== 'alat') setPasarOpen(false, { instant: true });
+      panel.style.display = name === 'alat' ? 'flex' : 'none'; // panel hanya hidup pada layar utama Alat
+      if (name === 'alat') {
+        refreshPanelGeometry();
+        setPasarOpen(false, { instant: true });
+      } else setPasarOpen(false, { instant: true });
       if (name === 'admin' && !adminLoaded) loadAdmin();
       try { global.scrollTo(0, 0); } catch (e) {}
     }
@@ -2098,8 +2143,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       show: show,
       /* Untuk klik slide Pasar: patcher membuka tab Alat, lalu panggil ini —
          panel Pasar langsung kebuka, bukan cuma sampai halaman Alat. */
-      openPasar: function () { show('alat'); setPasarOpen(true); },
-      closePasar: function () { setPasarOpen(false); },
+      openPasar: function () { show('alat'); panel.style.display = 'flex'; refreshPanelGeometry(); setPasarOpen(true); },
+      closePasar: function () { setPasarOpen(false, { instant: true }); panel.style.display = 'none'; },
       setPasarOpen: setPasarOpen,
       isPasarOpen: function () { return panelOpen; },
       attachMarket: attachMarket,
