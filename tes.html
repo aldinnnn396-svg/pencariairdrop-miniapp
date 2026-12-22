@@ -827,9 +827,9 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 
 
 /* Integrasi Mini App: tinggi ticker lama dipertahankan (3 tombol x padding/line-height lama). */
-#home-ticker.strip { display:block; height:74px; padding:0; overflow:hidden; }
+#home-ticker.strip { display:block; height:102px; min-height:102px; padding:0; overflow:hidden; }
 #pencari-widget-beranda { width:100%; height:100%; }
-.home-tag { position:relative; z-index:2; max-width:100%; overflow-wrap:normal; }
+.home-tag { position:relative; z-index:5; display:block; width:100%; max-width:100%; overflow:visible; white-space:normal; overflow-wrap:normal; line-height:1.45; }
 #market-content { width:100%; }
 #market-content > h2:nth-of-type(2) { display:none; }
 #market-content .mkt { margin-bottom:12px; }
@@ -841,33 +841,34 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 .pwa-price-logo { width:14px; height:14px; object-fit:contain; border-radius:50%; background:#fff; flex:0 0 14px; }
 #hal-alat { padding-bottom:0; }
 .pwa-market-content { padding-bottom:18px; }
-/* Kompresi konten widget agar empat slide tetap terbaca pada tinggi ticker lama. */
-.pwa-slide { padding:4px 10px 16px; }
-.pwa-slide-body { height:auto; max-width:calc(100% - 58px); overflow:hidden; }
-.pwa-slide-kicker { font-size:8px; line-height:1.15; margin-bottom:2px; letter-spacing:.1em; }
-.pwa-slide-title { font-size:12px; line-height:1.15; }
-.pwa-slide-sub { font-size:9px; line-height:1.15; margin-top:2px; }
-.pwa-slide-big { font-size:14px; line-height:1.1; margin-top:2px; }
+/* Ruang vertikal widget ditambah agar keterangan dua baris tidak terpotong.
+   Titik tetap di area bawah yang disisihkan; tinggi tiap slide mengikuti kotak. */
+.pwa-slide { padding:7px 10px 23px; }
+.pwa-slide-body { height:auto; max-width:calc(100% - 58px); overflow:visible; }
+.pwa-slide-kicker { font-size:8px; line-height:1.15; margin-bottom:3px; letter-spacing:.1em; }
+.pwa-slide-title { font-size:12px; line-height:1.2; }
+.pwa-slide-sub { font-size:9px; line-height:1.2; margin-top:3px; }
+.pwa-slide-big { font-size:14px; line-height:1.15; margin-top:3px; }
 .pwa-tap-hint { display:none; }
-.pwa-prices { gap:7px; margin-top:3px; }
+.pwa-prices { gap:7px; margin-top:5px; }
 .pwa-price-sym { font-size:8px; gap:3px; }
 .pwa-price-logo { width:11px; height:11px; flex-basis:11px; }
 .pwa-price-val { font-size:11px; margin-top:1px; }
-.pwa-price-chg { font-size:8px; margin-top:0; }
-.pwa-halves { gap:6px; margin-top:3px; }
-.pwa-half { padding:5px 6px; border-radius:9px; }
+.pwa-price-chg { font-size:8px; margin-top:1px; }
+.pwa-halves { gap:6px; margin-top:5px; }
+.pwa-half { padding:6px 6px 7px; border-radius:9px; }
 .pwa-half-label { font-size:8px; letter-spacing:.03em; }
-.pwa-half-val { font-size:9px; line-height:1.1; margin-top:2px; }
-.pwa-half-sub { font-size:8px; line-height:1.1; margin-top:1px; }
+.pwa-half-val { font-size:9px; line-height:1.2; margin-top:3px; }
+.pwa-half-sub { font-size:8px; line-height:1.2; margin-top:2px; }
 .pwa-dots { left:10px; bottom:4px; gap:4px; }
 .pwa-dot { width:5px; height:5px; }
 .pwa-dot[aria-current="true"] { width:14px; }
-.pwa-slide-art { width:76px; height:66px; right:2px; bottom:0; }
+.pwa-slide-art { width:76px; height:66px; right:2px; bottom:0; opacity:.22; }
 @media (max-width:340px) {
-  .pwa-slide-body { max-width:calc(100% - 54px); }
+  .pwa-slide-body { max-width:calc(100% - 48px); }
   .pwa-prices { gap:5px; }
   .pwa-price-val { font-size:10px; }
-  .pwa-slide-art { width:66px; height:58px; }
+  .pwa-slide-art { width:60px; height:52px; opacity:.16; }
 }
 
 /* Indikator widget: override eksplisit untuk reset .strip button global
@@ -893,6 +894,18 @@ input[type=datetime-local].fee-input{color-scheme:dark}
 /* Handle panel selalu berada di atas nav dan terlihat saat panel tertutup. */
 
 
+/* Info Channel: halaman konten aman, scroll di dalam area halaman. */
+.pwa-info-send-status { margin-top:8px; color:#aab8ca; font-size:11px; line-height:1.45; overflow-wrap:anywhere; }
+.pwa-info-screen { max-height:calc(100dvh - 132px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding-bottom:24px; }
+.pwa-info-section { margin:0 0 10px; padding:13px 14px; border:1px solid rgba(190,207,229,.20); border-radius:15px; background:linear-gradient(155deg,#172438,#0b1422); }
+.pwa-info-section h3 { margin:0 0 7px; color:#e5edf6; font-size:13px; line-height:1.35; }
+.pwa-info-section p,.pwa-info-section li { margin:5px 0; color:#aab8ca; font-size:12px; line-height:1.5; }
+.pwa-info-section ul,.pwa-info-section ol { margin:5px 0 0; padding-left:19px; }
+.pwa-info-stats { display:grid; grid-template-columns:1fr; gap:7px; }
+.pwa-info-stat { padding:9px 10px; border-radius:11px; background:#0b1524; border:1px solid rgba(190,207,229,.15); color:#aab8ca; font-size:11px; }
+.pwa-info-stat b { display:block; margin-top:2px; color:#edf2f8; font-size:17px; }
+.pwa-info-links { display:flex; flex-wrap:wrap; gap:7px; }
+.pwa-info-link { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 11px; border:1px solid rgba(190,207,229,.25); border-radius:11px; color:#e5edf6; background:#0b1524; font-size:11px; font-weight:800; text-decoration:none; }
 /* Gunmetal + silver visual pass: presentation only; no data or feature logic. */
 :root { --pwa-silver:#dce4ee; --pwa-silver-muted:#9eafc3; --pwa-gunmetal:#0d1727; }
 .pwa-widget .pwa-slide { background:radial-gradient(100% 120% at 90% 0%,rgba(190,207,229,.12),transparent 58%),linear-gradient(135deg,#142033 0%,#0b1422 62%,#101b2d 100%); }
@@ -1538,7 +1551,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
     }
     function renderFeeRed() {
       var b = bodies[3]; clear(b);
-      b.style.maxWidth = 'calc(100% - 46px)';
+      b.style.maxWidth = '100%';
       b.appendChild(el('p', 'pwa-slide-kicker', '⚡ Fee & Red Packet'));
       var wrap = el('div', 'pwa-halves');
       var fee = data && data.fee, rp = data && data.redPacket;
@@ -1685,8 +1698,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
     root.setAttribute('data-pencari-page', 'alat');
 
     var screens = {};
-    ['alat', 'rupiah', 'qr', 'admin'].forEach(function (name) {
-      var s = el('div'); s.setAttribute('data-alat-screen', name);
+    ['alat', 'rupiah', 'qr', 'admin', 'info'].forEach(function (name) {
+      var s = el('div'); s.setAttribute('data-alat-screen', name); if (name === 'info') s.classList.add('pwa-info-screen');
       screens[name] = s; root.appendChild(s);
     });
 
@@ -1839,6 +1852,7 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       if (name === 'alat') refreshPanelGeometry();
       setPasarOpen(false, { instant: true });
       if (name === 'admin' && !adminLoaded) loadAdmin();
+      if (name === 'info' && screens.info._loadStats) screens.info._loadStats();
       try { global.scrollTo(0, 0); } catch (e) {}
     }
     function backButton() {
@@ -1857,7 +1871,8 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       s.appendChild(head);
       [['rupiah', '💱', 'Jadi Rupiah', 'Ketik jumlah koin, langsung tahu rupiahnya.'],
        ['qr', '🔗', 'Buat QR', 'Link atau alamat jadi kode QR siap sebar.'],
-       ['admin', '👥', 'Admin Resmi', 'Cek admin asli sebelum percaya siapa pun.']
+       ['admin', '👥', 'Admin Resmi', 'Cek admin asli sebelum percaya siapa pun.'],
+       ['info', 'ℹ️', 'Info Channel', 'Statistik, fitur, aturan, dan link resmi Pencari Airdrop.']
       ].forEach(function (m) {
         var b = el('button', 'pwa-menu');
         b.type = 'button';
@@ -1963,6 +1978,112 @@ input[type=datetime-local].fee-input{color-scheme:dark}
       screens.rupiah._submit = submit; screens.rupiah._input = input;
     })();
 
+    /* ----- ℹ️ Info Channel: konten statis aman + statistik LIVE ----- */
+    (function buildInfoChannel() {
+      var s = screens.info;
+      s.appendChild(backButton());
+      s.appendChild(toolHead('ℹ️', 'Info Channel — 🪂 Pencari Airdrop,',
+        'Airdrop gratis · Testnet · Garapan instan'));
+
+      function section(title, paragraphs) {
+        var box = el('section', 'pwa-info-section');
+        box.appendChild(el('h3', null, title));
+        (paragraphs || []).forEach(function (line) { box.appendChild(el('p', null, line)); });
+        s.appendChild(box);
+        return box;
+      }
+      section('Tentang', [
+        'Channel info airdrop, testnet, dan garapan instan. Garapan diposting di channel, diskusi di grup, semua fitur jalan lewat bot + Mini App ini.'
+      ]);
+
+      var statsBox = el('section', 'pwa-info-section');
+      statsBox.appendChild(el('h3', null, '📊 Statistik LIVE'));
+      var stats = el('div', 'pwa-info-stats');
+      statsBox.appendChild(stats);
+      s.appendChild(statsBox);
+      function numberText(v) {
+        if (v == null) return '';
+        var n = typeof v === 'number' ? v : Number(String(v).replace(/[.,](?=\d{3}\b)/g, ''));
+        return Number.isFinite(n) ? new Intl.NumberFormat('id-ID').format(n) : String(v);
+      }
+      function loadStats() {
+        clear(stats);
+        api(o, '/info-channel').then(function (r) {
+          return r.json().catch(function () { return null; });
+        }).then(function (d) {
+          if (!d || d.ok !== true || !d.statistik) return;
+          [
+            ['Subscriber channel', d.statistik.subscriber],
+            ['Member grup diskusi', d.statistik.memberGrup],
+            ['Pengguna bot tercatat', d.statistik.penggunaBot]
+          ].forEach(function (item) {
+            if (item[1] == null) return;
+            var card = el('div', 'pwa-info-stat');
+            card.appendChild(document.createTextNode(item[0]));
+            card.appendChild(el('b', null, numberText(item[1])));
+            stats.appendChild(card);
+          });
+        }).catch(function () { /* Statistik gagal: baris dihilangkan, konten tetap tampil. */ });
+      }
+
+      var links = section('📢 Link resmi', []);
+      var linkRow = el('div', 'pwa-info-links');
+      [
+        ['Channel @Pencariairdrop6', 'https://t.me/Pencariairdrop6'],
+        ['Grup @EARNOBROLAN', 'https://t.me/EARNOBROLAN'],
+        ['Bot @PencariAirdropInfoBot', 'https://t.me/PencariAirdropInfoBot']
+      ].forEach(function (item) {
+        var b = el('button', 'pwa-info-link', item[0]); b.type = 'button';
+        b.addEventListener('click', function () { openExternal(o, item[1]); });
+        linkRow.appendChild(b);
+      });
+      links.appendChild(linkRow);
+
+      section('🧰 Fitur bot', [
+        'Fee Gratis — klaim slot BNB gratis saat ronde dibuka.',
+        'Giveaway — ikut hadiah sesuai syarat yang ditentukan.',
+        'Red Packet + Dompet — buat, bagikan, dan kelola packet serta saldo.',
+        'Member Teraktif — pantau peringkat aktivitas chat grup.',
+        'Jadi Rupiah — hitung nilai koin ke rupiah dari harga terbaru.',
+        'Buat QR — ubah link atau alamat menjadi gambar QR.',
+        'Satpam — perlindungan dan pemeriksaan keamanan grup.',
+        'Translate — bantu terjemahkan pesan.',
+        'Notif Fee — pemberitahuan saat ronde Fee dibuka.'
+      ]);
+      section('🎁 Cara ikut Fee Gratis', [
+        '1. Buka Mini App → Fee Gratis.',
+        '2. Join channel + grup.',
+        '3. Ronde dibuka, tap Klaim slot terbatas. Nyalakan Notif Fee.'
+      ]);
+      section('🎉 Cara ikut Giveaway', [
+        '1. Mini App → Giveaway.',
+        '2. Pilih giveaway, tap Ikut, lalu isi tujuan.',
+        '3. Syarat dicek ulang. Usul member tayang setelah admin setujui.'
+      ]);
+      section('📜 Aturan grup', [
+        'Link/referral boleh asal bukan scam. Dilarang minta seed phrase/private key, dilarang flood/spam, dan hormati member.'
+      ]);
+      var sponsor = section('🤝 Kerja sama / sponsor', [
+        'Posting/sponsor channel, giveaway bersponsor, Fee/Red Packet bersponsor, dan jasa pembuatan bot.'
+      ]);
+      var sponsorRow = el('div', 'pwa-info-links');
+      [['🤝 Chat @Ohsit1', 'https://t.me/Ohsit1'], ['🤝 Chat @Ccboys9', 'https://t.me/Ccboys9']].forEach(function (item) {
+        var b = el('button', 'pwa-info-link', item[0]); b.type = 'button';
+        b.addEventListener('click', function () { openExternal(o, item[1]); });
+        sponsorRow.appendChild(b);
+      });
+      sponsor.appendChild(sponsorRow);
+      section('⚠️ Anti penipuan', [
+        'Admin tidak pernah minta seed phrase/private key, tidak pernah minta transfer duluan. Di luar link + admin resmi, anggap palsu.'
+      ]);
+      section('❓ FAQ', [
+        'Fee Gratis benar-benar gratis tanpa deposit dan slot terbatas; ronde diumumkan di channel + DM Notif Fee.',
+        'Hadiah giveaway dibagikan manual oleh admin.',
+        'Mengaku admin lalu meminta transfer adalah penipuan. Laporkan ke admin resmi.'
+      ]);
+      s._loadStats = loadStats;
+    })();
+
     /* ----- 🔗 Buat QR: tanpa logo/tulisan di gambar, input tidak disimpan ----- */
     (function buildQr() {
       var s = screens.qr;
@@ -2057,9 +2178,42 @@ input[type=datetime-local].fee-input{color-scheme:dark}
             frame.appendChild(el('div', 'pwa-qr-content-label', 'Isi QR ini persis'));
             frame.appendChild(el('div', 'pwa-qr-content', value)); // textContent: aman
             frame.appendChild(el('div', 'pwa-qr-note', 'Cek lagi hurufnya sebelum disebar.'));
-            var dl = el('a', 'pwa-btn-ghost', '⬇️ Unduh / simpan QR');
-            dl.href = objectUrl; dl.download = 'kode-qr.png';
-            frame.appendChild(dl);
+            var send = el('button', 'pwa-btn', '📩 Kirim QR ke chat');
+            send.type = 'button';
+            var sendStatus = el('div', 'pwa-info-send-status');
+            sendStatus.setAttribute('aria-live', 'polite');
+            var sendBusy = false;
+            send.addEventListener('click', function () {
+              if (sendBusy) return;
+              sendBusy = true;
+              send.disabled = true;
+              send.textContent = 'Mengirim…';
+              sendStatus.textContent = '';
+              api(o, '/alat/qr/kirim', { method: 'POST', body: { text: value, tema: tema } })
+                .then(function (r) {
+                  return r.json().catch(function () { return null; }).then(function (d) {
+                    return { ok: r.ok, data: d };
+                  });
+                })
+                .then(function (result) {
+                  var d = result.data || {};
+                  if (result.ok && d.ok === true) {
+                    sendStatus.textContent = '✅ QR terkirim ke chat bot. Buka chat @PencariAirdropInfoBot, lalu simpan gambarnya dari sana ya.';
+                    send.textContent = '📩 Kirim lagi ke chat';
+                  } else {
+                    sendStatus.textContent = typeof d.error === 'string' && d.error
+                      ? d.error : 'QR gagal dikirim. Coba lagi sebentar ya.';
+                    send.textContent = '📩 Kirim QR ke chat';
+                  }
+                })
+                .catch(function () {
+                  sendStatus.textContent = 'QR gagal dikirim. Coba lagi sebentar ya.';
+                  send.textContent = '📩 Kirim QR ke chat';
+                })
+                .then(function () { sendBusy = false; send.disabled = false; });
+            });
+            frame.appendChild(send);
+            frame.appendChild(sendStatus);
             var again = el('button', 'pwa-btn-ghost', 'Buat yang lain');
             again.type = 'button';
             again.addEventListener('click', function () { clear(out); input.value = ''; input.focus(); });
